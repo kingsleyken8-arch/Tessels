@@ -89,8 +89,13 @@ h3{font-size:26px;line-height:1}
 .price>button{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--wine);border:2px solid var(--wine);border-radius:var(--r);min-height:60px;padding:0 20px 0 24px;font:inherit;font-weight:800;font-size:15px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .price>button:hover{background:var(--butter)}
 .price>button.on{background:var(--wine);color:var(--cream)}
-.price>button svg{transition:rotate .25s}
-.price>button[aria-expanded=true] svg{rotate:180deg}
+.price>button .sl{display:none}
+.price>button .chev{transition:rotate .25s}
+.price>button[aria-expanded=true] .chev{rotate:180deg}
+.tabs{position:relative}
+.tabs.fr{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.tabs.fl{mask-image:linear-gradient(90deg,transparent,#000 44px)}
+.tabs.fl.fr{mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
 .pmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:#fff;border:2px solid var(--wine);border-radius:var(--r);padding:6px;width:max-content;min-width:100%;display:grid;gap:4px;box-shadow:0 14px 30px rgba(91,0,41,.18)}
 .pmenu[hidden]{display:none}
 .pmenu button{display:flex;align-items:center;justify-content:space-between;gap:18px;border:0;background:none;color:var(--wine);font:inherit;font-weight:800;font-size:15px;text-transform:uppercase;text-align:left;padding:0 18px;min-height:44px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
@@ -300,10 +305,38 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer .wrap>div:first-child{grid-column:1/-1}
 }
-@media(max-width:780px){.tabs{flex-wrap:wrap;justify-content:center;width:auto}.pmenu{right:auto;left:50%;translate:-50% 0}.fhead{flex-wrap:wrap}.fhead div{flex:1 1 100%}}
+@media(max-width:940px){
+ .filters{flex-wrap:nowrap;gap:6px;background:#fff;border:2px solid var(--wine);border-radius:var(--r);padding:6px;width:100%}
+ .filters .tabs{flex:1 1 auto;min-width:0;width:auto;max-width:none;border:0;padding:0;background:none;flex-wrap:nowrap;justify-content:flex-start}
+ .tabs button{padding:0 16px;font-size:14px}
+ .price{flex:none}
+ .price>button{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border:2px solid var(--wine)}
+ .price>button #plbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .price>button .sl{display:block}
+ .price>button .chev{display:none}
+ .pmenu{right:-8px;top:calc(100% + 14px)}
+}
+@media(max-width:780px){.fhead{flex-wrap:wrap}.fhead div{flex:1 1 100%}}
 @media(max-width:600px){
  .htop h1{font-size:min(12vw,9.5vh)}
- .grid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .grid:not(.list) .card{--pad:6px;position:relative}
+ .grid:not(.list) .tags{position:absolute;right:calc(var(--pad) + 8px);top:calc(var(--pad) + 8px);margin:0;min-height:0;z-index:1}
+ .grid:not(.list) .tags .cr{border:2px solid var(--wine)}
+ .grid:not(.list) .tags span:not(.cr){display:none}
+ .grid:not(.list) .cp{width:32px;padding:0;justify-content:center}
+ .grid:not(.list) .cp b{display:none}
+ .grid:not(.list) .name{position:static;display:block;background:none;padding:10px 4px 0;font-size:13px;line-height:1.15;max-width:none}
+ .grid:not(.list) .meta{display:block;padding:3px 4px 4px;font-size:12px;font-weight:700;opacity:.7}
+ .pb,.pz{left:8px;top:8px;height:30px;min-width:30px;font-size:14px}
+ .pz{padding:0 10px}
+ .pz.free{font-size:12px}
+ .pb svg{width:11px;height:11px}
+ .grid:not(.list) .paper{padding:12px 10px 14px;gap:5px}
+ .grid:not(.list) .paper b{font-size:11px;margin-bottom:3px}
+ .grid:not(.list) .paper i{height:6px}
+ .c-ph img{border-width:4px}
+ .c-mo{gap:4px;padding:4px}
  .tools{margin-top:28px}
  .list .frame{grid-template-columns:62px minmax(0,1fr) auto;gap:14px;padding-right:12px}
  .list .meta{display:none}
@@ -350,7 +383,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
       <div class="filters">
         <div class="tabs" id="tabs" role="group" aria-label="Filter the work by service"></div>
         <div class="price" id="price">
-          <button type="button" id="pbtn" aria-expanded="false" aria-controls="pmenu"><span id="plbl">Pricing</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" id="pbtn" aria-expanded="false" aria-controls="pmenu"><span id="plbl">Pricing</span><svg class="sl" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9.5" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="pmenu" id="pmenu" role="group" aria-label="Filter the prompts by price" hidden>
             <button type="button" data-pr="all" aria-pressed="true">All prices</button>
             <button type="button" data-pr="free" aria-pressed="false">Free</button>
@@ -568,12 +601,16 @@ tabs.innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'"
 let cat="All",cost="all";
 const pbtn=$("pbtn"),pmenu=$("pmenu"),PL={all:"Pricing",free:"Free",paid:"Paid"};
 const apply=()=>{let n=0;grid.querySelectorAll(".card").forEach(el=>{const on=(cat==="All"||el.dataset.c===cat)&&(cost==="all"||el.dataset.price===cost);el.hidden=!on;if(on)n++});
- count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
+ count.innerHTML=(cost==="all"?"Selected works":PL[cost]+" prompts")+" <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
+ const on=tabs.querySelector("[aria-pressed=true]");if(on&&tabs.scrollWidth>tabs.clientWidth){const L=on.offsetLeft,R=L+on.offsetWidth;if(L<tabs.scrollLeft||R>tabs.scrollLeft+tabs.clientWidth)tabs.scrollTo({left:L-24,behavior:still?"auto":"smooth"})}
+ pbtn.setAttribute("aria-label",cost==="all"?"Pricing":"Pricing: "+PL[cost]);
  $("tabnote").hidden=cat!=="Prompts";$("plbl").textContent=PL[cost];pbtn.classList.toggle("on",cost!=="all");
  pmenu.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pr===cost))};
 /* a service tab clears the price filter, unless it is the prompts tab */
 const filter=c=>{cat=c;if(c!=="Prompts")cost="all";apply()};
 const menu=o=>{pmenu.hidden=!o;pbtn.setAttribute("aria-expanded",o)};
+const fade=()=>{const l=tabs.scrollLeft>2,r=tabs.scrollLeft+tabs.clientWidth<tabs.scrollWidth-2;tabs.classList.toggle("fl",l);tabs.classList.toggle("fr",r)};
+tabs.addEventListener("scroll",fade,{passive:true});addEventListener("resize",fade);document.fonts.ready.then(fade);fade();
 pbtn.addEventListener("click",()=>menu(pmenu.hidden));
 /* free and paid only exist on prompts, so picking one opens the prompts */
 pmenu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cost=b.dataset.pr;if(cost!=="all")cat="Prompts";apply();menu(false);pbtn.focus()});
