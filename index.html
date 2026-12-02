@@ -139,6 +139,10 @@ dialog{border:0;padding:0;border-radius:var(--r);width:min(1120px,calc(100% - 24
 dialog[open]{display:flex}
 dialog::backdrop{background:rgba(91,0,41,.82)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:auto;width:100%}
+/* landscape films: video across the top, details underneath */
+.cgrid.wide{display:block}
+.cgrid.wide .cm{display:block;min-height:0;padding:68px 26px 26px}
+.cgrid.wide .cm>video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9}
 .cm{background:var(--cb,var(--violet));color:var(--cc,var(--cream));padding:26px;display:grid;place-items:center;align-content:center;min-height:min(560px,70vh)}
 .cm>video,.cm>img{max-height:72vh;width:auto;max-width:100%;border-radius:var(--r)}
 .gwrap{width:100%}
@@ -429,6 +433,7 @@ const LOOKG=LOOKS.map(l=>["img/look_"+l[0]+".jpg",l[1]+". "+l[2]]);
 const RUING=[["img/shoot_crouch.jpg","In full bloom. Two ruffs, one mood."],["img/shoot_stand.jpg","Twinning, obviously. Matching outfits were her idea."]];
 const SETG=[["img/set_violet.jpg","The violet room"],["img/set_dark.jpg","The dark room"]];
 const VP={k:"vid",src:"vid/prime.mp4",poster:"img/v_prime.jpg"},VM={k:"vid",src:"vid/maya.mp4",poster:"img/v_maya.jpg"};
+const VPF={k:"vid",src:"vid/perfume.mp4",poster:"img/vp_perfume.jpg",pv:"vid/perfume_card.mp4",pp:"img/vc_perfume.jpg"},VVT={k:"vid",src:"vid/vitamins.mp4",poster:"img/vp_vitamins.jpg",pv:"vid/vitamins_card.mp4",pp:"img/vc_vitamins.jpg"},VBY={k:"vid",wide:1,src:"vid/baryons.mp4",poster:"img/vp_baryons.jpg",pv:"vid/baryons_card.mp4",pp:"img/vc_baryons.jpg"};
 const MAGI="Made on Higgsfield with Magi-2.",SEED="Made on Higgsfield with Seedream.";
 const P=[
 {id:"support-dog",t:"The Emotional Support Dog",c:"AI Videos",tags:["Confessional"],pr:"prompt-maya",m:VM,
@@ -445,6 +450,8 @@ const P=[
  rev:"Twenty-four pages. I am on most of them. Fix the rest.",made:["24 pages in 16:9","Logo, colour, type and sticker pages","Wardrobe and photoshoot spreads"]},
 {id:"closet",t:"Prime's Closet",c:"Ad Images",tags:["Outfit sheets"],pr:"prompt-outfits",tall:1,m:{k:"mo",srcs:LOOKS.map(l=>"img/look_"+l[0]+".jpg")},g:LOOKG,
  rev:"Six looks. I want sixty.",made:["Six outfits for one character","Front, back and close-up views of each","The same face in every look"],w:SEED},
+{id:"baryons",t:"The Baryons Film",c:"AI Videos",tags:["Brand film"],m:VBY,
+ rev:"A whole keynote, and nobody asked me to present.",made:["An 86-second brand film in 16:9","A keynote stage, a presenter and a glowing assistant","Ends on the brand card"]},
 {id:"this-website",t:"This Website",c:"Website",tags:["Design and build"],m:{k:"img",src:"img/site.jpg",pos:"50% 0%"},
  rev:"A whole website about me. Finally.",made:["One page, filtered by service","Every project opens as its own case","Sparkles that follow the cursor. Prime insisted."],w:"Designed and coded by hand."},
 {id:"prompt-ruins",t:"The Ruins Photoshoot",c:"Prompts",tags:["Images"],price:"$12",tall:1,m:{k:"pr",bg:"--blue",st:"09_in_full_bloom"},g:RUING,
@@ -455,12 +462,14 @@ const P=[
  rev:"She dresses well. For a human.",made:["Four outfits for one character","Front, back and close-up views of each","The same face in every look"],w:SEED},
 {id:"prompt-maya",t:"The Confessional, Maya Edition",c:"Prompts",tags:["Video"],price:"$9",m:{k:"pr",bg:"--mp",st:"01_selfie"},res:VM,
  rev:"Buy this one. It is mostly about me anyway.",made:["The video prompt, word for word","The location and character prompts behind it","The settings, and which references to attach"]},
-{id:"entered-the-chat",t:"Prime Has Entered The Chat",c:"AI Videos",tags:["Story intro"],m:{k:"img",src:"img/intro.jpg",pos:"50% 0%"},
- rev:"They made the whole screen spin for my entrance. Correct.",made:["A 9:16 intro card for stories","A pink and white swirl, drawn in code","Prime's confessional playing in the centre"]},
+{id:"perfume",t:"The Perfume Ad",c:"AI Videos",tags:["UGC ad"],m:VPF,
+ rev:"She sprayed everything in that closet except me.",made:["A 15-second UGC ad in 9:16","A creator, a dressing room and one bottle","Filmed to feel like her own phone video"],w:"Made on Higgsfield."},
 {id:"social-kit",t:"The Social Kit",c:"Brand Identity",tags:["Instagram","TikTok"],tall:1,m:{k:"ph"},g:[["img/ph_ig.jpg","Instagram profile"],["img/ph_reel.jpg","A Reel, with the logo in its corner"],["img/ph_tt.jpg","TikTok profile"]],
  rev:"The profile picture should be my face. I was outvoted. Once.",made:["A profile picture for Instagram and TikTok","Profile and feed mockups","A logo overlay for 9:16 videos"]},
 {id:"prompt-outfits",t:"The Outfit Sheet",c:"Prompts",tags:["Images"],price:"$9",tall:1,m:{k:"pr",bg:"--violet",st:"12_big_bow"},g:LOOKG,
  rev:"Six looks, one face. Mine, ideally.",made:["The three-panel outfit sheet prompt","How one face stays the same in every look","Six finished looks to copy from"]},
+{id:"vitamins",t:"The Vitamin Unboxing",c:"AI Videos",tags:["UGC ad"],m:VVT,
+ rev:"Three bottles of vitamins. None for dogs. I checked.",made:["A 15-second unboxing in 9:16","A box, a kitchen counter and three bottles","Close and wide shots, talking to camera"],w:"Made on Higgsfield."},
 {id:"the-set",t:"The Confessional Set",c:"Ad Images",tags:["Location"],pr:"prompt-set",tall:1,m:{k:"img",src:"img/set_violet.jpg",pos:"50% 62%"},g:SETG,
  rev:"A stool, a wall and silence. My natural habitat.",made:["Two empty interview sets in 9:16","Built around one black stool","Framed for a seated guest, or a seated chihuahua"],w:SEED},
 {id:"prompt-stickers",t:"The Sticker Pack Prompt",c:"Prompts",tags:["Stickers"],price:"$7",m:{k:"pr",bg:"--sun",st:"07_back_to_back"},res:{k:"st"},
@@ -475,7 +484,7 @@ const byId=id=>P.find(x=>x.id===id);
 const playB='<span class="pb">'+svg("play",14)+'</span>';
 const stTile=[["02_confessional","6%","5%","44%","-6"],["08_heart_cushion","42%","19%","55%","5"],["10_tea_time","7%","52%","45%","4"],["12_big_bow","53%","55%","42%","-5"]];
 const tile=p=>{const m=p.m;
- if(m.k==="vid")return '<video muted loop playsinline preload="none" poster="'+m.poster+'" src="'+m.src+'"></video>'+playB;
+ if(m.k==="vid")return '<video muted loop playsinline preload="none" poster="'+(m.pp||m.poster)+'" src="'+(m.pv||m.src)+'"></video>'+playB;
  if(m.k==="img")return '<img src="'+m.src+'" alt="" loading="lazy" style="object-position:'+(m.pos||"50% 50%")+'">';
  if(m.k==="logo")return '<div class="cmp c-logo"><img src="img/logo.png" alt="" loading="lazy"></div>';
  if(m.k==="book")return '<div class="cmp c-book">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';
@@ -518,7 +527,7 @@ const caseBody=p=>{const q=p.pr&&byId(p.pr);
  +'<div class="want"><div><h3>Want something like this?</h3><p>Tell us what you need.</p></div><a class="btn" href="#contact" data-svc="'+esc(p.c)+'"><span>Contact us</span><i>'+svg("heart",22)+'</i></a></div>'};
 const openCase=id=>{const p=byId(id);if(!p)return;const col=PANEL[p.c];
  cm.style.setProperty("--cb","var("+(p.cb||col[0])+")");cm.style.setProperty("--cc","var("+(p.cb?"--cream":col[1])+")");
- cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id)};
+ const mm=p.res||p.m;dlg.querySelector(".cgrid").classList.toggle("wide",!!mm.wide);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id)};
 grid.addEventListener("click",e=>{const c=e.target.closest(".card"),a=c&&c.querySelector(".frame");if(!a)return;e.preventDefault();openCase(a.dataset.id)});
 $("cx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.close();return}
