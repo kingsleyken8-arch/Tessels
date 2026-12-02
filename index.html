@@ -3,29 +3,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="A creative studio run by a chihuahua. Websites, AI videos, brand identity, ad images and prompts. Prime is not taking new clients. Apply anyway.">
+<meta name="description" content="Maya 'n' Prime is a creative studio run by a chihuahua. Websites, AI videos, brand identity, ad images and prompts.">
 <title>Maya 'n' Prime</title>
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&display=swap">
 <style>
-/* VOICE  the Maya 'n' Prime brand book, brought to life: a studio whose boss is a chihuahua who wants you to leave
-   IDEA   a shop with a CLOSED sign on the door and the best window display on the street
-   PICTURE Prime in a white-ringed circle on the pink and white swirl, with a closed sign that flips when touched
-   COLOUR the brand palette only: burgundy, tangerine, sunflower, violet, Maya Pink, Prime Blue, cream and the six pastels
+/* VOICE  the Maya 'n' Prime brand book as a studio site: confident, funny, and quiet enough to let the work speak
+   IDEA   a portfolio wall; the boss is a chihuahua, and that joke is told once at the top and once at the bottom
+   PICTURE the work itself: the first screen is half headline on burgundy, half project wall on cream
+   COLOUR burgundy and cream lead; violet and tangerine each get one band; the other brand colours live in pills and cards
    TYPE   Gabarito 900 in capitals for headlines, Gabarito 800 capitals in pills, Gabarito 500 for reading
-   LAYOUT colour blocks from the book; one corner radius for every box; work as a filtered grid */
-:root{color-scheme:light;--r:28px;--wine:#5B0029;--tang:#F65F30;--sun:#FBBD2C;--violet:#9910F6;--mp:#E8287A;--blue:#2C86DA;--cream:#FEF7EF;--lp:#F89ABF;--mauve:#BD94A2;--blush:#FFCDD9;--mint:#A9FBED;--lilac:#D896F7;--peach:#FDBA90;--butter:#FCDF8F}
+   LAYOUT one corner radius for every box; headline, subtitle and pills across the top half, toggles and projects below */
+:root{color-scheme:light;--r:28px;--wine:#5B0029;--tang:#F65F30;--sun:#FBBD2C;--violet:#9910F6;--mp:#E8287A;--blue:#2C86DA;--cream:#FEF7EF;--lp:#F89ABF;--mint:#A9FBED;--lilac:#D896F7;--peach:#FDBA90;--butter:#FCDF8F}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--cream);color:var(--wine);font:500 17px/1.5 Gabarito,"Arial Rounded MT Bold",Arial,sans-serif;overflow-x:clip}
-img,video,canvas{max-width:100%;display:block}
+img,video{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 ::selection{background:var(--mp);color:#fff}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.hp :focus-visible,.proc :focus-visible{outline-color:var(--cream)}
+.proc :focus-visible,footer :focus-visible{outline-color:var(--cream)}
 .band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.92;text-wrap:balance}
@@ -33,73 +33,38 @@ h2{font-size:clamp(36px,4.6vw,72px)}
 h3{font-size:26px;line-height:1}
 .tag{display:inline-block;background:var(--wine);color:var(--cream);font-weight:800;font-size:15px;line-height:1;text-transform:uppercase;padding:10px 16px 11px;border-radius:var(--r);margin-bottom:22px}
 .tag.lt{background:var(--cream);color:var(--wine)}
+.shead{margin-bottom:38px}
 .btn{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-weight:800;font-size:17px;line-height:1;text-transform:uppercase;color:var(--wine);background:var(--sun);border-radius:var(--r);padding:7px 7px 7px 26px;min-height:56px}
 .btn i{width:42px;height:42px;flex:none;border-radius:50%;background:var(--violet);color:var(--cream);display:grid;place-items:center;transition:transform .25s}
 .btn:hover i{transform:rotate(20deg) scale(1.08)}
-.strip{display:flex;height:14px;margin:0 calc(-1*max(5vw,16px))}
-.strip i{flex:1}
-/* notice and nav */
-.notice{background:var(--sun);color:var(--wine);text-align:center;font-weight:800;font-size:15px;line-height:1.3;padding:11px 16px}
-.notice a{white-space:nowrap;margin-left:6px;text-underline-offset:4px}
+/* nav */
 .navw{position:sticky;top:0;height:0;z-index:50}
 .nav{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:var(--cream);padding:6px 6px 6px 18px;border-radius:var(--r);box-shadow:0 6px 24px rgba(91,0,41,.2);width:max-content;max-width:calc(100vw - 24px)}
 .nav img{height:38px}
 .nav nav{display:flex;gap:20px;font-weight:800;font-size:14px;text-transform:uppercase}
 .nav nav a{text-decoration:none}
-.nav nav a:hover{color:var(--mp)}
+.nav nav a:hover{color:var(--violet)}
 .nav .cta{background:var(--sun);border-radius:var(--r);padding:0 20px;min-height:44px;display:inline-flex;align-items:center;font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .nav .cta:hover{background:var(--wine);color:var(--cream)}
-/* hero */
-.hero{background:var(--wine);color:var(--cream);padding-top:112px;padding-bottom:26px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
-.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font-weight:800;font-size:14px;line-height:1;text-transform:uppercase;background:var(--cream);color:var(--wine);padding:10px 16px 10px 12px;border-radius:var(--r)}
-.status i{width:10px;height:10px;border-radius:50%;background:var(--tang);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(246,95,48,.7)}70%,100%{box-shadow:0 0 0 10px rgba(246,95,48,0)}}
-.hero h1{font-size:clamp(56px,9vw,150px);line-height:.86}
-.hero h1 span{color:var(--lp)}
-.hero .lead{font-size:clamp(19px,1.6vw,23px);max-width:34ch;margin:28px 0 30px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
-.leave{font-weight:800;font-size:17px;text-underline-offset:5px}
-.leave:hover{color:var(--sun)}
-.hv{position:relative;aspect-ratio:1/1;width:100%;max-width:580px;justify-self:end;margin:34px 0 30px}
-.sw{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;background:var(--mp)}
-.sw canvas,.cta2>canvas{width:100%;height:100%}
-.nogl{background-image:url(img/swirl.png);background-size:cover;background-position:50% 50%}
-.pc{position:absolute;border-radius:50%;overflow:hidden;aspect-ratio:1/1;box-shadow:0 18px 40px rgba(91,0,41,.32)}
-.pc img{width:100%;height:100%;object-fit:cover}
-.pc1{left:23%;top:16%;width:58%;border:12px solid #fff}
-.pc1 img{object-position:50% 28%}
-.pc2{left:-5%;bottom:-4%;width:33%;border:8px solid var(--cream)}
-.pc2 img{object-position:50% 14%}
-.who{position:absolute;transform:translate(-50%,-50%);background:var(--cream);color:var(--wine);font-weight:800;font-size:14px;line-height:1;text-transform:uppercase;padding:9px 14px 10px;border-radius:var(--r);white-space:nowrap;box-shadow:0 6px 14px rgba(91,0,41,.25)}
-.w1{left:52%;top:74%}
-.w2{left:11.5%;top:102%}
-.sign{--sw:176px;position:absolute;left:-4%;top:-9%;width:var(--sw);text-decoration:none;transform-origin:50% 6px;animation:swing 4.5s ease-in-out infinite;perspective:700px;z-index:2}
-.sign svg{display:block;width:100%;height:auto}
-.plate{display:block;position:relative;height:calc(var(--sw)*.56);margin-top:-3px;transform-style:preserve-3d;transition:transform .6s}
-.side{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border-radius:var(--r);font-weight:900;font-size:calc(var(--sw)*.118);line-height:1;text-transform:uppercase;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 22px rgba(91,0,41,.4)}
-.front{background:var(--cream);color:var(--wine);border:4px solid var(--tang)}
-.back{background:var(--sun);color:var(--wine);border:4px solid var(--cream);transform:rotateY(180deg)}
-.sign:hover .plate,.sign:focus-visible .plate{transform:rotateY(180deg)}
-@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-.marq{overflow:hidden;margin-top:30px;white-space:nowrap}
-.mt{display:inline-flex;animation:mq 38s linear infinite}
+/* hero: headline, subtitle and pills on burgundy; toggles and projects on cream */
+.htop{background:var(--wine);color:var(--cream);text-align:center;min-height:calc(85vh - 14px);min-height:calc(85svh - 14px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.hin{padding:clamp(84px,13.5vh,126px) max(5vw,16px) 0;display:grid;align-content:center;justify-items:center}
+.htop h1{font-size:clamp(44px,min(11.5vw,18.4vh),200px);line-height:.9}
+.htop h1 span{display:block;color:var(--lp)}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:58ch;margin:clamp(14px,2.6vh,24px) 0 0;text-wrap:balance}
+.marq{overflow:hidden;white-space:nowrap;margin:clamp(22px,5vh,46px) 0 clamp(18px,3.3vh,30px)}
+.mt{display:inline-flex;animation:mq 60s linear infinite}
 .mt span{display:inline-flex;align-items:center;gap:10px;padding:0 26px;min-height:56px;font-weight:800;font-size:19px;text-transform:uppercase;border-radius:var(--r);color:var(--wine)}
 @keyframes mq{to{transform:translateX(-50%)}}
-/* work */
-.work,.faq{padding-top:0}
-.work .wrap,.faq .wrap{padding-top:clamp(56px,7vw,104px)}
-.ctr{text-align:center;display:grid;justify-items:center}
-.ctr h2{font-size:clamp(44px,6vw,92px)}
-.ctr h2 span{color:var(--tang)}
-.ctr>p{max-width:46ch;font-size:19px;margin:20px 0 30px}
-.ctr .gotcha{background:var(--sun);color:var(--wine);font-weight:800;font-size:15px;line-height:1.2;text-transform:uppercase;padding:11px 18px 12px;border-radius:var(--r);margin:0 0 24px;max-width:none}
-.tabs{display:flex;gap:4px;background:#fff;padding:6px;border-radius:var(--r);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.strip{display:flex;height:14px}
+.strip i{flex:1}
+.hbot{padding:40px max(5vw,16px) clamp(56px,7vw,104px)}
+.tabs{display:flex;gap:4px;background:#fff;padding:6px;border-radius:var(--r);width:max-content;max-width:100%;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;border:0;background:none;font-weight:800;font-size:15px;text-transform:uppercase;padding:0 20px;border-radius:var(--r);cursor:pointer;white-space:nowrap;min-height:44px}
 .tabs button:hover{background:var(--butter)}
 .tabs button[aria-pressed=true]{background:var(--wine);color:var(--cream)}
-.ctr #tabnote{margin:18px 0 0;font-weight:800;font-size:17px;color:var(--violet);max-width:none}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;border-bottom:2px solid rgba(91,0,41,.15);padding-bottom:8px}
+#tabnote{margin:18px auto 0;text-align:center;font-weight:700;font-size:17px;max-width:60ch}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:34px;border-bottom:2px solid rgba(91,0,41,.15);padding-bottom:8px}
 #count{margin:0;font-weight:900;font-size:22px;text-transform:uppercase}
 #count sup{font-size:14px;margin-left:3px}
 .view{display:flex;gap:16px}
@@ -107,7 +72,7 @@ h3{font-size:26px;line-height:1}
 .view button[aria-pressed=true]{opacity:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 24px;margin-top:30px}
 .tags{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px;min-height:30px}
-.tags span,.ctags span,.step small{background:var(--wine);color:var(--cream);font-weight:800;font-size:13px;line-height:1;text-transform:uppercase;padding:8px 12px 9px;border-radius:var(--r);white-space:nowrap}
+.tags span,.ctags span,.step small,.per h3 small{background:var(--wine);color:var(--cream);font-weight:800;font-size:13px;line-height:1;letter-spacing:0;text-transform:uppercase;padding:8px 12px 9px;border-radius:var(--r);white-space:nowrap}
 .frame{position:relative;display:block;text-decoration:none;color:var(--wine);border-radius:var(--r)}
 .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--wine);border-radius:var(--r)}
 .media>img,.media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -155,9 +120,8 @@ dialog{border:0;padding:0;border-radius:var(--r);width:min(1120px,calc(100% - 24
 dialog[open]{display:flex}
 dialog::backdrop{background:rgba(91,0,41,.82)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:auto;width:100%}
-.cm{position:relative;background:var(--cb,var(--violet));color:var(--cc,var(--cream));padding:26px;display:grid;place-items:center;align-content:center;min-height:min(560px,70vh)}
+.cm{background:var(--cb,var(--violet));color:var(--cc,var(--cream));padding:26px;display:grid;place-items:center;align-content:center;min-height:min(560px,70vh)}
 .cm>video,.cm>img{max-height:72vh;width:auto;max-width:100%;border-radius:var(--r)}
-.stamp{position:absolute;left:16px;top:16px;z-index:2;background:var(--cream);color:var(--wine);font-weight:900;font-size:15px;line-height:1;text-transform:uppercase;padding:11px 16px 12px;border-radius:var(--r);transform:rotate(-6deg);box-shadow:0 8px 18px rgba(91,0,41,.3)}
 .gwrap{width:100%}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r)}
 .gal figure{flex:none;margin:0;width:88%;scroll-snap-align:center}
@@ -190,37 +154,17 @@ dialog::backdrop{background:rgba(91,0,41,.82)}
 .want{margin-top:auto;border-top:2px dotted rgba(91,0,41,.3);padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .want h3{font-size:24px}
 .want p{margin:6px 0 0;font-size:16px}
-/* the management */
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.half{padding:clamp(48px,6vw,96px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:28px;align-items:center;color:var(--cream)}
-.hp{background:var(--blue)}
-.hm{background:var(--mp)}
-.half .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;box-shadow:0 18px 40px rgba(91,0,41,.25)}
-.half .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.half h2{font-size:clamp(40px,4.6vw,68px)}
-.half h2 span{color:var(--wine)}
-.quote{background:var(--cream);color:var(--wine);border-radius:var(--r);padding:22px 24px 24px;margin-top:22px}
-.quote small{display:block;font-weight:800;font-size:15px;line-height:1.3;margin-bottom:12px}
-.quote blockquote{margin:0 0 14px;font-weight:900;text-transform:uppercase;font-size:clamp(20px,1.7vw,24px);line-height:1.02}
-.hp .quote blockquote span{color:var(--blue)}
-.hm .quote blockquote span{color:var(--mp)}
-.quote ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:16px}
-/* a warning */
-.warn{background:var(--sun)}
-.warn .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
-.warn h2 span{color:var(--violet)}
-.warn p{max-width:34ch;font-size:19px;margin:20px 0 0}
-.bars{display:grid;gap:14px}
-.bar{display:flex;align-items:center;gap:20px;border-radius:var(--r);padding:18px 26px 18px 18px;color:var(--cream)}
-.bar b{flex:none;width:64px;height:64px;border-radius:50%;background:var(--cream);color:var(--wine);display:grid;place-items:center;font-size:34px;font-weight:900;line-height:1}
-.bar span{font-weight:800;font-size:clamp(18px,1.6vw,22px);line-height:1.2}
-.bar:nth-child(2){margin-left:7%}
-.bar:nth-child(3){margin-left:14%}
+/* about */
+.about{background:#fff;border-radius:var(--r) var(--r) 0 0}
+.about h2 span{color:var(--mp)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.per{background:var(--cream);border-radius:var(--r);padding:28px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:26px;align-items:center}
+.av{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 22%}
+.per h3{font-size:34px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.per blockquote{margin:14px 0 0;font-weight:700;font-size:19px;line-height:1.3}
 /* process */
 .proc{background:var(--violet);color:var(--cream)}
 .proc h2 span{color:var(--sun)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:30px;align-items:end;margin-bottom:44px}
-.head .tag{margin-bottom:6px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .step{background:var(--cream);color:var(--wine);border-radius:var(--r);overflow:hidden}
 .step .top{height:170px;display:grid;place-items:center;padding:14px}
@@ -231,6 +175,7 @@ dialog::backdrop{background:rgba(91,0,41,.82)}
 .step .pv{font-weight:800;font-size:17px;line-height:1.25;margin:0 0 10px;color:var(--violet)}
 .step .rl{font-size:16px;line-height:1.4;margin:0}
 /* questions */
+.faq{padding-bottom:clamp(40px,4.4vw,60px)}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:56px;align-items:start}
 .faq h2 span{color:var(--mp)}
 .faq .sub{font-size:19px;max-width:30ch;margin:18px 0 0}
@@ -241,29 +186,15 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:26px;line-height:1;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0;padding:0 10px 22px 0;max-width:56ch}
-.sm{overflow:hidden;padding:54px 0 64px}
-.sm .mt{animation-duration:48s;gap:30px;align-items:center}
-.sm img{height:160px;width:auto;max-width:none;flex:none;filter:drop-shadow(0 8px 10px rgba(91,0,41,.18));transition:transform .25s}
-.sm img:hover{transform:rotate(-6deg) scale(1.08)}
-/* closing */
-.cta2{position:relative;overflow:hidden;background:var(--mp);padding-block:clamp(64px,8vw,120px)}
-.cta2>canvas{position:absolute;inset:0}
-.cta2 .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
-.ccard{background:#fff;border-radius:var(--r);padding:clamp(26px,3.4vw,48px);box-shadow:0 18px 40px rgba(150,10,70,.28)}
-.ccard h2{font-size:clamp(40px,5vw,78px);color:var(--mp)}
-.ccard h2 span{color:var(--wine)}
-.ccard p{font-size:20px;max-width:32ch;margin:20px 0 26px}
-.dz .btn{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.ccard #dnote{min-height:26px;font-weight:800;color:var(--violet);margin:14px 0 0;font-size:16px}
-@media(hover:hover) and (pointer:fine){.dz{height:136px}}
-.lc{justify-self:center;width:min(100%,420px);aspect-ratio:1/1;border-radius:50%;background:var(--mp);border:14px solid #fff;display:grid;place-items:center;box-shadow:0 18px 40px rgba(150,10,70,.3)}
-.lc img{width:78%}
-/* application */
+.sm{overflow:hidden;white-space:nowrap;padding:0 0 clamp(52px,6vw,84px)}
+.sm .mt{animation-duration:70s;gap:30px;align-items:center}
+.sm img{height:150px;width:auto;max-width:none;flex:none;filter:drop-shadow(0 8px 10px rgba(91,0,41,.18))}
+/* contact */
 .apply{background:var(--tang)}
 .form{background:var(--cream);border-radius:var(--r);padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:44px}
 .form h2 span{color:var(--violet)}
+.form .lead2{font-size:19px;margin:18px 0 0}
 .or{font-weight:800;margin:26px 0 0}
-.form .lead{font-size:19px;margin:18px 0 0}
 fieldset{border:0;padding:0;margin:0 0 22px}
 legend{font-weight:800;font-size:17px;margin-bottom:12px;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -271,6 +202,7 @@ legend{font-weight:800;font-size:17px;margin-bottom:12px;padding:0}
 .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:var(--r);border:2px solid var(--wine);background:#fff;font-weight:800;font-size:15px;text-transform:uppercase}
 .chip input:checked+span{background:var(--wine);color:var(--cream)}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label.f{display:grid;gap:6px;font-weight:800;font-size:15px}
 input[type=text],input[type=email],select,textarea{font:500 16px Gabarito,Arial,sans-serif;color:var(--wine);border:2px solid var(--wine);border-radius:var(--r);padding:0 20px;background:#fff;width:100%;min-height:54px}
@@ -280,222 +212,143 @@ textarea{min-height:130px;resize:vertical;padding:16px 20px}
 .send:hover{background:var(--violet)}
 .send:disabled{opacity:.6;cursor:wait}
 #msg{font-weight:700;margin-top:14px;min-height:24px}
-.err{color:var(--wine)}
 .err::before{content:"!";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mp);color:#fff;font-weight:900;font-size:14px;line-height:1;margin-right:8px;vertical-align:1px}
 #msg a.buy{display:flex;width:max-content;margin-top:12px}
-/* footer */
-footer{background:var(--wine);color:var(--cream);padding:70px max(5vw,16px) 22px}
 .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--wine);transition:transform .2s,background .2s}
-.soc a:hover{background:var(--sun);transform:translateY(-3px) rotate(-6deg)}
+.soc a:hover{background:var(--sun);transform:translateY(-3px)}
 .soc.dk a{background:var(--wine);color:var(--cream)}
 .soc.dk a:hover{background:var(--violet)}
-.follow{margin:12px 0 0;font-size:15px}
+/* footer */
+footer{background:var(--wine);color:var(--cream);padding:64px max(5vw,16px) 28px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,.6fr));gap:30px}
-footer .wrap img{width:220px}
+footer .wrap img{width:200px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start;font-weight:700}
 footer a{text-underline-offset:5px}
-.copy{max-width:1240px;margin:50px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;padding-bottom:24px}
-footer .marq{margin:0 calc(-1*max(5vw,16px))}
-.pill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--sun);color:var(--wine);text-decoration:none;font-weight:800;font-size:15px;line-height:1.15;padding:6px 18px 6px 6px;min-height:56px;border-radius:var(--r);box-shadow:0 8px 20px rgba(91,0,41,.3);max-width:min(260px,calc(100% - 32px));transition:opacity .3s}
-.pill img{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--lp)}
-.pill.off{opacity:0;pointer-events:none}
+.copy{max-width:1240px;margin:44px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
 #spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
  .nav nav{display:none}
- .hero .wrap,.warn .wrap,.cta2 .wrap,.form,.head,.faq .wrap,.cgrid,.split{grid-template-columns:minmax(0,1fr)}
- .hero .wrap{gap:26px}
- .hv{justify-self:center;max-width:520px;margin-top:48px}
- .sign{--sw:132px;left:-1%}
- .pc2{left:-2%}
- .w2{left:14.5%}
- .head{gap:0}
- .bar:nth-child(2),.bar:nth-child(3){margin-left:0}
+ .form,.faq .wrap,.cgrid,.duo{grid-template-columns:minmax(0,1fr)}
  .cm{min-height:0;padding:16px}
  .cm>video,.cm>img{max-height:56vh}
  .cb{padding:26px 22px}
  .faq .wrap{gap:26px}
- .lc{width:min(72%,300px);border-width:10px}
  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer .wrap>div:first-child{grid-column:1/-1}
 }
+@media(max-width:780px){.tabs{flex-wrap:wrap;justify-content:center;width:auto}}
 @media(max-width:600px){
- .notice span{display:block}
- .tabs{flex-wrap:wrap;justify-content:center}
- .pc2{left:0}
- .w2{left:0;transform:translateY(-50%)}
+ .htop h1{font-size:min(14.4vw,12vh)}
  .grid{gap:26px 12px}
  .tags span:nth-child(n+2){display:none}
- .tags span{font-size:13px;padding:7px 10px 8px}
+ .tags span{padding:7px 10px 8px}
  .name{font-size:13px;padding:8px 12px 9px;left:8px;bottom:8px;max-width:calc(100% - 16px)}
  .pb,.pz{left:8px;top:8px;height:34px;min-width:34px;font-size:15px}
  .paper{padding:14px 12px 16px;gap:6px;width:72%}
  .paper i{height:7px}
- .tools{margin-top:30px}
+ .tools{margin-top:28px}
  .list .frame{grid-template-columns:62px minmax(0,1fr) auto;gap:14px;padding-right:12px}
  .list .meta{display:none}
  .list .name{font-size:16px}
  .steps{grid-template-columns:minmax(0,1fr)}
- .half{grid-template-columns:minmax(0,1fr);gap:22px}
- .half .ph{width:min(260px,76%)}
- .bar{padding:14px 18px 14px 14px;gap:14px}
- .bar b{width:52px;height:52px;font-size:28px}
+ .per{grid-template-columns:92px minmax(0,1fr);gap:18px;padding:22px}
+ .av{width:92px;height:92px}
+ .per h3{font-size:28px}
+ .per blockquote{font-size:17px}
  .grid2{grid-template-columns:minmax(0,1fr)}
  .gal.tall figure{width:72%}
  .buyrow{flex-wrap:wrap}
  .buyrow div{flex:1 1 100%}
- .pill{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){.mt,.sign,.status i{animation:none}html{scroll-behavior:auto}.plate,.dz .btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.mt{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <canvas id="spark" aria-hidden="true"></canvas>
-<div class="notice"><span>A notice from the management: Prime is not taking new clients.</span><a href="#contact">Apply anyway &rarr;</a></div>
 <div class="navw"><header class="nav">
-  <img src="img/logo.png" alt="Maya 'n' Prime">
-  <nav aria-label="Main"><a href="#work" data-tab="All">Work</a><a href="#work" data-tab="Prompts">Prompts</a><a href="#boss">The boss</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
-  <a class="cta" href="#contact">Apply anyway</a>
+  <a href="#top"><img src="img/logo.png" alt="Maya 'n' Prime"></a>
+  <nav aria-label="Main"><a href="#work" data-tab="All">Work</a><a href="#work" data-tab="Prompts">Prompts</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
+  <a class="cta" href="#contact">Contact us</a>
 </header></div>
 <main>
-<section class="band hero" id="top" data-heck="You can still leave.">
-  <div class="wrap">
-    <div>
-      <p class="status"><i></i>Bookings: closed. Allegedly.</p>
-      <h1><span>Please<br>Do Not</span><br>Hire Us.</h1>
-      <p class="lead">We make websites, AI videos, brand identities and ad images. Prime runs the studio, and she says we have enough clients. You look like a lot of work.</p>
-      <div class="acts">
-        <a class="btn" href="#contact"><span>Apply anyway</span><i><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i></a>
-        <a class="leave" href="#work" id="leave">Fine, I will leave</a>
-      </div>
+<section id="top">
+  <div class="htop">
+    <div class="hin">
+      <h1>Big Work. <span>Small Boss.</span></h1>
+      <p class="lead">Websites, AI videos, brand identity, ad images and prompts, from a studio run by a chihuahua. Prime did not want any of it shown. Maya posted it anyway.</p>
     </div>
-    <div class="hv">
-      <div class="sw" id="swbox"><canvas id="sw1" aria-hidden="true"></canvas></div>
-      <div class="pc pc1"><img src="img/prime_glam.jpg" alt="Prime, a white chihuahua in pearl cat-eye sunglasses, looking unimpressed"></div>
-      <span class="who w1">Prime. The boss.</span>
-      <div class="pc pc2"><img src="img/maya_face.jpg" alt="Maya, with long dark curls"></div>
-      <span class="who w2">Maya. Works here.</span>
-      <a class="sign" href="#contact" aria-label="The sign says closed. Go to the application form anyway.">
-        <svg viewBox="0 0 200 70" aria-hidden="true"><path d="M100 9 L22 68 M100 9 L178 68" stroke="#FEF7EF" stroke-width="3" fill="none"/><circle cx="100" cy="9" r="7" fill="#FBBD2C"/></svg>
-        <span class="plate"><span class="side front">Sorry.<br>We Are Closed.</span><span class="side back">Ugh. Fine.<br>Come In.</span></span>
-      </a>
-    </div>
+    <div class="marq" aria-hidden="true"><div class="mt" id="m1"></div></div>
   </div>
-  <div class="marq"><div class="mt" id="m1"></div></div>
-</section>
-
-<section class="band work" id="work" data-heck="Looking is free. For now.">
   <div class="strip" aria-hidden="true"><i style="background:var(--sun)"></i><i style="background:var(--violet)"></i></div>
-  <div class="wrap">
-    <div class="ctr">
-      <p class="gotcha" id="gotcha" hidden>That was not the exit. This is the work. Prime moved the signs.</p>
-      <span class="tag">Latest projects</span>
-      <h2>Look. <span>Do Not Touch.</span></h2>
-      <p>Recent work across websites, AI videos, brand identity, ad images and prompts. Prime did not want any of it shown. Maya posted it anyway.</p>
+  <div class="hbot" id="work">
+    <div class="wrap">
       <div class="tabs" id="tabs" role="group" aria-label="Filter the work by service"></div>
-      <p id="tabnote" hidden>The prompts are not for sale. They are. Prime just hates sharing. Sample prices for now.</p>
-    </div>
-    <div class="tools">
-      <p id="count" aria-live="polite"></p>
-      <div class="view" role="group" aria-label="Layout"><button type="button" id="vg" aria-pressed="true">Grid</button><button type="button" id="vl" aria-pressed="false">List</button></div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="split" id="boss" data-heck="Do not make eye contact.">
-  <article class="half hp">
-    <div class="ph"><img src="img/prime.jpg" alt="Prime in a rust beret, round glasses and a fur coat" loading="lazy"></div>
-    <div>
-      <h2>Meet<br><span>The Boss</span></h2>
-      <div class="quote">
-        <small>Prime. Founder, creative director, head of saying no.</small>
-        <blockquote>"Dogs are man's best friend. <span>Well, good thing I'm a bitch."</span></blockquote>
-        <ul><li>Office hours: whenever she wakes up.</li><li>Accepts: treats, compliments, silence.</li></ul>
+      <p id="tabnote" hidden>Each one is the exact prompt behind a Maya 'n' Prime video or image. Sample prices for now.</p>
+      <div class="tools">
+        <p id="count" aria-live="polite"></p>
+        <div class="view" role="group" aria-label="Layout"><button type="button" id="vg" aria-pressed="true">Grid</button><button type="button" id="vl" aria-pressed="false">List</button></div>
       </div>
-    </div>
-  </article>
-  <article class="half hm">
-    <div class="ph"><img src="img/maya.jpg" alt="Maya in a peach tweed jacket, a silk headscarf and white sunglasses" loading="lazy"></div>
-    <div>
-      <h2>Meet<br><span>The Staff</span></h2>
-      <div class="quote">
-        <small>Maya. Everything else. Also the talent.</small>
-        <blockquote>"I thought she was an <span>emotional support dog."</span></blockquote>
-        <ul><li>Answers the email Prime ignores.</li><li>Reports to: a chihuahua.</li></ul>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section class="band warn" id="warn" data-heck="She means every word.">
-  <div class="wrap">
-    <div>
-      <span class="tag">A warning</span>
-      <h2>Three Good Reasons <span>To Hire Someone Else.</span></h2>
-      <p>Prime wrote this list herself. Maya corrected the spelling.</p>
-    </div>
-    <div class="bars">
-      <div class="bar" style="background:var(--violet)"><b>1</b><span>She will say your logo is boring. She will be right.</span></div>
-      <div class="bar" style="background:var(--tang);color:var(--wine)"><b>2</b><span>We get obsessive about details. It is exhausting for everyone.</span></div>
-      <div class="bar" style="background:var(--wine)"><b>3</b><span>The boss attends every call. She judges your lighting.</span></div>
+      <div class="grid" id="grid"></div>
     </div>
   </div>
 </section>
 
-<section class="band proc" id="process" data-heck="Step one: lower your hopes.">
+<section class="band about" id="about">
   <div class="wrap">
-    <div class="head"><div><span class="tag lt">The process</span></div><h2>How It Works, <span>If She Lets You In.</span></h2></div>
+    <div class="shead"><span class="tag">The management</span><h2>Meet the boss. <span>And Maya.</span></h2></div>
+    <div class="duo">
+      <article class="per">
+        <img class="av" src="img/prime.jpg" alt="Prime, a white chihuahua in a rust beret and round glasses" loading="lazy">
+        <div><h3>Prime <small>The boss</small></h3><blockquote>"Dogs are man's best friend. Well, good thing I'm a bitch."</blockquote></div>
+      </article>
+      <article class="per">
+        <img class="av" src="img/maya_face.jpg" alt="Maya, with long dark curls" loading="lazy" style="object-position:50% 10%">
+        <div><h3>Maya <small>The staff</small></h3><blockquote>"I thought she was an emotional support dog."</blockquote></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band proc" id="process">
+  <div class="wrap">
+    <div class="shead"><span class="tag lt">The process</span><h2>How it <span>works.</span></h2></div>
     <div class="steps" id="steps"></div>
   </div>
 </section>
 
-<section class="band faq" id="faq" data-heck="Asked and answered.">
-  <div class="strip" aria-hidden="true"><i style="background:var(--sun)"></i><i style="background:var(--violet)"></i></div>
+<section class="band faq" id="faq">
   <div class="wrap">
-    <div><span class="tag">Questions</span><h2>Questions Prime <span>Is Tired Of.</span></h2><p class="sub">She answered each one once. She will not be repeating herself.</p></div>
+    <div><span class="tag">Questions</span><h2>Questions, <span>answered.</span></h2><p class="sub">Prime answered these herself. Maya fixed the spelling.</p></div>
     <div id="qs"></div>
   </div>
 </section>
 <div class="sm" aria-hidden="true"><div class="mt" id="m2"></div></div>
 
-<section class="band cta2" id="want" data-heck="Do not press that.">
-  <canvas id="sw2" aria-hidden="true"></canvas>
+<section class="band apply" id="contact">
   <div class="wrap">
-    <div class="ccard">
-      <h2>Want Something <span>Like This?</span></h2>
-      <p>Prime says no. Maya says fill in the form before she notices.</p>
-      <div class="dz"><a class="btn" href="#contact" id="dodge"><span>Contact us</span><i><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 C54 36 64 46 96 50 C64 54 54 64 50 96 C46 64 36 54 4 50 C36 46 46 36 50 4 Z" fill="currentColor"/></svg></i></a></div>
-      <p id="dnote" role="status"></p>
-    </div>
-    <div class="lc" id="lc"><img src="img/logo.png" alt="" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="band apply" id="contact" data-heck="">
-  <div class="wrap">
-    <form class="form" id="f" name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="apply">
+    <form class="form" id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact">
       <input type="hidden" name="services" id="svh">
       <p hidden><label>Leave this empty <input name="bot-field"></label></p>
       <div>
-        <span class="tag">Applications</span>
-        <h2>Fine. Tell Us <span>What You Want.</span></h2>
-        <p class="lead">Prime reads every application and rejects roughly half. Do not take it personally. She rejected Maya twice.</p>
-        <p class="or">Or watch from a safe distance.</p>
+        <span class="tag">Contact us</span>
+        <h2>Want something <span>like this?</span></h2>
+        <p class="lead2">Tick what you need and tell us a little about it. Maya replies by email. Prime supervises.</p>
+        <p class="or">Or find us here.</p>
         <div class="soc dk" data-soc></div>
       </div>
       <div>
-        <fieldset><legend>What do you want? Tick at least one.</legend><div class="chips" id="chips"></div></fieldset>
+        <fieldset><legend>What do you need? Tick at least one.</legend><div class="chips" id="chips"></div></fieldset>
         <div class="grid2">
           <label class="f" for="nm">Your name<input type="text" id="nm" name="name" autocomplete="name"></label>
           <label class="f" for="em">Email<input type="email" id="em" name="email" autocomplete="email"></label>
           <label class="f" for="bd">Budget<select id="bd" name="budget"><option>Under $1,000</option><option>$1,000 to $3,000</option><option>$3,000 to $8,000</option><option>$8,000 and up</option><option>Treats only (Prime's suggestion)</option></select></label>
-          <label class="f" for="tl">Timeline<select id="tl" name="timeline"><option>This month</option><option>In 1 to 3 months</option><option>No rush</option><option>Yesterday</option></select></label>
+          <label class="f" for="tl">Timeline<select id="tl" name="timeline"><option>This month</option><option>In 1 to 3 months</option><option>No rush</option></select></label>
         </div>
-        <label class="f" for="ms" style="margin-top:16px">Why should Prime care?<textarea id="ms" name="message" placeholder="What is it, who is it for, and how dramatic should it be?"></textarea></label>
-        <button class="send" type="submit">Submit for judgement</button>
+        <label class="f" for="ms" style="margin-top:16px">Tell us about the project<textarea id="ms" name="message" placeholder="What is it, and who is it for?"></textarea></label>
+        <button class="send" type="submit">Send it to Prime</button>
         <div id="msg" role="status" aria-live="polite"></div>
       </div>
     </form>
@@ -505,15 +358,12 @@ footer .marq{margin:0 calc(-1*max(5vw,16px))}
 
 <footer>
   <div class="wrap">
-    <div><img src="img/logo.png" alt="Maya 'n' Prime" loading="lazy"><p style="margin:18px 0 0"><a href="mailto:hello.mayaandprime@gmail.com">hello.mayaandprime@gmail.com</a></p><div class="soc" data-soc></div><p class="follow">Follow her. She will not follow back.</p></div>
-    <ul><li><a href="#work" data-tab="All">Work</a></li><li><a href="#work" data-tab="Prompts">Prompts</a></li><li><a href="#boss">The boss</a></li><li><a href="#process">Process</a></li></ul>
-    <ul><li><a href="#faq">Questions</a></li><li><a href="#contact">Apply anyway</a></li><li><a href="#top">Back to the top</a></li></ul>
+    <div><img src="img/logo.png" alt="Maya 'n' Prime" loading="lazy"><p style="margin:18px 0 0"><a href="mailto:hello.mayaandprime@gmail.com">hello.mayaandprime@gmail.com</a></p><div class="soc" data-soc></div></div>
+    <ul><li><a href="#work" data-tab="All">Work</a></li><li><a href="#work" data-tab="Prompts">Prompts</a></li><li><a href="#about">About</a></li></ul>
+    <ul><li><a href="#process">Process</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact us</a></li></ul>
   </div>
-  <div class="copy"><span>©2026 Maya 'n' Prime. Prime owns everything. Maya pays for it.</span><span>You scrolled all the way down here. Prime is, reluctantly, impressed.</span></div>
-  <div class="marq" style="margin-top:0"><div class="mt" id="m3"></div></div>
+  <div class="copy"><span>©2026 Maya 'n' Prime. Prime owns everything. Maya pays for it.</span><a href="#top">Back to the top</a></div>
 </footer>
-
-<a class="pill" href="#contact"><img src="img/prime.jpg" alt=""><span id="heck">You can still leave.</span></a>
 
 <dialog id="case" aria-labelledby="ct">
   <button class="x" type="button" id="cx" aria-label="Close this project">&times;</button>
@@ -533,10 +383,10 @@ const IC={heart:'<path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.
  eye:'<path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="15" cy="12" r="3" fill="currentColor"/>'};
 const svg=(k,s)=>'<svg viewBox="0 0 24 24" width="'+(s||20)+'" height="'+(s||20)+'" aria-hidden="true">'+IC[k]+'</svg>';
 
-/* marquees */
-const chipsData=[["No","heart","--lp"],["Absolutely not","eye","--violet",1],["Ask Maya","pearl","--cream"],["Fully booked","star","--mint"],["Do not pet the boss","heart","--tang"],["Maybe. For treats.","play","--sun"],["By appointment only","cam","--lilac"],["Side-eye included","eye","--mp",1]];
-const chipRow=chipsData.map(t=>'<span style="background:var('+t[2]+');color:var('+(t[3]?"--cream":"--wine")+')">'+svg(t[1])+t[0]+'</span>').join("");
-$("m1").innerHTML=chipRow+chipRow;$("m3").innerHTML=chipRow+chipRow;
+/* the pills across the hero: what we make, plus a little Prime */
+const PILLS=[["Websites","star","--lp"],["AI videos","cam","--violet",1],["Brand identity","heart","--cream"],["Ad images","eye","--mint"],["Prompts","play","--sun"],["Run by a chihuahua","heart","--tang"],["Side-eye included","eye","--lilac"],["Paid in treats","pearl","--mp",1]];
+const pillRow=PILLS.map(t=>'<span style="background:var('+t[2]+');color:var('+(t[3]?"--cream":"--wine")+')">'+svg(t[1])+t[0]+'</span>').join("");
+$("m1").innerHTML=pillRow+pillRow+pillRow+pillRow;
 const ST=["01_selfie","07_back_to_back","02_confessional","08_heart_cushion","03_kibble","09_in_full_bloom","04_tote","10_tea_time","05_gift_box","11_pedicure","06_the_date","12_big_bow"];
 const stRow=ST.map(s=>'<img src="img/st_'+s+'.png" alt="" loading="lazy">').join("");
 $("m2").innerHTML=stRow+stRow;
@@ -564,7 +414,7 @@ const P=[
 {id:"in-full-bloom",t:"In Full Bloom",c:"Ad Images",tags:["Photoshoot"],pr:"prompt-ruins",tall:1,m:{k:"img",src:"img/shoot_crouch.jpg",pos:"50% 70%"},g:RUING,
  rev:"I found my light in four seconds. Maya needed a lint roller.",made:["Two editorial stills in a plaster ruins set","Location, outfit and pose prompts","Two characters, kept true to their reference sheets"],w:SEED},
 {id:"prompt-prime",t:"The Confessional, Prime Edition",c:"Prompts",tags:["Video"],price:"$9",m:{k:"pr",bg:"--tang",st:"02_confessional"},res:VP,
- rev:"I did not approve this sale. Maya has been spoken to.",made:["The video prompt, word for word","The location and character prompts behind it","The settings, and which references to attach"]},
+ rev:"My best angles, in writing. Use them well.",made:["The video prompt, word for word","The location and character prompts behind it","The settings, and which references to attach"]},
 {id:"best-friend",t:"Man's Best Friend",c:"AI Videos",tags:["Confessional"],pr:"prompt-prime",m:VP,
  rev:"One take. I do not do second takes.",made:["A 5-second confessional in 9:16","One line, delivered with a smirk","The same set and stool as every episode"],w:MAGI},
 {id:"brand-book",t:"The Brand Book",c:"Brand Identity",tags:["Guidelines"],m:{k:"book",srcs:["img/bb_01.jpg","img/bb_06.jpg","img/bb_11.jpg"]},g:[["img/bb_06.jpg","Type"],["img/bb_08.jpg","Colours"],["img/bb_11.jpg","Prime, in print"],["img/bb_13.jpg","The photoshoot spread"]],
@@ -572,9 +422,9 @@ const P=[
 {id:"closet",t:"Prime's Closet",c:"Ad Images",tags:["Outfit sheets"],pr:"prompt-outfits",tall:1,m:{k:"mo",srcs:LOOKS.map(l=>"img/look_"+l[0]+".jpg")},g:LOOKG,
  rev:"Six looks. I want sixty.",made:["Six outfits for one character","Front, back and close-up views of each","The same face in every look"],w:SEED},
 {id:"this-website",t:"This Website",c:"Website",tags:["Design and build"],m:{k:"img",src:"img/site.jpg",pos:"50% 0%"},
- rev:"I asked for no visitors. They built a door anyway.",made:["One page, filtered by service","Every project opens as its own case","A swirl that never stops. Prime insisted."],w:"Designed and coded by hand."},
+ rev:"A whole website about me. Finally.",made:["One page, filtered by service","Every project opens as its own case","Sparkles that follow the cursor. Prime insisted."],w:"Designed and coded by hand."},
 {id:"prompt-ruins",t:"The Ruins Photoshoot",c:"Prompts",tags:["Images"],price:"$12",tall:1,m:{k:"pr",bg:"--blue",st:"09_in_full_bloom"},g:RUING,
- rev:"You will not find your light as fast as I did.",made:["The location prompt for the plaster ruins","The two-character scene prompt","The pose prompts for both stills"]},
+ rev:"I found my light in four seconds. This is how.",made:["The location prompt for the plaster ruins","The two-character scene prompt","The pose prompts for both stills"]},
 {id:"stickers",t:"The Sticker Pack",c:"Brand Identity",tags:["Illustration"],pr:"prompt-stickers",cb:"--violet",m:{k:"st"},
  rev:"Twelve stickers of me. Maya is in a few, by accident.",made:["12 die-cut stickers","Transparent files, ready for any colour","Two packs, one drawing style"],w:"Drawn on Higgsfield with Seedream."},
 {id:"wardrobe",t:"Maya's Wardrobe",c:"Ad Images",tags:["Outfit sheets"],pr:"prompt-outfits",tall:1,m:{k:"img",src:"img/mw_1.jpg",pos:"50% 10%"},g:[["img/mw_1.jpg","Pink knit"],["img/mw_2.jpg","Denim days"],["img/mw_3.jpg","Cat-eye cool"],["img/mw_4.jpg","Burgundy suit"]],
@@ -586,13 +436,13 @@ const P=[
 {id:"social-kit",t:"The Social Kit",c:"Brand Identity",tags:["Instagram","TikTok"],tall:1,m:{k:"ph"},g:[["img/ph_ig.jpg","Instagram profile"],["img/ph_reel.jpg","A Reel, with the logo in its corner"],["img/ph_tt.jpg","TikTok profile"]],
  rev:"The profile picture should be my face. I was outvoted. Once.",made:["A profile picture for Instagram and TikTok","Profile and feed mockups","A logo overlay for 9:16 videos"]},
 {id:"prompt-outfits",t:"The Outfit Sheet",c:"Prompts",tags:["Images"],price:"$9",tall:1,m:{k:"pr",bg:"--violet",st:"12_big_bow"},g:LOOKG,
- rev:"It will not look this good on your dog.",made:["The three-panel outfit sheet prompt","How one face stays the same in every look","Six finished looks to copy from"]},
+ rev:"Six looks, one face. Mine, ideally.",made:["The three-panel outfit sheet prompt","How one face stays the same in every look","Six finished looks to copy from"]},
 {id:"the-set",t:"The Confessional Set",c:"Ad Images",tags:["Location"],pr:"prompt-set",tall:1,m:{k:"img",src:"img/set_violet.jpg",pos:"50% 62%"},g:SETG,
  rev:"A stool, a wall and silence. My natural habitat.",made:["Two empty interview sets in 9:16","Built around one black stool","Framed for a seated guest, or a seated chihuahua"],w:SEED},
 {id:"prompt-stickers",t:"The Sticker Pack Prompt",c:"Prompts",tags:["Stickers"],price:"$7",m:{k:"pr",bg:"--sun",st:"07_back_to_back"},res:{k:"st"},
- rev:"Twelve stickers of me. You may look. Briefly.",made:["The sticker sheet prompt","The drawing style, described line by line","How to add new stickers that match"]},
+ rev:"Twelve stickers of me. A strong start.",made:["The sticker sheet prompt","The drawing style, described line by line","How to add new stickers that match"]},
 {id:"prompt-set",t:"The Confessional Set Prompt",c:"Prompts",tags:["Location"],price:"$7",tall:1,m:{k:"pr",bg:"--wine",st:"10_tea_time"},g:SETG,
- rev:"It is a room with a stool. You could have guessed.",made:["The location prompt for the violet room","The edit that took the ceiling away","The dark room version"]}
+ rev:"A stool, a wall and good light. Everything I need.",made:["The location prompt for the violet room","The edit that took the ceiling away","The dark room version"]}
 ];
 const CATS=["All","Website","AI Videos","Brand Identity","Ad Images","Prompts"];
 const SHORT={"Website":"Website","AI Videos":"AI video","Brand Identity":"Brand identity","Ad Images":"Ad image","Prompts":"Prompt"};
@@ -607,16 +457,16 @@ const tile=p=>{const m=p.m;
  if(m.k==="book")return '<div class="cmp c-book">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';
  if(m.k==="st")return '<div class="cmp c-st">'+stTile.map(s=>'<img src="img/st_'+s[0]+'.png" alt="" loading="lazy" style="left:'+s[1]+';top:'+s[2]+';width:'+s[3]+';transform:rotate('+s[4]+'deg)">').join("")+'</div>';
  if(m.k==="ph")return '<div class="cmp c-ph"><img src="img/ph_ig.jpg" alt="" loading="lazy"></div>';
- if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Not for sale</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.png" alt="" loading="lazy"></div><span class="pz">'+p.price+'</span>';
+ if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Prompt</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.png" alt="" loading="lazy"></div><span class="pz">'+p.price+'</span>';
  return '<div class="cmp c-mo">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';};
 const tagRow=p=>'<span>'+SHORT[p.c]+'</span>'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join("");
-const grid=$("grid"),tabs=$("tabs"),count=$("count"),heck=$("heck"),work=$("work");
+const grid=$("grid"),tabs=$("tabs"),count=$("count");
 grid.innerHTML=P.map(p=>'<article class="card" data-c="'+esc(p.c)+'"><div class="tags">'+tagRow(p)+'</div><a class="frame" href="#p-'+p.id+'" data-id="'+p.id+'"><div class="media">'+tile(p)+'</div><span class="name">'+esc(p.t)+'</span><span class="meta">'+esc(p.c)+'</span><span class="go">'+(p.price?p.price+" ":"View ")+'&rarr;</span></a></article>').join("");
 tabs.innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
 const filter=c=>{let n=0;grid.querySelectorAll(".card").forEach(el=>{const on=c==="All"||el.dataset.c===c;el.hidden=!on;if(on)n++});
  count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));
- $("tabnote").hidden=c!=="Prompts";work.dataset.heck=c==="Prompts"?"Hands off the prompts.":"Looking is free. For now."};
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter(b.dataset.c);heck.textContent=work.dataset.heck});
+ $("tabnote").hidden=c!=="Prompts"};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filter(b.dataset.c)});
 filter("All");
 document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>filter(a.dataset.tab)));
 const vg=$("vg"),vl=$("vl");
@@ -628,13 +478,12 @@ grid.querySelectorAll(".frame").forEach(a=>{const v=a.querySelector("video");if(
 
 /* a project, opened */
 const dlg=$("case"),cm=$("cm"),cb=$("cb");
-const buyBtn=p=>'<a class="buy" href="#contact" data-svc="Prompts" data-note="I would like to buy the prompt: '+esc(p.t)+' ('+p.price+').">Buy it anyway</a>';
-const caseMedia=p=>{const m=p.res||p.m;let h;
- if(m.k==="vid")h='<video controls playsinline preload="metadata" poster="'+m.poster+'" src="'+m.src+'"></video>';
- else if(m.k==="st")h='<div class="stg">'+ST.map(s=>'<img src="img/st_'+s+'.png" alt="">').join("")+'</div>';
- else if(p.g)h='<div class="gwrap"><div class="gal'+(p.tall?" tall":"")+'">'+p.g.map(g=>'<figure><img src="'+g[0]+'" alt=""><figcaption>'+esc(g[1])+'</figcaption></figure>').join("")+'</div><div class="ga"><button type="button" data-g="-1" aria-label="Previous image">&larr;</button><button type="button" data-g="1" aria-label="Next image">&rarr;</button></div></div>';
- else h='<img src="'+m.src+'" alt="'+esc(p.t)+'">';
- return (p.price?'<span class="stamp">Prime says no</span>':"")+h;};
+const buyBtn=p=>'<a class="buy" href="#contact" data-svc="Prompts" data-note="I would like to buy the prompt: '+esc(p.t)+' ('+p.price+').">Buy the prompt</a>';
+const caseMedia=p=>{const m=p.res||p.m;
+ if(m.k==="vid")return '<video controls playsinline preload="metadata" poster="'+m.poster+'" src="'+m.src+'"></video>';
+ if(m.k==="st")return '<div class="stg">'+ST.map(s=>'<img src="img/st_'+s+'.png" alt="">').join("")+'</div>';
+ if(p.g)return '<div class="gwrap"><div class="gal'+(p.tall?" tall":"")+'">'+p.g.map(g=>'<figure><img src="'+g[0]+'" alt=""><figcaption>'+esc(g[1])+'</figcaption></figure>').join("")+'</div><div class="ga"><button type="button" data-g="-1" aria-label="Previous image">&larr;</button><button type="button" data-g="1" aria-label="Next image">&rarr;</button></div></div>';
+ return '<img src="'+m.src+'" alt="'+esc(p.t)+'">';};
 const caseBody=p=>{const q=p.pr&&byId(p.pr);
  return '<div class="ctags">'+tagRow(p)+'</div><h2 id="ct">'+esc(p.t)+'</h2>'
  +'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>'
@@ -642,7 +491,7 @@ const caseBody=p=>{const q=p.pr&&byId(p.pr);
  +(p.w?'<p class="with">'+esc(p.w)+'</p>':"")
  +(p.price?'<div class="buyrow"><div><b>Buy this prompt</b><span>Sample price. Checkout moves to Contra soon.</span></div><b>'+p.price+'</b>'+buyBtn(p)+'</div>':"")
  +(q?'<div class="buyrow"><div><b>The prompt is for sale</b><span>'+esc(q.t)+', '+q.price+'</span></div><button type="button" class="buy" data-open="'+q.id+'">See the prompt</button></div>':"")
- +'<div class="want"><div><h3>Want something like this?</h3><p>Prime says no. Ask anyway.</p></div><a class="btn" href="#contact" data-svc="'+esc(p.c)+'"><span>Contact us</span><i>'+svg("heart",22)+'</i></a></div>'};
+ +'<div class="want"><div><h3>Want something like this?</h3><p>Tell us what you need.</p></div><a class="btn" href="#contact" data-svc="'+esc(p.c)+'"><span>Contact us</span><i>'+svg("heart",22)+'</i></a></div>'};
 const openCase=id=>{const p=byId(id);if(!p)return;const col=PANEL[p.c];
  cm.style.setProperty("--cb","var("+(p.cb||col[0])+")");cm.style.setProperty("--cc","var("+(p.cb?"--cream":col[1])+")");
  cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id)};
@@ -655,12 +504,12 @@ dlg.addEventListener("close",()=>{cm.innerHTML="";if(location.hash.indexOf("#p-"
 if(location.hash.indexOf("#p-")===0)openCase(location.hash.slice(3));
 
 /* process and questions */
-const STEPS=[["You Apply.","Prime sees it. Prime does nothing.","Tick the services you want and tell us your budget. It takes two minutes.","03_kibble","--lilac"],["Maya Calls You.","Prime listens in and judges your lighting.","One short call to agree the scope, the price and the dates.","01_selfie","--mint"],["We Make It.","Prime supervises from a cushion.","Drafts arrive in rounds, with room for your changes.","08_heart_cushion","--peach"],["You Get It.","Prime takes the credit.","Final files, ready to post. The prompts too, if you want them.","05_gift_box","--butter"]];
+const STEPS=[["You get in touch.","Prime reads it. Eventually.","Tick the services you want and tell us your budget. It takes two minutes.","03_kibble","--lilac"],["Maya calls you.","Prime listens in and judges your lighting.","One short call to agree the scope, the price and the dates.","01_selfie","--mint"],["We make it.","Prime supervises from a cushion.","Drafts arrive in rounds, with room for your changes.","08_heart_cushion","--peach"],["You get it.","Prime takes the credit.","Final files, ready to post. The prompts too, if you want them.","05_gift_box","--butter"]];
 $("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" style="background:var('+s[4]+')"><img src="img/st_'+s[3]+'.png" alt="" loading="lazy"></div><div class="bd"><small>Step '+(i+1)+'</small><h3>'+s[0]+'</h3><p class="pv">'+s[1]+'</p><p class="rl">'+s[2]+'</p></div></article>').join("");
-const QS=[["Can I speak to Prime directly?","No. You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys. Prime's own fee is paid in treats."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes. Open the Prompts tab in the work section. Prime hates it. Maya set the prices."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real. Please do not mention either fact to Prime."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
+const QS=[["Can I speak to Prime directly?","You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes. Open the Prompts tab at the top. Each one is the exact prompt behind a Maya 'n' Prime video or image."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
 $("qs").innerHTML=QS.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join("");
 
-/* the application form */
+/* the contact form */
 const SV=["Website","AI Videos","Brand Identity","Ad Images","Prompts"];
 $("chips").innerHTML=SV.map((s,i)=>'<label class="chip"><input type="checkbox" id="sv'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
 document.addEventListener("click",e=>{const a=e.target.closest("[data-svc]");if(!a)return;if(dlg.open)dlg.close();
@@ -670,52 +519,14 @@ const f=$("f"),msg=$("msg"),MAIL="hello.mayaandprime@gmail.com";
 f.addEventListener("submit",async e=>{e.preventDefault();
  const picked=SV.filter((s,i)=>$("sv"+i).checked),nm=$("nm").value.trim(),em=$("em").value.trim();msg.className="";
  if(!picked.length){msg.className="err";msg.textContent="Tick at least one service. Prime refuses to guess.";return}
- if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className="err";msg.textContent="We need your name and a real email. Prime does not do carrier pigeons.";return}
- $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sneaking it past Prime.";
+ if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className="err";msg.textContent="We need your name and a real email address to reply.";return}
+ $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
-  if(!r.ok)throw new Error("not sent");f.reset();msg.textContent="Received, "+nm+". Prime is pretending she has not seen it. Maya will reply by email.";}
+  if(!r.ok)throw new Error("not sent");f.reset();msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";}
  catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\n\n"+$("ms").value.trim();
-  msg.className="err";msg.textContent="Prime chewed through the cable, so the form did not send. Your answers are safe.";
-  const a=document.createElement("a");a.className="buy";a.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Application: "+picked.join(", "))+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";msg.appendChild(a)}
+  msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
+  const a=document.createElement("a");a.className="buy";a.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Project enquiry: "+picked.join(", "))+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";msg.appendChild(a)}
  b.disabled=false});
-
-/* Prime, heckling from the corner */
-$("leave").addEventListener("click",()=>{$("gotcha").hidden=false});
-const pill=document.querySelector(".pill");
-const io=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const h=en.target.dataset.heck;pill.classList.toggle("off",h==="");if(h)heck.textContent=h}},{rootMargin:"-45% 0px -45% 0px"});
-document.querySelectorAll("[data-heck]").forEach(s=>io.observe(s));
-const dz=$("dodge"),dnote=$("dnote");let dc=0;
-if(!still&&matchMedia("(hover:hover) and (pointer:fine)").matches)dz.addEventListener("pointerenter",()=>{
- if(dc===0){dz.style.transform="translate(210px,0)";dnote.textContent="Prime moved the button."}
- else if(dc===1){dz.style.transform="translate(70px,78px)";dnote.textContent="She moved it again. One more try."}
- else dnote.textContent="Fine. She is bored now. Press it.";dc++});
-const TITLE=document.title;let tt;
-document.addEventListener("visibilitychange",()=>{clearTimeout(tt);document.title=document.hidden?"Good. Stay away.":"Oh. You are back.";if(!document.hidden)tt=setTimeout(()=>{document.title=TITLE},2600)});
-
-/* the swirl from the brand book, drawn live */
-const FS="uniform vec2 r;uniform vec2 c;uniform float t;uniform float sc;void main(){vec2 p=(vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)-c)/sc;float R=length(p)+.001;for(int i=0;i<14;i++){float z=clamp(R/1.1,0.,1.6);float a=radians(-14.-55.*z);float co=cos(a);float si=sin(a);float ay=.52+.33*clamp(z,0.,1.);vec2 q=p-vec2(.26,-.06)*R;float u=q.x*co+q.y*si;float v=(-q.x*si+q.y*co)/ay;R=.5*R+.5*(sqrt(u*u+v*v)+.0001);}float f=sin(6.2831853*(sqrt(R*R+.0025)/.125-t));\n#ifdef AA\nfloat e=clamp(.5+.5*f/max(fwidth(f),.0001),0.,1.);\n#else\nfloat e=smoothstep(-.08,.08,f);\n#endif\ngl_FragColor=vec4(mix(vec3(1.),vec3(.9098,.1569,.4784),e),1.);}";
-const swirl=(cv,box,centre,zoom)=>{let gl=null;try{gl=cv.getContext("webgl",{antialias:false,alpha:false})}catch(_){}
- let dead=false;const fail=()=>{dead=true;cv.hidden=true;box.classList.add("nogl")};if(!gl){fail();return}
- const ext=gl.getExtension("OES_standard_derivatives");
- const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
- const vs=mk(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}");
- const fs=mk(gl.FRAGMENT_SHADER,(ext?"#extension GL_OES_standard_derivatives : enable\n#define AA\n":"")+"#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"+FS);
- if(!vs||!fs){fail();return}const pg=gl.createProgram();gl.attachShader(pg,vs);gl.attachShader(pg,fs);gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS)){fail();return}
- gl.useProgram(pg);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- const la=gl.getAttribLocation(pg,"a");gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
- const U=n=>gl.getUniformLocation(pg,n),ur=U("r"),uc=U("c"),ut=U("t"),us=U("sc");let T=.2,last=0,on=false,raf=0,skip=false;
- const fit=()=>{const d=Math.min(1.5,devicePixelRatio||1),w=Math.max(2,Math.round(cv.clientWidth*d)),h=Math.max(2,Math.round(cv.clientHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-  const k=centre();gl.viewport(0,0,w,h);gl.uniform2f(ur,w,h);gl.uniform2f(uc,w*k[0],h*k[1]);gl.uniform1f(us,Math.min(w,h)*zoom)};
- const draw=()=>{gl.uniform1f(ut,T);gl.drawArrays(gl.TRIANGLES,0,3)};
- const loop=now=>{raf=0;if(!on||dead)return;skip=!skip;if(!skip){T+=Math.min(.1,(now-last)/1000)*.085;last=now;draw()}raf=requestAnimationFrame(loop)};
- fit();draw();addEventListener("resize",()=>{if(!dead){fit();draw()}});cv.addEventListener("webglcontextlost",e=>{e.preventDefault();fail()});
- if(still)return;
- const go=v=>{on=v&&!document.hidden;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};let vis=false;
- new IntersectionObserver(es=>{vis=es[0].isIntersecting;go(vis)}).observe(cv);
- document.addEventListener("visibilitychange",()=>go(vis))};
-swirl($("sw1"),$("swbox"),()=>[.52,.45],1);
-const sw2=$("sw2"),lc=$("lc");
-swirl(sw2,$("want"),()=>{const a=sw2.getBoundingClientRect(),b=lc.getBoundingClientRect();return a.width?[(b.left+b.width/2-a.left)/a.width,(b.top+b.height/2-a.top)/a.height]:[.7,.5]},1.25);
 
 /* sparkles */
 const cv=$("spark"),cx=cv.getContext("2d");let PT=[],W=0,H=0,run=false,lx=-99,ly=-99;
