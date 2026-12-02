@@ -47,7 +47,7 @@ h3{font-size:26px;line-height:1}
 .nav .cta{background:var(--sun);border-radius:var(--r);padding:0 20px;min-height:44px;display:inline-flex;align-items:center;font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .nav .cta:hover{background:var(--wine);color:var(--cream)}
 /* hero: headline, subtitle and pills on burgundy; toggles and projects on cream */
-.htop{background:var(--wine);color:var(--cream);text-align:center;min-height:calc(80vh - 14px);min-height:calc(80svh - 14px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.htop{position:relative;background:var(--wine);color:var(--cream);text-align:center;min-height:calc(80vh - 14px);min-height:calc(80svh - 14px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
 .hin{padding:clamp(84px,13.5vh,126px) max(5vw,16px) 0;display:grid;align-content:center;justify-items:center}
 .htop h1{font-size:clamp(40px,min(7.2vw,11.5vh),104px);line-height:.92}
 .htop h1 span{display:block;color:var(--lp)}
@@ -71,12 +71,32 @@ h3{font-size:26px;line-height:1}
 }
 @keyframes hpop{from{opacity:0;scale:.5}}
 @keyframes hbob{50%{translate:0 -9px}}
+/* hero stickers on phones and tablets: two, sized and placed by script to fit the free space */
+.hsm{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hsm img{position:absolute;height:auto;max-width:none;filter:drop-shadow(0 8px 10px rgba(30,0,14,.4));rotate:var(--a);animation:hpop .6s cubic-bezier(.3,1.5,.5,1) var(--p) backwards,hbob 6.5s ease-in-out var(--d) infinite}
+.hsm .m1{--a:-8deg;--p:.15s;--d:0s}
+.hsm .m2{--a:-6deg;--p:.35s;--d:-2.4s}
+@media(min-width:1100px) and (min-height:540px){.hsm{display:none!important}}
 .strip i{flex:1}
 .hbot{padding:40px max(5vw,16px) clamp(56px,7vw,104px)}
 .tabs{display:flex;gap:4px;background:#fff;border:2px solid var(--wine);padding:6px;border-radius:var(--r);width:max-content;max-width:100%;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;border:0;background:none;font-weight:800;font-size:15px;text-transform:uppercase;padding:0 20px;border-radius:var(--r);cursor:pointer;white-space:nowrap;min-height:44px}
 .tabs button:hover{background:var(--butter)}
 .tabs button[aria-pressed=true]{background:var(--wine);color:var(--cream)}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.filters .tabs{margin:0}
+.price{position:relative}
+.price>button{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--wine);border:2px solid var(--wine);border-radius:var(--r);min-height:60px;padding:0 20px 0 24px;font:inherit;font-weight:800;font-size:15px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.price>button:hover{background:var(--butter)}
+.price>button.on{background:var(--wine);color:var(--cream)}
+.price>button svg{transition:rotate .25s}
+.price>button[aria-expanded=true] svg{rotate:180deg}
+.pmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:#fff;border:2px solid var(--wine);border-radius:var(--r);padding:6px;width:max-content;min-width:100%;display:grid;gap:4px;box-shadow:0 14px 30px rgba(91,0,41,.18)}
+.pmenu[hidden]{display:none}
+.pmenu button{display:flex;align-items:center;justify-content:space-between;gap:18px;border:0;background:none;color:var(--wine);font:inherit;font-weight:800;font-size:15px;text-transform:uppercase;text-align:left;padding:0 18px;min-height:44px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
+.pmenu button:hover{background:var(--butter)}
+.pmenu button[aria-pressed=true]{background:var(--wine);color:var(--cream)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #tabnote{margin:18px auto 0;text-align:center;font-weight:700;font-size:17px;max-width:60ch}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:34px;border-bottom:2px solid rgba(91,0,41,.15);padding-bottom:8px}
 #count{margin:0;font-weight:900;font-size:22px;text-transform:uppercase}
@@ -90,6 +110,11 @@ h3{font-size:26px;line-height:1}
 .grid:not(.list) .tags{margin:2px 2px 8px}
 .grid:not(.list) .frame,.grid:not(.list) .media{border-radius:calc(var(--r) - 2px - var(--pad))}
 .tags{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px;min-height:30px}
+.tags .cp,.tags .cr{margin-right:auto}
+.cp{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--wine);border:2px solid var(--wine);border-radius:var(--r);padding:0 12px;min-height:32px;font:inherit;font-weight:800;font-size:13px;line-height:1;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.cp:hover{background:var(--butter)}
+.cp.done{background:var(--mint)}
+.tags .cr{display:grid;place-items:center;width:32px;height:32px;padding:0;background:var(--sun);color:var(--wine)}
 .tags span,.ctags span,.step small,.per h3 small{background:var(--wine);color:var(--cream);font-weight:800;font-size:13px;line-height:1;letter-spacing:0;text-transform:uppercase;padding:8px 12px 9px;border-radius:var(--r);white-space:nowrap}
 .frame{position:relative;display:block;text-decoration:none;color:var(--wine);border-radius:var(--r)}
 .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--wine);border-radius:var(--r)}
@@ -102,6 +127,16 @@ h3{font-size:26px;line-height:1}
 .pb,.pz{position:absolute;left:12px;top:12px;height:40px;min-width:40px;border-radius:var(--r);display:grid;place-items:center;font-weight:900;font-size:18px;line-height:1}
 .pb{background:var(--sun)}
 .pz{background:var(--cream);padding:0 14px}
+.pz.free{background:var(--mint);font-size:16px;text-transform:uppercase}
+.freebox{background:var(--mint);border-radius:var(--r);padding:16px;display:grid;gap:14px}
+.fhead{display:flex;align-items:center;gap:14px;padding-left:6px}
+.fhead div{flex:1}
+.fhead b,.psh b{display:block;font-weight:900;text-transform:uppercase;line-height:1.1}
+.fhead span{font-size:15px;line-height:1.3;display:block;margin-top:3px}
+.pstep{display:grid;gap:8px}
+.psh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-left:6px}
+.ptext{margin:0;background:#fff;border:2px solid var(--wine);border-radius:var(--r);padding:16px 18px;max-height:230px;overflow:auto;white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.5;overscroll-behavior:contain}
+.buy.done{background:var(--violet)}
 .cmp{position:absolute;inset:0}
 .c-logo{background:var(--wine);display:grid;place-items:center}
 .c-logo img{width:80%}
@@ -265,7 +300,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer .wrap>div:first-child{grid-column:1/-1}
 }
-@media(max-width:780px){.tabs{flex-wrap:wrap;justify-content:center;width:auto}}
+@media(max-width:780px){.tabs{flex-wrap:wrap;justify-content:center;width:auto}.pmenu{right:auto;left:50%;translate:-50% 0}.fhead{flex-wrap:wrap}.fhead div{flex:1 1 100%}}
 @media(max-width:600px){
  .htop h1{font-size:min(12vw,9.5vh)}
  .grid{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -283,7 +318,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
  .buyrow{flex-wrap:wrap}
  .buyrow div{flex:1 1 100%}
 }
-@media(prefers-reduced-motion:reduce){.mt,.hst img{animation:none}.hst img{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.mt,.hst img,.hsm img{animation:none}.hst img{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -296,6 +331,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 <main>
 <section id="top">
   <div class="htop">
+    <div class="hsm" aria-hidden="true" hidden><img class="m1" src="img/hs_01_selfie.webp" alt="" width="480" height="398" decoding="async" draggable="false"><img class="m2" src="img/hs_08_heart_cushion.webp" alt="" width="480" height="406" decoding="async" draggable="false"></div>
     <div class="hst" aria-hidden="true">
       <img class="s1" src="img/hs_01_selfie.webp" alt="" width="480" height="398" loading="lazy" decoding="async" draggable="false">
       <img class="s2" src="img/hs_10_tea_time.webp" alt="" width="480" height="464" loading="lazy" decoding="async" draggable="false">
@@ -311,8 +347,19 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
   <div class="strip" aria-hidden="true"><i style="background:var(--sun)"></i><i style="background:var(--violet)"></i></div>
   <div class="hbot" id="work">
     <div class="wrap">
-      <div class="tabs" id="tabs" role="group" aria-label="Filter the work by service"></div>
-      <p id="tabnote" hidden>Each one is the exact prompt behind a Maya 'n' Prime video or image. Sample prices for now.</p>
+      <div class="filters">
+        <div class="tabs" id="tabs" role="group" aria-label="Filter the work by service"></div>
+        <div class="price" id="price">
+          <button type="button" id="pbtn" aria-expanded="false" aria-controls="pmenu"><span id="plbl">Pricing</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pmenu" id="pmenu" role="group" aria-label="Filter the prompts by price" hidden>
+            <button type="button" data-pr="all" aria-pressed="true">All prices</button>
+            <button type="button" data-pr="free" aria-pressed="false">Free</button>
+            <button type="button" data-pr="paid" aria-pressed="false">Paid</button>
+          </div>
+        </div>
+      </div>
+      <p id="tabnote" hidden>Each one is the exact prompt behind a Maya 'n' Prime video or image. The free ones copy in one tap. Sample prices for now.</p>
+      <p class="sr" id="live" aria-live="polite"></p>
       <div class="tools">
         <p id="count" aria-live="polite"></p>
         <div class="view" role="group" aria-label="Layout"><button type="button" id="vg" aria-pressed="true">Grid</button><button type="button" id="vl" aria-pressed="false">List</button></div>
@@ -406,6 +453,9 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IC={heart:'<path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/>',
  star:'<path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/>',
  play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 15.5V6a3 3 0 0 1 3-3h7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ check:'<path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
  cam:'<rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="13" r="3.5" fill="currentColor"/>',
  pearl:'<circle cx="6" cy="12" r="3.4" fill="currentColor"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><circle cx="18" cy="12" r="3.4" fill="currentColor"/>',
  eye:'<path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="15" cy="12" r="3" fill="currentColor"/>'};
@@ -415,6 +465,23 @@ const svg=(k,s)=>'<svg viewBox="0 0 24 24" width="'+(s||20)+'" height="'+(s||20)
 const PILLS=[["Websites","star","--lp"],["AI videos","cam","--violet",1],["Brand identity","heart","--cream"],["Ad images","eye","--mint"],["Prompts","play","--sun"],["Run by a chihuahua","heart","--tang"],["Side-eye included","eye","--lilac"],["Paid in treats","pearl","--mp",1]];
 const pillRow=PILLS.map(t=>'<span style="background:var('+t[2]+');color:var('+(t[3]?"--cream":"--wine")+')">'+svg(t[1])+t[0]+'</span>').join("");
 $("m1").innerHTML=$("m3").innerHTML=pillRow+pillRow+pillRow+pillRow;
+/* hero stickers on smaller screens */
+(()=>{const box=document.querySelector(".hsm");if(!box)return;const [s1,s2]=box.querySelectorAll("img"),desk=matchMedia("(min-width:1100px) and (min-height:540px)");
+ const htop=document.querySelector(".htop"),h1=htop.querySelector("h1"),lead=htop.querySelector(".lead"),pills=htop.querySelector(".marq"),nav=document.querySelector(".nav");
+ const lines=el=>{const r=document.createRange();r.selectNodeContents(el);return [...r.getClientRects()].filter(x=>x.width>2)};
+ const place=()=>{if(desk.matches){box.hidden=true;return}
+  const o=htop.getBoundingClientRect(),W=htop.clientWidth,g=10,bob=10,pad=Math.max(W*.03,8),cap=Math.min(170,W*.3);
+  const L=lines(h1),T=lines(lead);if(!L.length||!T.length)return;
+  const l1=L[0],l2=L[L.length-1],tl=T[T.length-1],navB=12+nav.offsetHeight;
+  /* Maya and Prime: left of the first headline line, between the menu and the second line */
+  /* beside the first line, or above the headline when that leaves more room */
+  const top1=navB+g,sideB=l2.top-o.top-g,sideW=Math.min(cap,l1.left-o.left-g-pad,(sideB-top1-bob)/.96),upB=Math.min(l1.top,T[0].top)-o.top-g,upW=Math.min(cap,W/2-pad-g,(upB-top1-bob)/.96),bot1=upW>sideW?upB:sideB,w1=Math.max(sideW,upW);
+  /* Prime on the cushion: right side, between the subtitle and the pills */
+  const top2=tl.bottom-o.top+g,bot2=pills.getBoundingClientRect().top-o.top-g,w2=Math.min(cap,(bot2-top2-bob)/.95);
+  const set=(el,w,y0,y1,side,r)=>{if(w<58){el.style.display="none";return}el.style.display="";el.style.width=w+"px";el.style.top=(y0+(y1-y0-w*r)/2+bob/2)+"px";el.style.left=side?"auto":pad+"px";el.style.right=side?pad+"px":"auto"};
+  set(s1,w1,top1,bot1,0,.83);set(s2,w2,top2,bot2,1,.85);box.hidden=false};
+ let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(place)};
+ addEventListener("resize",later);desk.addEventListener("change",later);document.fonts.ready.then(later);later()})();
 const ST=["01_selfie","07_back_to_back","02_confessional","08_heart_cushion","03_kibble","09_in_full_bloom","04_tote","10_tea_time","05_gift_box","11_pedicure","06_the_date","12_big_bow"];
 const stRow=ST.map(s=>'<img src="img/st_'+s+'.png" alt="" loading="lazy">').join("");
 $("m2").innerHTML=stRow+stRow;
@@ -435,6 +502,7 @@ const SETG=[["img/set_violet.jpg","The violet room"],["img/set_dark.jpg","The da
 const VP={k:"vid",src:"vid/prime.mp4",poster:"img/v_prime.jpg"},VM={k:"vid",src:"vid/maya.mp4",poster:"img/v_maya.jpg"};
 const VPF={k:"vid",src:"vid/perfume.mp4",poster:"img/vp_perfume.jpg",pv:"vid/perfume_card.mp4",pp:"img/vc_perfume.jpg"},VVT={k:"vid",src:"vid/vitamins.mp4",poster:"img/vp_vitamins.jpg",pv:"vid/vitamins_card.mp4",pp:"img/vc_vitamins.jpg"},VBY={k:"vid",wide:1,src:"vid/baryons.mp4",poster:"img/vp_baryons.jpg",pv:"vid/baryons_card.mp4",pp:"img/vc_baryons.jpg"};
 const MAGI="Made on Higgsfield with Magi-2.",SEED="Made on Higgsfield with Seedream.";
+const PRM={"stickers": [["The prompt", "Match the attached sticker sheet exactly: the same drawing style, line weight, colours, white borders and the same Maya and Prime, drawn as six new stickers. A sheet of six die-cut stickers arranged with space between them on a plain warm cream background, each sticker a small illustrated scene with a thick clean white border following its outline and a soft drop shadow beneath. Style: loose hand-drawn ink illustration with confident dark oxblood brown ink lines, scratchy cross-hatching for dark hair and dark clothing, and flat spot colour fills in soft peony pink, tangerine orange and deep oxblood, with cream fills for light areas, like a modern lifestyle brand sticker pack. The two characters match the attached references: Maya, a young woman with warm deep brown skin filled in a flat warm brown, very long voluminous dark spiral curls drawn as ink loops, and oversized white sunglasses; Prime, a tiny white smooth-coated chihuahua with huge upright pointed ears with pink insides, a half-lidded side-eye, a small smirk, a tangerine beret and a pearl collar. Sticker one: Maya and Prime stand back to back, Maya with her arms crossed and Prime with her front paws crossed, chins lifted. Sticker two: Prime lounges on a plump peony pink heart-shaped cushion, filing her tiny claws with a nail file, eyes half closed. Sticker three: Maya and Prime peek out of matching giant pleated ruffs in soft peony pink, their faces framed like the centres of two flowers. Sticker four: Prime sips from a tiny peony pink teacup with curls of steam rising, eyes sliding sideways with a knowing smirk. Sticker five: Maya kneels and paints Prime's tiny toenails peony pink while Prime holds her paw out like a queen. Sticker six: Prime strikes a pose in a giant tangerine bow and a long pearl necklace, one front paw lifted. The stickers carry pictures alone, crisp lines, clean flat colour, print-ready illustration."]], "set": [["Step 1: the room", "Vertical straight-on shot of a single vacant designer stool in the middle of a circular broadcast studio, the camera at the height of the seat and facing the back wall squarely, the stool centered in the lower half of the frame with its whole shape visible from the seat to the base plate, open carpet in front of it and clear floor on both sides. The stool is a tall sculptural bar stool shaped like the letter Z, formed from one continuous band of dark espresso bent wood with a fine satin grain: a slim saddle seat on top that dips gently in the middle and lifts at both edges, folding in a tight smooth curve into a long diagonal spine that slopes down and folds again into a flat rectangular base plate resting on the floor. A thin polished chrome rod runs from beneath the seat down through a narrow slot in the diagonal spine and bends into a triangular wire footrest that lands on the base plate, catching bright highlights. The stool is turned at a three-quarter angle so the full Z profile reads clearly, lit softly from the front. Behind it, smooth curved walls in pale lilac gray run plain and clean across the whole width of the frame. Above the walls a continuous cove of violet purple light washes downward, strongest at the top and fading toward the floor. At the top of the frame a dark ceiling of fine black slats curves around the room, holding the lower edge of a large black ceiling disc with concentric rings glowing bright warm white. Plush pale blue gray carpet with a soft brushed texture covers the floor, carrying a faint violet reflection and a soft contact shadow beneath the base plate. The stool sharp and detailed, the wall and ceiling behind it slightly soft, the room quiet, still and tidy. Palette of 60% violet and lilac light, 30% deep black ceiling and dark wood, 10% bright white ring glow and chrome. Soft frontal key light on the stool, gentle falloff, clean modern digital capture, crisp natural detail, photorealistic interior photograph."], ["Step 2: the fluffy stool", "Edit the attached image. CHANGE: replace the Z-shaped wooden stool with a tall black pedestal bar stool. The new stool has a thick round seat cushion covered in plush black long-pile shearling, sitting on a slim glossy black stem that flares in one smooth trumpet curve into a wide round base on the floor. Place it in the same spot on the carpet, centered where the current stool stands, with its seat at the same height as the current seat and the same size in the frame. Soft highlights slide along the glossy stem, and a soft contact shadow sits on the carpet beneath the round base. Plain carpet with the same texture fills the area where the old base plate and chrome footrest stood. PRESERVE EXACTLY: the black ceiling disc with its glowing white rings, the dark slatted ceiling, the band of violet purple light, the smooth lilac curved wall, the pale blue gray carpet with its texture and colour, the lighting, the soft violet tone of the whole room, the camera angle, the framing and the vertical format. Everything apart from the stool stays identical to the attached image."], ["Step 3: no ceiling", "Edit the attached image. CHANGE: take out the black ceiling and the glowing white ring light at the top of the picture completely. In their place, show the smooth lilac curved wall rising all the way to the top edge of the frame. Keep the purple glow as a soft, wide wash of violet light high on the wall, brightest where the band is now and fading gently upward into a deeper violet at the top edge, with a smooth even gradient and soft edges. The upper part of the picture is wall and light only. PRESERVE EXACTLY: the black pedestal stool with its fluffy black seat, its glossy stem, its round base and its shadow, the smooth lilac curved wall below the glow, the pale blue gray carpet with its texture and colour, the lighting on the stool and floor, the soft violet tone of the whole room, the camera angle, the framing and the vertical format. Everything apart from the ceiling area stays identical to the attached image."]], "outfits": [["The prompt", "Three-panel character sheet, one image divided into three equal vertical panels separated by thin light lines, showing the exact same white Chihuahua as the attached reference character sheet in all three panels, her face, head shape, ears, nose, pure white coat and body proportions matching the reference in every detail, only the outfit changed: left panel a full-body front view standing square on all four paws facing the camera, head held level, mouth closed, entire dog from the ear tips to the paws in frame with headroom above and floor visible below, the full spread of the pointed shoulders and peplum inside the panel; center panel the exact same dog seen from directly behind at the same scale and camera distance, same four-paw stance, back of the head toward the camera, the high neck behind the head, the two sharp shoulder points, the panelled back, the angular peplum standing out round the waist, the pointed skirt panels over the hips, and the tail in view; right panel a tight close-up portrait of the same face, head and upper chest only, cropped just below the high neck with the shoulder points at the edges, head turned very slightly, face toward camera behind the sunglasses, calm commanding expression; light gray studio paper backdrop running smoothly across all three panels with a soft even vertical gradient and a subtle contact shadow beneath the paws, wearing a sculpted couture suit in high-gloss scarlet red patent leather with mirror bright highlights: a close standing collar round the throat, two large faceted shoulder pieces rising to sharp points like folded paper, a fitted body covering the chest and back cut in clean geometric panels with raised seams that meet in a V at the chest, long slim sleeves on the front legs down to just above the paws, a wide stiff peplum folded in flat angular planes that juts out round the waist with a sharp point at the front and at each side, and a skirt of long pointed panels flaring out over the hips and hind legs, four small boots in the same glossy red patent, and dramatic angular sunglasses with thick glossy red frames cut in flat sharp facets, long pointed wings sweeping up past the sides of her head, and black mirrored lenses, every individual hair of the white coat visible, fine detail in the crisp folded edges, the raised seams and the bright reflections sliding across the patent surface, true canine anatomy and proportions, soft diffused frontal studio lighting from a large softbox, gentle even falloff, soft open shadows, neutral white balance, lighting consistent across all three panels, shot on a full-frame camera with an 85mm lens, refined editorial pet photography, sharp focus on fur, patent leather and sunglasses, 4K, exactly one dog repeated across the three panels, the reference dog held identical in all three panels, suit, boots and sunglasses identical in all three panels, left and center panels full body from ear tips to paws, center panel a true rear view, right panel a tight face close-up, plain clean backdrop with empty floor."]]};
 const P=[
 {id:"support-dog",t:"The Emotional Support Dog",c:"AI Videos",tags:["Confessional"],pr:"prompt-maya",m:VM,
  rev:"Maya's best work. She was talking about me. Obviously.",made:["A 4-second confessional in 9:16","Character, location and performance prompts","Her voice, generated with the clip"],w:MAGI},
@@ -466,16 +534,16 @@ const P=[
  rev:"She sprayed everything in that closet except me.",made:["A 15-second UGC ad in 9:16","A creator, a dressing room and one bottle","Filmed to feel like her own phone video"],w:"Made on Higgsfield."},
 {id:"social-kit",t:"The Social Kit",c:"Brand Identity",tags:["Instagram","TikTok"],tall:1,m:{k:"ph"},g:[["img/ph_ig.jpg","Instagram profile"],["img/ph_reel.jpg","A Reel, with the logo in its corner"],["img/ph_tt.jpg","TikTok profile"]],
  rev:"The profile picture should be my face. I was outvoted. Once.",made:["A profile picture for Instagram and TikTok","Profile and feed mockups","A logo overlay for 9:16 videos"]},
-{id:"prompt-outfits",t:"The Outfit Sheet",c:"Prompts",tags:["Images"],price:"$9",tall:1,m:{k:"pr",bg:"--violet",st:"12_big_bow"},g:LOOKG,
- rev:"Six looks, one face. Mine, ideally.",made:["The three-panel outfit sheet prompt","How one face stays the same in every look","Six finished looks to copy from"]},
+{id:"prompt-outfits",t:"The Outfit Sheet",c:"Prompts",tags:["Images"],free:1,cp:"outfits",tall:1,m:{k:"pr",bg:"--violet",st:"12_big_bow"},g:LOOKG,
+ rev:"Six looks, one face. Mine, ideally.",made:["The three-panel outfit sheet prompt for the red look","Front, back and face in one image","Swap the outfit lines to dress her in anything"]},
 {id:"vitamins",t:"The Vitamin Unboxing",c:"AI Videos",tags:["UGC ad"],m:VVT,
  rev:"Three bottles of vitamins. None for dogs. I checked.",made:["A 15-second unboxing in 9:16","A box, a kitchen counter and three bottles","Close and wide shots, talking to camera"],w:"Made on Higgsfield."},
 {id:"the-set",t:"The Confessional Set",c:"Ad Images",tags:["Location"],pr:"prompt-set",tall:1,m:{k:"img",src:"img/set_violet.jpg",pos:"50% 62%"},g:SETG,
  rev:"A stool, a wall and silence. My natural habitat.",made:["Two empty interview sets in 9:16","Built around one black stool","Framed for a seated guest, or a seated chihuahua"],w:SEED},
-{id:"prompt-stickers",t:"The Sticker Pack Prompt",c:"Prompts",tags:["Stickers"],price:"$7",m:{k:"pr",bg:"--sun",st:"07_back_to_back"},res:{k:"st"},
- rev:"Twelve stickers of me. A strong start.",made:["The sticker sheet prompt","The drawing style, described line by line","How to add new stickers that match"]},
-{id:"prompt-set",t:"The Confessional Set Prompt",c:"Prompts",tags:["Location"],price:"$7",tall:1,m:{k:"pr",bg:"--wine",st:"10_tea_time"},g:SETG,
- rev:"A stool, a wall and good light. Everything I need.",made:["The location prompt for the violet room","The edit that took the ceiling away","The dark room version"]}
+{id:"prompt-stickers",t:"The Sticker Pack Prompt",c:"Prompts",tags:["Stickers"],free:1,cp:"stickers",m:{k:"pr",bg:"--sun",st:"07_back_to_back"},res:{k:"st"},
+ rev:"Twelve stickers of me. A strong start.",made:["The sticker sheet prompt, word for word","The drawing style, described line by line","Six sticker scenes to swap for your own"]},
+{id:"prompt-set",t:"The Confessional Set Prompt",c:"Prompts",tags:["Location"],free:1,cp:"set",tall:1,m:{k:"pr",bg:"--wine",st:"10_tea_time"},g:SETG,
+ rev:"A stool, a wall and good light. Everything I need.",made:["The location prompt for the violet room","The edit that swapped in the fluffy stool","The edit that took the ceiling away"]}
 ];
 const CATS=["All","Website","AI Videos","Brand Identity","Ad Images","Prompts"];
 const SHORT={"Website":"Website","AI Videos":"AI video","Brand Identity":"Brand identity","Ad Images":"Ad image","Prompts":"Prompt"};
@@ -490,15 +558,27 @@ const tile=p=>{const m=p.m;
  if(m.k==="book")return '<div class="cmp c-book">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';
  if(m.k==="st")return '<div class="cmp c-st">'+stTile.map(s=>'<img src="img/st_'+s[0]+'.png" alt="" loading="lazy" style="left:'+s[1]+';top:'+s[2]+';width:'+s[3]+';transform:rotate('+s[4]+'deg)">').join("")+'</div>';
  if(m.k==="ph")return '<div class="cmp c-ph"><img src="img/ph_ig.jpg" alt="" loading="lazy"></div>';
- if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Prompt</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.png" alt="" loading="lazy"></div><span class="pz">'+p.price+'</span>';
+ if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Prompt</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.png" alt="" loading="lazy"></div>'+(p.free?'<span class="pz free">Free</span>':'<span class="pz">'+p.price+'</span>');
  return '<div class="cmp c-mo">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';};
 const tagRow=p=>'<span>'+SHORT[p.c]+'</span>'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join("");
 const grid=$("grid"),tabs=$("tabs"),count=$("count");
-grid.innerHTML=P.map(p=>'<article class="card" data-c="'+esc(p.c)+'"><div class="tags">'+tagRow(p)+'</div><a class="frame" href="#p-'+p.id+'" data-id="'+p.id+'"><div class="media">'+tile(p)+'</div><span class="name">'+esc(p.t)+'</span><span class="meta">'+esc(p.c)+'</span><span class="go">'+(p.price?p.price+" ":"View ")+'&rarr;</span></a></article>').join("");
+const cardIcon=p=>p.free?'<button type="button" class="cp" data-cp="'+p.id+'" aria-label="Copy the prompt: '+esc(p.t)+'">'+svg("copy",14)+'<b>Copy</b></button>':p.price?'<span class="cr" title="Paid prompt">'+svg("crown",16)+'</span>':"";
+grid.innerHTML=P.map(p=>'<article class="card" data-c="'+esc(p.c)+'" data-price="'+(p.free?"free":p.price?"paid":"")+'"><div class="tags">'+cardIcon(p)+tagRow(p)+'</div><a class="frame" href="#p-'+p.id+'" data-id="'+p.id+'"><div class="media">'+tile(p)+'</div><span class="name">'+esc(p.t)+'</span><span class="meta">'+esc(p.c)+'</span><span class="go">'+(p.free?"Free ":p.price?p.price+" ":"View ")+'&rarr;</span></a></article>').join("");
 tabs.innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
-const filter=c=>{let n=0;grid.querySelectorAll(".card").forEach(el=>{const on=c==="All"||el.dataset.c===c;el.hidden=!on;if(on)n++});
- count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));
- $("tabnote").hidden=c!=="Prompts"};
+let cat="All",cost="all";
+const pbtn=$("pbtn"),pmenu=$("pmenu"),PL={all:"Pricing",free:"Free",paid:"Paid"};
+const apply=()=>{let n=0;grid.querySelectorAll(".card").forEach(el=>{const on=(cat==="All"||el.dataset.c===cat)&&(cost==="all"||el.dataset.price===cost);el.hidden=!on;if(on)n++});
+ count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
+ $("tabnote").hidden=cat!=="Prompts";$("plbl").textContent=PL[cost];pbtn.classList.toggle("on",cost!=="all");
+ pmenu.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pr===cost))};
+/* a service tab clears the price filter, unless it is the prompts tab */
+const filter=c=>{cat=c;if(c!=="Prompts")cost="all";apply()};
+const menu=o=>{pmenu.hidden=!o;pbtn.setAttribute("aria-expanded",o)};
+pbtn.addEventListener("click",()=>menu(pmenu.hidden));
+/* free and paid only exist on prompts, so picking one opens the prompts */
+pmenu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cost=b.dataset.pr;if(cost!=="all")cat="Prompts";apply();menu(false);pbtn.focus()});
+document.addEventListener("click",e=>{if(!pmenu.hidden&&!e.target.closest("#price"))menu(false)});
+$("price").addEventListener("keydown",e=>{if(e.key==="Escape"&&!pmenu.hidden){menu(false);pbtn.focus()}});
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filter(b.dataset.c)});
 filter("All");
 document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>filter(a.dataset.tab)));
@@ -517,21 +597,33 @@ const caseMedia=p=>{const m=p.res||p.m;
  if(m.k==="st")return '<div class="stg">'+ST.map(s=>'<img src="img/st_'+s+'.png" alt="">').join("")+'</div>';
  if(p.g)return '<div class="gwrap"><div class="gal'+(p.tall?" tall":"")+'">'+p.g.map(g=>'<figure><img src="'+g[0]+'" alt=""><figcaption>'+esc(g[1])+'</figcaption></figure>').join("")+'</div><div class="ga"><button type="button" data-g="-1" aria-label="Previous image">&larr;</button><button type="button" data-g="1" aria-label="Next image">&rarr;</button></div></div>';
  return '<img src="'+m.src+'" alt="'+esc(p.t)+'">';};
+const freeBox=p=>{const s=PRM[p.cp],many=s.length>1;
+ return '<div class="freebox"><div class="fhead"><div><b>Free prompt</b><span>'+(many?"Three prompts, used in order. The first makes the room, the next two are edits on it.":"Copy it, paste it into your image tool and attach your references.")+'</span></div><button type="button" class="buy" data-copy="'+p.id+'" data-step="">'+svg("copy",16)+'<b>'+(many?"Copy all":"Copy prompt")+'</b></button></div>'
+ +s.map((x,i)=>'<div class="pstep">'+(many?'<div class="psh"><b>'+esc(x[0])+'</b><button type="button" class="cp" data-copy="'+p.id+'" data-step="'+i+'">'+svg("copy",14)+'<b>Copy</b></button></div>':"")+'<p class="ptext" tabindex="0">'+esc(x[1])+'</p></div>').join("")+'</div>'};
 const caseBody=p=>{const q=p.pr&&byId(p.pr);
  return '<div class="ctags">'+tagRow(p)+'</div><h2 id="ct">'+esc(p.t)+'</h2>'
  +'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>'
- +'<div><span class="lbl">'+(p.price?"What you get":"What we made")+'</span><ul class="made">'+p.made.map(x=>'<li>'+svg("star",16)+'<span>'+esc(x)+'</span></li>').join("")+'</ul></div>'
+ +'<div><span class="lbl">'+(p.price||p.free?"What you get":"What we made")+'</span><ul class="made">'+p.made.map(x=>'<li>'+svg("star",16)+'<span>'+esc(x)+'</span></li>').join("")+'</ul></div>'
  +(p.w?'<p class="with">'+esc(p.w)+'</p>':"")
  +(p.price?'<div class="buyrow"><div><b>Buy this prompt</b><span>Sample price. Checkout moves to Contra soon.</span></div><b>'+p.price+'</b>'+buyBtn(p)+'</div>':"")
- +(q?'<div class="buyrow"><div><b>The prompt is for sale</b><span>'+esc(q.t)+', '+q.price+'</span></div><button type="button" class="buy" data-open="'+q.id+'">See the prompt</button></div>':"")
+ +(p.free?freeBox(p):"")
+ +(q?(q.free?'<div class="buyrow" style="background:var(--mint)"><div><b>The prompt is free</b><span>'+esc(q.t)+'</span></div><button type="button" class="buy" data-open="'+q.id+'">Get the prompt</button></div>'
+   :'<div class="buyrow"><div><b>The prompt is for sale</b><span>'+esc(q.t)+', '+q.price+'</span></div><button type="button" class="buy" data-open="'+q.id+'">See the prompt</button></div>'):"")
  +'<div class="want"><div><h3>Want something like this?</h3><p>Tell us what you need.</p></div><a class="btn" href="#contact" data-svc="'+esc(p.c)+'"><span>Contact us</span><i>'+svg("heart",22)+'</i></a></div>'};
 const openCase=id=>{const p=byId(id);if(!p)return;const col=PANEL[p.c];
  cm.style.setProperty("--cb","var("+(p.cb||col[0])+")");cm.style.setProperty("--cc","var("+(p.cb?"--cream":col[1])+")");
  const mm=p.res||p.m;dlg.querySelector(".cgrid").classList.toggle("wide",!!mm.wide);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id)};
-grid.addEventListener("click",e=>{const c=e.target.closest(".card"),a=c&&c.querySelector(".frame");if(!a)return;e.preventDefault();openCase(a.dataset.id)});
+const promptText=(id,step)=>{const p=byId(id),s=p&&PRM[p.cp];if(!s)return"";if(step!=null&&step!=="")return s[+step][1];return s.length>1?s.map(x=>x[0]+"\n"+x[1]).join("\n\n"):s[0][1]};
+const copyText=t=>navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t):new Promise((ok,no)=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();const r=document.execCommand("copy");a.remove();r?ok():no()});
+const copyPrompt=(id,step,btn)=>{const t=promptText(id,step);if(!t)return;
+ copyText(t).then(()=>{const keep=btn._k||btn.innerHTML;btn._k=keep;btn.classList.add("done");btn.innerHTML=svg("check",14)+"<b>Copied</b>";$("live").textContent="Prompt copied.";
+  clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("done");btn.innerHTML=keep;btn._k=null;$("live").textContent=""},1800)}).catch(()=>{openCase(id)})};
+grid.addEventListener("click",e=>{const k=e.target.closest(".cp");if(k){e.preventDefault();copyPrompt(k.dataset.cp,null,k);return}
+ const c=e.target.closest(".card"),a=c&&c.querySelector(".frame");if(!a)return;e.preventDefault();openCase(a.dataset.id)});
 $("cx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.close();return}
  const o=e.target.closest("[data-open]");if(o){openCase(o.dataset.open);return}
+ const y=e.target.closest("[data-copy]");if(y){copyPrompt(y.dataset.copy,y.dataset.step,y);return}
  const b=e.target.closest("[data-g]");if(b){const g=dlg.querySelector(".gal");g.scrollBy({left:(+b.dataset.g)*g.clientWidth*.7,behavior:"smooth"})}});
 dlg.addEventListener("close",()=>{cm.innerHTML="";if(location.hash.indexOf("#p-")===0)history.replaceState(null,"","#work")});
 if(location.hash.indexOf("#p-")===0)openCase(location.hash.slice(3));
@@ -539,7 +631,7 @@ if(location.hash.indexOf("#p-")===0)openCase(location.hash.slice(3));
 /* process and questions */
 const STEPS=[["You get in touch.","Prime reads it. Eventually.","Tick the services you want and tell us your budget. It takes two minutes.","03_kibble","--lilac"],["Maya calls you.","Prime listens in and judges your lighting.","One short call to agree the scope, the price and the dates.","01_selfie","--mint"],["We make it.","Prime supervises from a cushion.","Drafts arrive in rounds, with room for your changes.","08_heart_cushion","--peach"],["You get it.","Prime takes the credit.","Final files, ready to post. The prompts too, if you want them.","05_gift_box","--butter"]];
 $("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" style="background:var('+s[4]+')"><img src="img/st_'+s[3]+'.png" alt="" loading="lazy"></div><div class="bd"><small>Step '+(i+1)+'</small><h3>'+s[0]+'</h3><p class="pv">'+s[1]+'</p><p class="rl">'+s[2]+'</p></div></article>').join("");
-const QS=[["Can I speak to Prime directly?","You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes. Open the Prompts tab at the top. Each one is the exact prompt behind a Maya 'n' Prime video or image."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
+const QS=[["Can I speak to Prime directly?","You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes, and some are free. Open the Prompts tab at the top and pick Free or Paid under Pricing. Each one is the exact prompt behind a Maya 'n' Prime video or image."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
 $("qs").innerHTML=QS.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join("");
 
 /* the contact form */
