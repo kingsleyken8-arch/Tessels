@@ -4,17 +4,13 @@ const bodyR=$("tdbody"),tearP=$("tdtear");
 const phone=matchMedia("(max-width:900px)"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rad=d=>d*Math.PI/180,n2=n=>Math.round(n*100)/100;
 const H=56,RR=28;
-/* The versions. Each one is the same idea: the pill lets go, thins, and swells into the button.
+/* The two finalists. Each one is the same idea: the pill lets go, thins, and swells into the button.
    g gap between pill and button, al where the line leaves the pill, ph where it lands on the button (degrees up from the centre line),
    t half the thickness of the thinnest point, at where that point sits along the join, fl length of a straight thread,
    b1 b2 how long the line stays flat either side of the thinnest point */
 const V=[
  {n:"The one you saw",g:20,al:25,ph:56,t:4.8,at:.3,old:1},
- {n:"Fine point",g:22,al:26,ph:62,t:1.8,at:.27,fl:0,b1:.6,b2:.6},
- {n:"Long drop",g:30,al:27,ph:66,t:2.8,at:.22,fl:0,b1:.6,b2:.6},
- {n:"Soft bridge",g:18,al:34,ph:58,t:8.5,at:.38,fl:0,b1:.46,b2:.48},
- {n:"One pour",g:16,al:62,ph:62,t:11.5,at:.5,fl:0,b1:.5,b2:.5},
- {n:"Close",g:8,al:42,ph:42,t:10,at:.5,fl:0,b1:.5,b2:.5}
+ {n:"Slow swell",g:22,al:27,ph:64,t:3.6,at:.27,fl:0,b1:.6,b2:.6}
 ];
 let vi=(+new URLSearchParams(location.search).get("v")||1)-1;if(!V[vi])vi=0;
 let v=V[vi],gap=v.g,open=false,G=null;
