@@ -42,6 +42,10 @@ if(mb&&mn){const mset=o=>{mn.hidden=!o;mb.setAttribute("aria-expanded",o)};
 /* every enquiry goes to the contact page, with the service ticked and the note filled in */
 const cHref=(s,n)=>"contact.html?"+new URLSearchParams(n?{svc:s,note:n}:{svc:s}).toString();
 
+/* questions: on the homepage and the contact page */
+const QS=[["Can I speak to Prime directly?","You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes, and some are free. Scroll down to Prompts and pick Free or Paid under Pricing. Each one is the exact prompt behind a Maya 'n' Prime video or image."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
+if($("qs"))$("qs").innerHTML=QS.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join("");
+
 if($("grid")){
 /* the work */
 const LOOKS=[["28dea196","Rust beret","Parisian, allegedly. Has never been to Paris."],["75e94146","Pearl glam","The sunglasses are bigger than her head. That is the point."],["f167ed90","Pink ruffles","Dressed for a party she was not invited to. Went anyway."],["3e2d5c25","Red latex","Villain era. Nobody was harmed. Several were judged."],["99db6811","Green bow","The bow is bigger than her, on purpose."],["cbc48429","Lilac tutu","Ballet lessons taken: none. Confidence: enormous."]];
@@ -196,9 +200,6 @@ $("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" st
 }
 
 if($("f")){
-/* questions */
-const QS=[["Can I speak to Prime directly?","You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes, and some are free. Scroll down to Prompts and pick Free or Paid under Pricing. Each one is the exact prompt behind a Maya 'n' Prime video or image."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
-$("qs").innerHTML=QS.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join("");
 
 /* the contact form */
 const SV=["Website","AI Videos","Brand Identity","Ad Images","Prompts","Blueprint ebook"];
