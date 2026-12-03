@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tell Maya 'n' Prime what you need: a website, AI videos, brand identity, ad images, prompts or the Blueprint ebook.">
+<title>Contact us | Maya 'n' Prime</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<canvas id="spark" aria-hidden="true"></canvas>
+<div class="navw"><header class="nav">
+  <a href="./"><img src="img/logo.png" alt="Maya 'n' Prime"></a>
+  <nav aria-label="Main"><a href="./#work">Work</a><a href="./#prompts">Prompts</a><a href="./#blueprint">Blueprint</a></nav>
+  <a class="cta" href="#contact" aria-current="page">Contact us</a>
+  <svg class="tear" viewBox="-10 0 92 56" aria-hidden="true" focusable="false"><path d="M-10 16H-4C2 16 5 24 12 24C22 24 29.2 11.9 41.5 5.2A26 26 0 1 1 41.5 50.8C29.2 44.1 22 32 12 32C5 32 2 40 -4 40H-10Z"/></svg>
+  <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i><svg class="i1" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i2" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i></button>
+  <div class="mnav" id="mnav" hidden><a href="./#work"><span>Work</span><i style="background:var(--sun)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="./#prompts"><span>Prompts</span><i style="background:var(--mint)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="./#blueprint"><span>Blueprint</span><i style="background:var(--lp)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+</header></div>
+<main id="top">
+<section class="band apply first" id="contact">
+  <div class="wrap">
+    <form class="form" id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="services" id="svh">
+      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+      <div>
+        <span class="tag">Contact us</span>
+        <h2>Want something <span>like this?</span></h2>
+        <p class="lead2">Tick what you need and tell us a little about it. Maya replies by email. Prime supervises.</p>
+        <p class="or">Or find us here.</p>
+        <div class="soc dk" data-soc></div>
+      </div>
+      <div>
+        <fieldset><legend>What do you need? Tick at least one.</legend><div class="chips" id="chips"></div></fieldset>
+        <div class="grid2">
+          <label class="f" for="nm">Your name<input type="text" id="nm" name="name" autocomplete="name"></label>
+          <label class="f" for="em">Email<input type="email" id="em" name="email" autocomplete="email"></label>
+          <label class="f" for="bd">Budget<select id="bd" name="budget"><option>Under $1,000</option><option>$1,000 to $3,000</option><option>$3,000 to $8,000</option><option>$8,000 and up</option><option>Treats only (Prime's suggestion)</option></select></label>
+          <label class="f" for="tl">Timeline<select id="tl" name="timeline"><option>This month</option><option>In 1 to 3 months</option><option>No rush</option></select></label>
+        </div>
+        <label class="f" for="ms" style="margin-top:16px">Tell us about the project<textarea id="ms" name="message" placeholder="What is it, and who is it for?"></textarea></label>
+        <button class="send" type="submit">Send it to Prime</button>
+        <div id="msg" role="status" aria-live="polite"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band faq rt last" id="faq">
+  <div class="wrap">
+    <div><span class="tag">Questions</span><h2>Questions, <span>answered.</span></h2><p class="sub">Prime answered these herself. Maya fixed the spelling.</p></div>
+    <div id="qs"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Maya 'n' Prime" loading="lazy"><p style="margin:18px 0 0"><a href="mailto:hello.mayaandprime@gmail.com">hello.mayaandprime@gmail.com</a></p><div class="soc" data-soc></div></div>
+    <ul><li><a href="./#work">Work</a></li><li><a href="./#prompts">Prompts</a></li><li><a href="./#blueprint">Blueprint</a></li><li><a href="./#about">About</a></li></ul>
+    <ul><li><a href="./#process">Process</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact us</a></li></ul>
+  </div>
+  <div class="copy"><span>©2026 Maya 'n' Prime. Prime owns everything. Maya pays for it.</span><a href="#top">Back to the top</a></div>
+  <div class="marq fmarq" aria-hidden="true"><div class="mt" id="m3"></div></div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
