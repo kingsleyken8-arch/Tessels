@@ -255,10 +255,19 @@ if($("f")){
 
 /* the contact form */
 const SV=["Website","AI Videos","Brand Identity","Ad Images","Prompts","Blueprint ebook"];
-$("chips").innerHTML=SV.map((s,i)=>'<label class="chip"><input type="checkbox" id="sv'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
+const SC=[["--lp"],["--violet",1],["--lilac"],["--mint"],["--sun"],["--tang"]];
+$("chips").innerHTML=SV.map((s,i)=>'<label class="chip" style="--c:var('+SC[i][0]+')'+(SC[i][1]?";--ct:var(--cream)":"")+'"><input type="checkbox" id="sv'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
 const qp=new URLSearchParams(location.search);
 qp.getAll("svc").forEach(s=>{const i=SV.indexOf(s);if(i>-1)$("sv"+i).checked=true});
 if(qp.get("note"))$("ms").value=qp.get("note");
+/* Prime has an opinion about whatever gets ticked */
+const SAY=["A website. Somewhere to be admired.","Videos. I assume I am in them.","A brand identity. I do love a makeover.","Ad images. I am very hard to scroll past.","Prompts. Our exact words. Use them well.","The Blueprint. Maya wrote it. I supervised."];
+const pline=$("pline"),psay=$("psay"),say=()=>{const on=SV.map((s,i)=>i).filter(i=>$("sv"+i).checked),n=on.length;
+ const t=!n?"Tick something. I will wait. Briefly.":n==1?SAY[on[0]]:n==2?"Two things. Ambitious. I respect it.":n<SV.length?"Somebody came prepared.":"Everything. We are going to get along.";
+ if(pline.textContent!==t){pline.textContent=t;psay.classList.remove("in");void psay.offsetWidth;psay.classList.add("in")}};
+const burst=el=>{if(still)return;const r=el.getBoundingClientRect();for(let i=0;i<7;i++)add(r.left+r.width*Math.random(),r.top+r.height*Math.random())};
+$("chips").addEventListener("change",e=>{const c=e.target,s=c.nextElementSibling;say();if(c.checked){s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop");burst(s)}});
+say();
 const f=$("f"),msg=$("msg"),MAIL="hello.mayaandprime@gmail.com";
 f.addEventListener("submit",async e=>{e.preventDefault();
  const picked=SV.filter((s,i)=>$("sv"+i).checked),nm=$("nm").value.trim(),em=$("em").value.trim();msg.className="";
@@ -266,7 +275,8 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className="err";msg.textContent="We need your name and a real email address to reply.";return}
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
-  if(!r.ok)throw new Error("not sent");f.reset();msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";}
+  if(!r.ok)throw new Error("not sent");f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
+  const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";msg.prepend(g);burst(msg);}
  catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
   msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
   const a=document.createElement("a");a.className="buy";a.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Project enquiry: "+picked.join(", "))+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";msg.appendChild(a)}
