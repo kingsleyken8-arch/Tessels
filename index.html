@@ -102,7 +102,6 @@ h3{font-size:26px;line-height:1}
 .pmenu button:hover{background:var(--butter)}
 .pmenu button[aria-pressed=true]{background:var(--wine);color:var(--cream)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#tabnote{margin:18px auto 0;text-align:center;font-weight:700;font-size:17px;max-width:60ch}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:34px;border-bottom:2px solid rgba(91,0,41,.15);padding-bottom:8px}
 #count{margin:0;font-weight:900;font-size:22px;text-transform:uppercase}
 #count sup{font-size:14px;margin-left:3px}
@@ -217,6 +216,37 @@ dialog::backdrop{background:rgba(91,0,41,.82)}
 .want{margin-top:auto;border-top:2px dotted rgba(91,0,41,.3);padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .want h3{font-size:24px}
 .want p{margin:6px 0 0;font-size:16px}
+/* sections with a rounded top that overlap the one above */
+.rt{position:relative;border-radius:var(--r) var(--r) 0 0;margin-top:calc(-1 * var(--r))}
+.shead .sub{font-size:19px;line-height:1.4;max-width:54ch;margin:18px 0 0}
+/* prompts */
+.prm{background:var(--butter)}
+.prm h2 span{color:var(--violet)}
+.prm .shead{text-align:center}
+.prm .shead .sub{margin:18px auto 0}
+#pempty{text-align:center;font-weight:800;font-size:19px;margin:40px 0 10px}
+/* blueprint */
+.bp{background:var(--wine);color:var(--cream)}
+.bp h2 span{color:var(--lp)}
+.bpw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.bvis{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;margin:0 auto}
+.bvis .pg{position:absolute;width:72%;border-radius:var(--r);box-shadow:0 18px 34px rgba(20,0,10,.45)}
+.bvis .pg1{left:0;top:6%;rotate:-9deg}
+.bvis .pg2{right:0;bottom:6%;rotate:7deg}
+.book{position:absolute;left:23%;top:13%;width:54%;aspect-ratio:3/4;background:var(--sun);color:var(--wine);border-radius:var(--r);box-shadow:inset 12px 0 0 rgba(91,0,41,.16),0 30px 50px rgba(20,0,10,.5);rotate:-3deg;display:grid;align-content:center;justify-items:center;gap:6%;padding:10% 10% 10% 14%;text-align:center}
+.book img{width:92%}
+.book b{font-weight:900;font-size:clamp(20px,2.4vw,34px);line-height:.95;text-transform:uppercase}
+.book small{font-weight:800;font-size:clamp(11px,1vw,14px);line-height:1.2;text-transform:uppercase}
+.bvis .bst{position:absolute;right:0;top:0;width:30%;rotate:10deg;filter:drop-shadow(0 10px 12px rgba(20,0,10,.4))}
+.bp .lbl{color:var(--sun);margin-top:28px}
+.bp .made{gap:10px;font-size:18px}
+.bp .made svg{color:var(--lp)}
+.bp .rev{color:var(--wine);margin-top:28px}
+.bbuy{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:28px}
+.bbuy>b{font-size:clamp(40px,4vw,56px);font-weight:900;line-height:1}
+.bbuy div{flex:1;min-width:160px}
+.bbuy div span{display:block;font-weight:800;text-transform:uppercase;font-size:15px}
+.bbuy div small{display:block;font-size:14px;opacity:.8;margin-top:4px}
 /* about */
 .about{background:#fff;border-radius:var(--r) var(--r) 0 0}
 .about h2 span{color:var(--mp)}
@@ -296,9 +326,12 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 #spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
+ .bpw{grid-template-columns:minmax(0,1fr)}
+ .bvis{max-width:440px}
  .nav nav{display:none}
  .form,.faq .wrap,.cgrid,.duo{grid-template-columns:minmax(0,1fr)}
- .cm{min-height:0;padding:16px}
+ .cgrid{display:block}
+ .cm,.cgrid.wide .cm{min-height:0;padding:72px 16px 16px}
  .cm>video,.cm>img{max-height:56vh}
  .cb{padding:26px 22px}
  .faq .wrap{gap:26px}
@@ -358,7 +391,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 <canvas id="spark" aria-hidden="true"></canvas>
 <div class="navw"><header class="nav">
   <a href="#top"><img src="img/logo.png" alt="Maya 'n' Prime"></a>
-  <nav aria-label="Main"><a href="#work" data-tab="All">Work</a><a href="#work" data-tab="Prompts">Prompts</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
+  <nav aria-label="Main"><a href="#work" data-tab="All">Work</a><a href="#prompts">Prompts</a><a href="#blueprint">Blueprint</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
   <a class="cta" href="#contact">Contact us</a>
 </header></div>
 <main>
@@ -382,16 +415,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
     <div class="wrap">
       <div class="filters">
         <div class="tabs" id="tabs" role="group" aria-label="Filter the work by service"></div>
-        <div class="price" id="price">
-          <button type="button" id="pbtn" aria-expanded="false" aria-controls="pmenu"><span id="plbl">Pricing</span><svg class="sl" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9.5" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="pmenu" id="pmenu" role="group" aria-label="Filter the prompts by price" hidden>
-            <button type="button" data-pr="all" aria-pressed="true">All prices</button>
-            <button type="button" data-pr="free" aria-pressed="false">Free</button>
-            <button type="button" data-pr="paid" aria-pressed="false">Paid</button>
-          </div>
-        </div>
       </div>
-      <p id="tabnote" hidden>Each one is the exact prompt behind a Maya 'n' Prime video or image. The free ones copy in one tap. Sample prices for now.</p>
       <p class="sr" id="live" aria-live="polite"></p>
       <div class="tools">
         <p id="count" aria-live="polite"></p>
@@ -402,7 +426,53 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
   </div>
 </section>
 
-<section class="band about" id="about">
+<section class="band prm rt" id="prompts">
+  <div class="wrap">
+    <div class="shead"><span class="tag">Prompts</span><h2>The prompts. <span>Prime approved.</span></h2><p class="sub">The exact prompts behind Maya 'n' Prime's videos and images. The free ones copy in one tap. The rest are for sale, at sample prices for now.</p></div>
+    <div class="filters">
+      <div class="tabs" id="ptabs" role="group" aria-label="Filter the prompts by type"></div>
+      <div class="price" id="price">
+        <button type="button" id="pbtn" aria-expanded="false" aria-controls="pmenu"><span id="plbl">Pricing</span><svg class="sl" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9.5" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pmenu" id="pmenu" role="group" aria-label="Filter the prompts by price" hidden>
+          <button type="button" data-pr="all" aria-pressed="true">All prices</button>
+          <button type="button" data-pr="free" aria-pressed="false">Free</button>
+          <button type="button" data-pr="paid" aria-pressed="false">Paid</button>
+        </div>
+      </div>
+    </div>
+    <div class="tools"><p id="pcount" aria-live="polite"></p></div>
+    <p id="pempty" hidden>None of those yet. Prime is working on it. Slowly.</p>
+    <div class="grid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band bp rt" id="blueprint">
+  <div class="wrap bpw">
+    <div class="bvis" aria-hidden="true">
+      <img class="pg pg1" src="img/bb_05.jpg" alt="" loading="lazy">
+      <img class="pg pg2" src="img/bb_08.jpg" alt="" loading="lazy">
+      <div class="book"><img src="img/logo.png" alt="" loading="lazy"><b>The Blueprint</b><small>How we built Maya 'n' Prime</small></div>
+      <img class="bst" src="img/st_05_gift_box.png" alt="" loading="lazy">
+    </div>
+    <div>
+      <span class="tag lt">The Blueprint</span>
+      <h2>Build your own <span>Maya 'n' Prime.</span></h2>
+      <p class="sub">The ebook on how we turned two AI characters into a brand. Follow it step by step to build a brand identity for your own AI characters.</p>
+      <span class="lbl">What is inside</span>
+      <ul class="made">
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Building the characters, and keeping their faces the same</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>The logo, the colours and the type</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Stickers that match the brand</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Sets, outfits and photoshoots</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Turning the characters into short videos</span></li>
+      </ul>
+      <blockquote class="rev"><b>Prime's review</b>"All my secrets for fifty dollars. Maya wanted to charge less. I said no."</blockquote>
+      <div class="bbuy"><b>$50</b><div><span>Ebook, PDF</span><small>Sample price. Checkout moves to Contra soon.</small></div><a class="btn" href="#contact" data-svc="Blueprint ebook" data-note="I would like the Maya 'n' Prime Blueprint ebook ($50)."><span>Get the blueprint</span><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band about rt" id="about">
   <div class="wrap">
     <div class="shead"><span class="tag">The management</span><h2>Meet the boss. <span>And Maya.</span></h2></div>
     <div class="duo">
@@ -466,7 +536,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 <footer>
   <div class="wrap">
     <div><img src="img/logo.png" alt="Maya 'n' Prime" loading="lazy"><p style="margin:18px 0 0"><a href="mailto:hello.mayaandprime@gmail.com">hello.mayaandprime@gmail.com</a></p><div class="soc" data-soc></div></div>
-    <ul><li><a href="#work" data-tab="All">Work</a></li><li><a href="#work" data-tab="Prompts">Prompts</a></li><li><a href="#about">About</a></li></ul>
+    <ul><li><a href="#work" data-tab="All">Work</a></li><li><a href="#prompts">Prompts</a></li><li><a href="#blueprint">Blueprint</a></li><li><a href="#about">About</a></li></ul>
     <ul><li><a href="#process">Process</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact us</a></li></ul>
   </div>
   <div class="copy"><span>©2026 Maya 'n' Prime. Prime owns everything. Maya pays for it.</span><a href="#top">Back to the top</a></div>
@@ -578,7 +648,7 @@ const P=[
 {id:"prompt-set",t:"The Confessional Set Prompt",c:"Prompts",tags:["Location"],free:1,cp:"set",tall:1,m:{k:"pr",bg:"--wine",st:"10_tea_time"},g:SETG,
  rev:"A stool, a wall and good light. Everything I need.",made:["The location prompt for the violet room","The edit that swapped in the fluffy stool","The edit that took the ceiling away"]}
 ];
-const CATS=["All","Website","AI Videos","Brand Identity","Ad Images","Prompts"];
+const CATS=["All","Website","AI Videos","Brand Identity","Ad Images"];
 const SHORT={"Website":"Website","AI Videos":"AI video","Brand Identity":"Brand identity","Ad Images":"Ad image","Prompts":"Prompt"};
 const PANEL={"Website":["--mp","--cream"],"AI Videos":["--violet","--cream"],"Brand Identity":["--sun","--wine"],"Ad Images":["--blue","--cream"],"Prompts":["--tang","--cream"]};
 const byId=id=>P.find(x=>x.id===id);
@@ -594,30 +664,37 @@ const tile=p=>{const m=p.m;
  if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Prompt</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.png" alt="" loading="lazy"></div>'+(p.free?'<span class="pz free">Free</span>':'<span class="pz">'+p.price+'</span>');
  return '<div class="cmp c-mo">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';};
 const tagRow=p=>'<span>'+SHORT[p.c]+'</span>'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join("");
-const grid=$("grid"),tabs=$("tabs"),count=$("count");
+const grid=$("grid"),tabs=$("tabs"),count=$("count"),pgrid=$("pgrid"),ptabs=$("ptabs"),pcount=$("pcount");
 const cardIcon=p=>p.free?'<button type="button" class="cp" data-cp="'+p.id+'" aria-label="Copy the prompt: '+esc(p.t)+'">'+svg("copy",14)+'<b>Copy</b></button>':p.price?'<span class="cr" title="Paid prompt">'+svg("crown",16)+'</span>':"";
-grid.innerHTML=P.map(p=>'<article class="card" data-c="'+esc(p.c)+'" data-price="'+(p.free?"free":p.price?"paid":"")+'"><div class="tags">'+cardIcon(p)+tagRow(p)+'</div><a class="frame" href="#p-'+p.id+'" data-id="'+p.id+'"><div class="media">'+tile(p)+'</div><span class="name">'+esc(p.t)+'</span><span class="meta">'+esc(p.c)+'</span><span class="go">'+(p.free?"Free ":p.price?p.price+" ":"View ")+'&rarr;</span></a></article>').join("");
+/* the work grid holds everything except prompts, which have their own section */
+const isPr=p=>p.c==="Prompts",PRS=P.filter(isPr),PTYPES=["All"].concat([...new Set(PRS.map(p=>p.tags[0]))]);
+const card=p=>'<article class="card" data-c="'+esc(isPr(p)?p.tags[0]:p.c)+'" data-price="'+(p.free?"free":p.price?"paid":"")+'"><div class="tags">'+cardIcon(p)+(isPr(p)?p.tags.map(t=>'<span>'+esc(t)+'</span>').join(""):tagRow(p))+'</div><a class="frame" href="#p-'+p.id+'" data-id="'+p.id+'"><div class="media">'+tile(p)+'</div><span class="name">'+esc(p.t)+'</span><span class="meta">'+esc(isPr(p)?p.tags[0]+" prompt":p.c)+'</span><span class="go">'+(p.free?"Free ":p.price?p.price+" ":"View ")+'&rarr;</span></a></article>';
+grid.innerHTML=P.filter(p=>!isPr(p)).map(card).join("");
+pgrid.innerHTML=PRS.map(card).join("");
+ptabs.innerHTML=PTYPES.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
 tabs.innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
-let cat="All",cost="all";
+let cat="All",ptype="All",cost="all";
 const pbtn=$("pbtn"),pmenu=$("pmenu"),PL={all:"Pricing",free:"Free",paid:"Paid"};
-const apply=()=>{let n=0;grid.querySelectorAll(".card").forEach(el=>{const on=(cat==="All"||el.dataset.c===cat)&&(cost==="all"||el.dataset.price===cost);el.hidden=!on;if(on)n++});
- count.innerHTML=(cost==="all"?"Selected works":PL[cost]+" prompts")+" <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
- const on=tabs.querySelector("[aria-pressed=true]");if(on&&tabs.scrollWidth>tabs.clientWidth){const L=on.offsetLeft,R=L+on.offsetWidth;if(L<tabs.scrollLeft||R>tabs.scrollLeft+tabs.clientWidth)tabs.scrollTo({left:L-24,behavior:still?"auto":"smooth"})}
- pbtn.setAttribute("aria-label",cost==="all"?"Pricing":"Pricing: "+PL[cost]);
- $("tabnote").hidden=cat!=="Prompts";$("plbl").textContent=PL[cost];pbtn.classList.toggle("on",cost!=="all");
+/* keep the chosen tab in view when a tab bar scrolls sideways, and fade the edge that has more */
+const showTab=bar=>{const on=bar.querySelector("[aria-pressed=true]");if(on&&bar.scrollWidth>bar.clientWidth){const L=on.offsetLeft,R=L+on.offsetWidth;if(L<bar.scrollLeft||R>bar.scrollLeft+bar.clientWidth)bar.scrollTo({left:L-24,behavior:still?"auto":"smooth"})}};
+const fade=bar=>{const l=bar.scrollLeft>2,r=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2;bar.classList.toggle("fl",l);bar.classList.toggle("fr",r)};
+[tabs,ptabs].forEach(bar=>{bar.addEventListener("scroll",()=>fade(bar),{passive:true});addEventListener("resize",()=>fade(bar));document.fonts.ready.then(()=>fade(bar));fade(bar)});
+const filter=c=>{cat=c;let n=0;grid.querySelectorAll(".card").forEach(el=>{const on=c==="All"||el.dataset.c===c;el.hidden=!on;if(on)n++});
+ count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));showTab(tabs)};
+const pfilter=()=>{let n=0;pgrid.querySelectorAll(".card").forEach(el=>{const on=(ptype==="All"||el.dataset.c===ptype)&&(cost==="all"||el.dataset.price===cost);el.hidden=!on;if(on)n++});
+ const w=[];if(cost!=="all")w.push(PL[cost]);if(ptype!=="All")w.push(w.length?ptype.toLowerCase():ptype);w.push(w.length?"prompts":"All prompts");
+ pcount.innerHTML=w.join(" ")+" <sup>("+n+")</sup>";$("pempty").hidden=n>0;
+ ptabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===ptype));showTab(ptabs);
+ pbtn.setAttribute("aria-label",cost==="all"?"Pricing":"Pricing: "+PL[cost]);$("plbl").textContent=PL[cost];pbtn.classList.toggle("on",cost!=="all");
  pmenu.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pr===cost))};
-/* a service tab clears the price filter, unless it is the prompts tab */
-const filter=c=>{cat=c;if(c!=="Prompts")cost="all";apply()};
 const menu=o=>{pmenu.hidden=!o;pbtn.setAttribute("aria-expanded",o)};
-const fade=()=>{const l=tabs.scrollLeft>2,r=tabs.scrollLeft+tabs.clientWidth<tabs.scrollWidth-2;tabs.classList.toggle("fl",l);tabs.classList.toggle("fr",r)};
-tabs.addEventListener("scroll",fade,{passive:true});addEventListener("resize",fade);document.fonts.ready.then(fade);fade();
 pbtn.addEventListener("click",()=>menu(pmenu.hidden));
-/* free and paid only exist on prompts, so picking one opens the prompts */
-pmenu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cost=b.dataset.pr;if(cost!=="all")cat="Prompts";apply();menu(false);pbtn.focus()});
+pmenu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cost=b.dataset.pr;pfilter();menu(false);pbtn.focus()});
 document.addEventListener("click",e=>{if(!pmenu.hidden&&!e.target.closest("#price"))menu(false)});
 $("price").addEventListener("keydown",e=>{if(e.key==="Escape"&&!pmenu.hidden){menu(false);pbtn.focus()}});
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filter(b.dataset.c)});
-filter("All");
+ptabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){ptype=b.dataset.c;pfilter()}});
+filter("All");pfilter();
 document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>filter(a.dataset.tab)));
 const vg=$("vg"),vl=$("vl");
 const setView=v=>{grid.classList.toggle("list",v==="list");vg.setAttribute("aria-pressed",v==="grid");vl.setAttribute("aria-pressed",v==="list")};
@@ -655,8 +732,9 @@ const copyText=t=>navigator.clipboard&&isSecureContext?navigator.clipboard.write
 const copyPrompt=(id,step,btn)=>{const t=promptText(id,step);if(!t)return;
  copyText(t).then(()=>{const keep=btn._k||btn.innerHTML;btn._k=keep;btn.classList.add("done");btn.innerHTML=svg("check",14)+"<b>Copied</b>";$("live").textContent="Prompt copied.";
   clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("done");btn.innerHTML=keep;btn._k=null;$("live").textContent=""},1800)}).catch(()=>{openCase(id)})};
-grid.addEventListener("click",e=>{const k=e.target.closest(".cp");if(k){e.preventDefault();copyPrompt(k.dataset.cp,null,k);return}
- const c=e.target.closest(".card"),a=c&&c.querySelector(".frame");if(!a)return;e.preventDefault();openCase(a.dataset.id)});
+const onCard=e=>{const k=e.target.closest(".cp");if(k){e.preventDefault();copyPrompt(k.dataset.cp,null,k);return}
+ const c=e.target.closest(".card"),a=c&&c.querySelector(".frame");if(!a)return;e.preventDefault();openCase(a.dataset.id)};
+grid.addEventListener("click",onCard);pgrid.addEventListener("click",onCard);
 $("cx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.close();return}
  const o=e.target.closest("[data-open]");if(o){openCase(o.dataset.open);return}
@@ -668,11 +746,11 @@ if(location.hash.indexOf("#p-")===0)openCase(location.hash.slice(3));
 /* process and questions */
 const STEPS=[["You get in touch.","Prime reads it. Eventually.","Tick the services you want and tell us your budget. It takes two minutes.","03_kibble","--lilac"],["Maya calls you.","Prime listens in and judges your lighting.","One short call to agree the scope, the price and the dates.","01_selfie","--mint"],["We make it.","Prime supervises from a cushion.","Drafts arrive in rounds, with room for your changes.","08_heart_cushion","--peach"],["You get it.","Prime takes the credit.","Final files, ready to post. The prompts too, if you want them.","05_gift_box","--butter"]];
 $("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" style="background:var('+s[4]+')"><img src="img/st_'+s[3]+'.png" alt="" loading="lazy"></div><div class="bd"><small>Step '+(i+1)+'</small><h3>'+s[0]+'</h3><p class="pv">'+s[1]+'</p><p class="rl">'+s[2]+'</p></div></article>').join("");
-const QS=[["Can I speak to Prime directly?","You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes, and some are free. Open the Prompts tab at the top and pick Free or Paid under Pricing. Each one is the exact prompt behind a Maya 'n' Prime video or image."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
+const QS=[["Can I speak to Prime directly?","You will speak to Maya. Prime will be in the room, facing the other way."],["How much does it cost?","It depends on what you need. Put your budget in the form and we will tell you honestly what it buys."],["How long does it take?","A short AI video can take days. A brand identity or a website takes longer. You get real dates on the first call."],["Do you really sell the prompts?","Yes, and some are free. Scroll down to Prompts and pick Free or Paid under Pricing. Each one is the exact prompt behind a Maya 'n' Prime video or image."],["Is Prime a real dog?","Prime and Maya are made with AI. The attitude is entirely real."],["Why is a chihuahua in charge?","Nobody remembers agreeing to it. She was sitting in the big chair one morning, and that was that."]];
 $("qs").innerHTML=QS.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join("");
 
 /* the contact form */
-const SV=["Website","AI Videos","Brand Identity","Ad Images","Prompts"];
+const SV=["Website","AI Videos","Brand Identity","Ad Images","Prompts","Blueprint ebook"];
 $("chips").innerHTML=SV.map((s,i)=>'<label class="chip"><input type="checkbox" id="sv'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
 document.addEventListener("click",e=>{const a=e.target.closest("[data-svc]");if(!a)return;if(dlg.open)dlg.close();
  const i=SV.indexOf(a.dataset.svc);if(i>-1)$("sv"+i).checked=true;
