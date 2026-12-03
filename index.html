@@ -12,14 +12,15 @@
 </head>
 <body>
 <canvas id="spark" aria-hidden="true"></canvas>
-<div class="navw"><header class="nav">
-  <a href="#top"><img src="img/logo.png" alt="Maya 'n' Prime"></a>
+<div class="navw"><header class="nav" id="nav">
+  <svg class="td-liq" id="tdsvg" aria-hidden="true" focusable="false"><rect id="tdbody"/><path id="tdtear"/></svg>
+  <a href="#top" data-td><img src="img/logo.png" alt="Maya 'n' Prime"></a>
   <nav aria-label="Main"><a href="#work" data-tab="All">Work</a><a href="#prompts">Prompts</a><a href="#blueprint">Blueprint</a></nav>
-  <a class="cta" href="contact.html">Contact us</a>
-  <svg class="tear" viewBox="-10 0 92 56" aria-hidden="true" focusable="false"><path d="M-10 16H-4C2 16 5 24 12 24C22 24 29.2 11.9 41.5 5.2A26 26 0 1 1 41.5 50.8C29.2 44.1 22 32 12 32C5 32 2 40 -4 40H-10Z"/></svg>
-  <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i><svg class="i1" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i2" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i></button>
-  <div class="mnav" id="mnav" hidden><a href="#work" data-tab="All"><span>Work</span><i style="background:var(--sun)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="#prompts"><span>Prompts</span><i style="background:var(--mint)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="#blueprint"><span>Blueprint</span><i style="background:var(--lp)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  <a class="cta" href="contact.html" data-td>Contact us</a>
+  <button class="td-btn" type="button" id="tdb" aria-expanded="false" aria-controls="tdp" aria-label="Menu"><i></i><i></i></button>
+  <div class="td-panel" id="tdp"><div class="td-in"><a class="td-row" href="#work" data-tab="All" data-td style="--i:0"><i style="background:var(--sun)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg></i><span><b>Work</b><small>14 projects</small></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="td-row" href="#prompts" data-td style="--i:1"><i style="background:var(--mint)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></i><span><b>Prompts</b><small>6 prompts, 3 of them free</small></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="td-row" href="#blueprint" data-td style="--i:2"><i style="background:var(--lp)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i><span><b>Blueprint</b><small>The ebook, $50</small></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="td-foot" style="--i:3"><div class="soc dk" data-soc></div></div></div></div>
 </header></div>
+<div class="td-shade"></div>
 <main>
 <section id="top">
   <div class="htop">

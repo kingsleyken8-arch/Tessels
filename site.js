@@ -31,14 +31,65 @@ const SOC=[
 ["Facebook","https://www.facebook.com/mayaandprime",'<path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8.2v3h2.5V21z"/>']];
 document.querySelectorAll("[data-soc]").forEach(el=>{el.innerHTML=SOC.map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener" aria-label="Maya and Prime on '+x[0]+'" title="'+x[0]+'"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+x[2]+'</svg></a>').join("")});
 
-/* the phone menu */
-const mb=$("mbtn"),mn=$("mnav");
-if(mb&&mn){const mset=o=>{mn.hidden=!o;mb.setAttribute("aria-expanded",o)};
- mb.addEventListener("click",()=>mset(mn.hidden));
- mn.addEventListener("click",e=>{if(e.target.closest("a"))mset(false)});
- document.addEventListener("click",e=>{if(!mn.hidden&&!e.target.closest(".nav"))mset(false)});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mn.hidden){mset(false);mb.focus()}});
- matchMedia("(min-width:901px)").addEventListener("change",()=>mset(false))}
+/* the phone menu: a pill, a thin join and a drop, drawn as one liquid shape */
+if($("tdb")){
+const D=document.documentElement,nav=$("nav"),liq=$("tdsvg"),btn=$("tdb"),panel=$("tdp"),inner=panel.firstElementChild,bodyR=$("tdbody"),tearP=$("tdtear");
+const phone=matchMedia("(max-width:900px)"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rad=d=>d*Math.PI/180,n2=n=>Math.round(n*100)/100;
+/* the join. g gap between pill and button, al where the line leaves the pill and ph where it lands on the button (degrees up from the centre line),
+   t half the thickness of the thinnest point, at where that point sits along the join, b1 b2 how long the line stays flat either side of it */
+const H=56,RR=28,J={g:20,al:27,ph:64,t:4.4,at:.27,b1:.6,b2:.6};
+let gap=J.g,open=false,G=null;
+/* springs: every moving part is one of these, so it can be caught and turned round mid-flight */
+const mk=(k,c)=>({x:0,v:0,t:0,k,c}),S={o:mk(230,24),e:mk(900,40),i:mk(120,14)},all=[S.o,S.e,S.i];
+let raf=0,last=0;
+const tick=now=>{raf=0;const dt=Math.min(.034,Math.max(.001,(now-last)/1000));last=now;let busy=false;
+ for(const s of all){if(still){s.x=s.t;s.v=0;continue}
+  for(let n=0;n<4;n++){s.v+=(-s.k*(s.x-s.t)-s.c*s.v)*dt/4;s.x+=s.v*dt/4}
+  if(Math.abs(s.x-s.t)<.0004&&Math.abs(s.v)<.004){s.x=s.t;s.v=0}else busy=true}
+ draw();if(busy)raf=requestAnimationFrame(tick);else size()};
+const to=(s,t)=>{s.t=t;if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const A=(el,o)=>{for(const k in o)el.setAttribute(k,o[k])};
+const rect=(el,x,y,w,h,r)=>A(el,{x:n2(x),y:n2(y),width:n2(Math.max(0,w)),height:n2(Math.max(0,h)),rx:n2(Math.max(0,r))});
+const Q=(...a)=>a.map(n2).join(" ");
+/* pill end, join and button. p runs from 0 (a drop on its join) to 1 (drop and pill are one bar).
+   Where the line meets the button it arrives with the circle's own bend, so the eye finds no corner. */
+const tear=(xe,cx,r,p,e)=>{const cy=RR,al=lerp(rad(J.al),Math.PI/2,p),ph=lerp(rad(J.ph),Math.PI/2,p),t=lerp(J.t+2*e,r,p);
+ const sa=Math.sin(al),ca=Math.cos(al),sp=Math.sin(ph),cp=Math.cos(ph),qx=xe-RR+RR*ca,qy=RR*sa,px=cx-r*cp,py=r*sp,span=px-qx;
+ if(span<1)return "M"+Q(cx-r,cy)+"a"+Q(r,r,0,1,1,2*r,0)+"a"+Q(r,r,0,1,1,-2*r,0)+"Z";
+ const n1=qx+span*lerp(J.at,.5,p),f=n1-qx,g=px-n1,b1=f*J.b1,b2=g*J.b2;
+ const X=sa*(t-qy)+ca*(n1-b1-qx),room=Math.max(0,(qy-t)/Math.max(.12,ca)),a1=X<0?Math.min(Math.sqrt(-2/3*RR*X),room*.96):Math.min(room*.88,f*.55+f*.4*p);
+ const Y=(g-b2)*cp-(py-t)*sp,up=Math.max(0,(py-t)/Math.max(.12,cp)),a2=Y<0?Math.min(Math.sqrt(-2/3*r*Y),up*.96,g*1.05/Math.max(.3,sp)):g*.4;
+ return "M"+Q(qx,cy-qy)+"C"+Q(qx+sa*a1,cy-qy+ca*a1,n1-b1,cy-t,n1,cy-t)+"C"+Q(n1+b2,cy-t,px-sp*a2,cy-py+cp*a2,px,cy-py)
+  +"A"+Q(r,r,0,1,1,px,cy+py)+"C"+Q(px-sp*a2,cy+py-cp*a2,n1+b2,cy+t,n1,cy+t)+"C"+Q(n1-b1,cy+t,qx+sa*a1,cy+qy-ca*a1,qx,cy+qy)+"Z"};
+/* the drawing layer is exactly as wide as the screen, so it can never make the page slide sideways */
+const size=()=>{if(!G)return;const live=open||S.o.x>.004||S.o.t>0,x0=-G.nl,w=G.vw,y0=-Math.min(30,G.nt),h=(live?H+G.Hp+60:90)-y0,k=x0+"|"+w+"|"+h+"|"+y0;
+ if(liq._k===k)return;liq._k=k;liq.style.left=n2(x0)+"px";liq.style.top=n2(y0)+"px";liq.style.width=w+"px";liq.style.height=h+"px";liq.setAttribute("viewBox",n2(x0)+" "+n2(y0)+" "+w+" "+h)};
+const measure=()=>{if(!phone.matches){D.classList.remove("td-on");G=null;return}
+ /* on a very narrow screen the join gives way so the pill never has to shrink */
+ const vw=D.clientWidth;gap=Math.max(8,Math.min(J.g,vw-300));D.style.setProperty("--tg",gap+"px");
+ const W0=nav.offsetWidth;if(!W0)return;const Wc=Math.min(vw-24,430),a=Math.max(0,(Wc-W0-gap-2*RR)/2),nr=nav.getBoundingClientRect();
+ nav.style.setProperty("--pl",-a+"px");nav.style.setProperty("--pw",Wc+"px");
+ G={W0,cx:W0+gap+RR,a,Hp:inner.offsetHeight,nl:nr.left,nt:Math.max(0,nr.top),vw};D.classList.add("td-on");size();draw()};
+const draw=()=>{if(!G)return;const {W0,cx,a,Hp}=G,o=S.o.x,e=S.e.x,i=S.i.x,st=nav.style;
+ const dx=lerp(W0-RR,cx,i)-2.5*e,rd=RR*(1-.06*e),p=Math.max(cl(1-i*1.25),cl(o/.42)),q=Math.max(0,(o-.42)/.58);
+ if(q>0)rect(bodyR,-a*q,0,cx+RR+2*a*q,H+Hp*q,RR);else rect(bodyR,0,0,W0,H,RR);
+ tearP.setAttribute("d",tear(W0,dx,rd,p,e));
+ st.setProperty("--sx",n2(a*q)+"px");st.setProperty("--k",n2(cl(o)));st.setProperty("--e",n2(e));st.setProperty("--bx",n2(dx-cx)+"px");st.setProperty("--io",n2(cl(i*1.6-.2)));
+ if(q>.004){st.setProperty("--py",H+"px");panel.style.clipPath="inset(0 0 "+n2(Hp*(1-cl(q)))+"px 0)";panel.style.visibility="visible"}else panel.style.visibility="hidden"};
+const setOpen=s=>{if(open===s)return;open=s;S.i.t=1;D.classList.toggle("td-open",s);btn.setAttribute("aria-expanded",s);D.style.overflow=s?"hidden":"";size();to(S.o,s?1:0)};
+btn.addEventListener("pointerdown",()=>to(S.e,1));
+["pointerup","pointerleave","pointercancel"].forEach(t=>btn.addEventListener(t,()=>to(S.e,0)));
+btn.addEventListener("click",()=>setOpen(!open));
+document.addEventListener("click",e=>{if(open&&(e.target.closest("[data-td]")||!e.target.closest("#nav")))setOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){setOpen(false);btn.focus()}});
+phone.addEventListener("change",()=>{setOpen(false);measure()});addEventListener("pageshow",e=>{if(e.persisted)setOpen(false)});
+new ResizeObserver(measure).observe(nav);addEventListener("resize",measure);document.fonts.ready.then(measure);
+/* the counts under each link: the homepage works them out, and the contact page remembers them */
+try{const tx=JSON.parse(localStorage.getItem("mp-menu")||"[]");document.querySelectorAll(".td-row small").forEach((el,n)=>{if(typeof tx[n]==="string"&&tx[n])el.textContent=tx[n]})}catch(_){}
+/* the drop slides out of the pill once the page has settled */
+measure();setTimeout(()=>to(S.i,1),still?0:350);
+}
 /* every enquiry goes to the contact page, with the service ticked and the note filled in */
 const cHref=(s,n)=>"contact.html?"+new URLSearchParams(n?{svc:s,note:n}:{svc:s}).toString();
 
@@ -120,6 +171,7 @@ const cardIcon=p=>p.free?'<button type="button" class="cp" data-cp="'+p.id+'" ar
 const isPr=p=>p.c==="Prompts",PRS=P.filter(isPr),PTYPES=["All"].concat([...new Set(PRS.map(p=>p.tags[0]))]);
 const card=p=>'<article class="card" data-c="'+esc(isPr(p)?p.tags[0]:p.c)+'" data-price="'+(p.free?"free":p.price?"paid":"")+'"><div class="tags">'+cardIcon(p)+(isPr(p)?p.tags.map(t=>'<span>'+esc(t)+'</span>').join(""):tagRow(p))+'</div><a class="frame" href="#p-'+p.id+'" data-id="'+p.id+'"><div class="media">'+tile(p)+'</div><span class="name">'+esc(p.t)+'</span><span class="meta">'+esc(isPr(p)?p.tags[0]+" prompt":p.c)+'</span><span class="go">'+(p.free?"Free ":p.price?p.price+" ":"View ")+'&rarr;</span></a></article>';
 grid.innerHTML=P.filter(p=>!isPr(p)).map(card).join("");
+{const tx=[(P.length-PRS.length)+" projects",PRS.length+" prompts, "+PRS.filter(p=>p.free).length+" of them free"];document.querySelectorAll(".td-row small").forEach((el,n)=>{if(tx[n])el.textContent=tx[n]});try{localStorage.setItem("mp-menu",JSON.stringify(tx))}catch(_){}}
 pgrid.innerHTML=PRS.map(card).join("");
 ptabs.innerHTML=PTYPES.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
 tabs.innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
