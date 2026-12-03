@@ -215,7 +215,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
   if(!r.ok)throw new Error("not sent");f.reset();msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";}
- catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\n\n"+$("ms").value.trim();
+ catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
   msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
   const a=document.createElement("a");a.className="buy";a.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Project enquiry: "+picked.join(", "))+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";msg.appendChild(a)}
  b.disabled=false});
