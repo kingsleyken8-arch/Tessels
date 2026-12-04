@@ -233,6 +233,7 @@ dialog::backdrop{background:rgba(91,0,41,.82)}
 .book b{font-weight:900;font-size:clamp(20px,2.4vw,34px);line-height:.95;text-transform:uppercase}
 .book small{font-weight:800;font-size:clamp(11px,1vw,14px);line-height:1.2;text-transform:uppercase}
 .bvis .bst{position:absolute;right:0;top:0;width:30%;rotate:10deg}
+.book.cover{background:#CBAAE6 url(img/blueprint_cover.jpg) center/cover no-repeat;padding:0}
 .bp .lbl{color:var(--sun);margin-top:28px}
 .bp .made{gap:10px;font-size:18px}
 .bp .made svg{color:var(--lp)}
