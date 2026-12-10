@@ -581,3 +581,6 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .gal.web{gap:10px}
 .cgrid.web~.x,#case .x{box-shadow:0 2px 10px rgba(91,0,41,.35)}
 }
+
+.gmore{display:flex;justify-content:center;margin-top:22px}
+.gmore[hidden]{display:none}
