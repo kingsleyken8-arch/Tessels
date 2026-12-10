@@ -372,8 +372,10 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  if(!picked.length){msg.className="err";msg.textContent="Tick at least one service. Prime refuses to guess.";return}
  if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className="err";msg.textContent="We need your name and a real email address to reply.";return}
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
- try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
-  if(!r.ok)throw new Error("not sent");f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
+ try{const fd=new FormData(f);if(fd.get("bot-field"))throw new Error("bot");
+  const d={_subject:"Project enquiry: "+picked.join(", "),_template:"table",_captcha:"false",_replyto:em,Name:nm,Email:em,Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
+  const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw new Error("not sent");f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
   const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";msg.prepend(g);burst(msg);}
  catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
   msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
