@@ -192,10 +192,12 @@ dialog::backdrop{background:rgba(91,0,41,.82)}
 .zb i{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:var(--wine);color:var(--cream);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .cgrid.ads .cm{padding-top:72px}
 /* ad pop-ups: the sales pitch */
-.adm{margin:2px 0 0;font-size:15px;opacity:.8}
+.adm{margin:4px 0 0;font-size:15px;font-style:italic;opacity:.85}
+.adk{font-size:14px;margin:0 0 6px}
 .pitch{background:#fff;border-radius:var(--r);padding:22px 24px;margin-top:18px}
 .pitch h3{font-size:clamp(22px,2vw,28px);line-height:1.1}
 .pitch p{margin:10px 0 0;font-size:17px;line-height:1.5}
+.pitch p+p{margin-top:12px}
 .cz{display:flex;flex-direction:column;gap:22px}
 .cgrid.ads .cb{gap:22px}
 @media(min-width:901px){
