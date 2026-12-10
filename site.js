@@ -120,7 +120,7 @@ const P=[
  rev:"Twenty-four pages. I am on most of them. Fix the rest.",made:["24 pages in 16:9","Logo, colour, type and sticker pages","Wardrobe and photoshoot spreads"]},
 {id:"baryons",t:"The Baryons Film",c:"AI Videos",tags:["Brand film"],m:VBY,
  rev:"A whole keynote, and nobody asked me to present.",made:["An 86-second brand film in 16:9","A keynote stage, a presenter and a glowing assistant","Ends on the brand card"]},
-{id:"this-website",t:"This Website",c:"Website",tags:["Design and build"],m:{k:"img",src:"img/site.jpg",pos:"50% 0%"},
+{id:"this-website",t:"This Website",c:"Website",about:"The Maya and Prime website, designed and coded by hand",tags:["Design and build"],m:{k:"img",src:"img/site.jpg",pos:"50% 0%"},
  rev:"A whole website about me. Finally.",made:["One page, filtered by service","Every project opens as its own case","Sparkles that follow the cursor. Prime insisted."],w:"Designed and coded by hand."},
 {id:"regency",t:"Regeancy",c:"Website",live:"https://regeancy.framer.website/",tags:["Web design"],m:{k:"img",src:"img/web/regency_2.jpg",pos:"50% 0%"},g:[["img/web/regency_2.jpg","Home page"],["img/web/regency_1.jpg","Pages at a glance"],["img/web/regency_3.jpg","Case study page"],["img/web/regency_4.jpg","Strategy section"]],
  made:["A website for a branding agency","Home, case study and services pages","Bold type and real campaign photography"],w:"Designed in Figma, built in Framer."},
@@ -136,8 +136,8 @@ const P=[
  made:["A landing page for an eyewear shop","One product, one headline, one button","Rose and crimson tones with an elegant serif"],w:"Designed in Figma."},
 {id:"uniq",t:"UNIQ",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/uniq.jpg",pos:"50% 50%"},g:[["img/web/uniq.jpg","Home page"]],
  made:["A website for a content marketing agency","A full-screen hero with one bold promise","Blurred motion photography behind clean white type"],w:"Designed in Figma."},
-{id:"raveai",t:"Rave.AI",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/raveai_1.jpg",pos:"50% 50%"},pages:[["img/web/raveai_home.jpg","Home page"],["img/web/raveai_works.jpg","Works page"]],g:[["img/web/raveai_1.jpg","Hero on desktop"],["img/web/raveai_2.jpg","Hero on mobile"]],
- made:["A website for a content and search agency","A full home page and a works page","Bold 3D hero art with clean black and white pages"],w:"Designed in Figma."},
+{id:"raveai",t:"Rave.AI",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/raveai_1.jpg",pos:"50% 50%"},g:[["img/web/raveai_1.jpg","Hero on desktop"],["img/web/raveai_2.jpg","Hero on mobile"]],
+ made:["A website for a content and search agency","Home page hero on desktop and mobile","Bold 3D hero art with clean black and white pages"],w:"Designed in Figma."},
 {id:"novahealth",t:"NovaHealth",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/novahealth.jpg",pos:"50% 50%"},g:[["img/web/novahealth.jpg","Home page"]],
  made:["A website for an AI health diagnosis product","A hero built around live health data cards","Cool blue tones with a futuristic portrait"],w:"Designed in Figma."},
 {id:"motive",t:"Motive",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/motive_1.jpg",pos:"50% 30%"},g:[["img/web/motive_1.jpg","Home page hero"],["img/web/motive_2.jpg","Testimonials section"]],
@@ -244,7 +244,7 @@ const caseMedia=p=>{const m=p.res||p.m;
   return '<div class="lvtabs" role="tablist">'+T.map((t,i)=>'<button type="button"'+(i?'':' class="on"')+' data-lv="'+i+'" role="tab" aria-selected="'+!i+'">'+esc(t[0])+'</button>').join("")+'</div>'+panes}
  if(m.k==="vid")return '<video controls playsinline preload="metadata" poster="'+m.poster+'" src="'+m.src+'"></video>';
  if(m.k==="st")return '<div class="stg">'+ST.map(s=>'<img src="img/st_'+s+'.png" alt="">').join("")+'</div>';
- if(p.g)return '<div class="gwrap"><div class="gal'+(p.tall?" tall":"")+(p.c==="Ad Images"?" ads":"")+'">'+p.g.map((g,i)=>'<figure><button type="button" class="zb" data-z="'+i+'" aria-label="See this image full screen"><img src="'+g[0]+'" alt=""'+(i>1?' loading="lazy"':"")+'>'+(p.c==="Ad Images"?'<i>'+svg("full",18)+'</i>':"")+'</button><figcaption>'+esc(g[1])+'</figcaption></figure>').join("")+'</div><div class="ga"><button type="button" data-g="-1" aria-label="Previous image">'+svg("al",22)+'</button><button type="button" data-g="1" aria-label="Next image">'+svg("ar",22)+'</button></div></div>';
+ if(p.g)return '<div class="gwrap"><div class="gal'+(p.tall?" tall":"")+(p.c==="Ad Images"?" ads":"")+(p.c==="Website"?" web":"")+'">'+p.g.map((g,i)=>'<figure><button type="button" class="zb" data-z="'+i+'" aria-label="See this image full screen"><img src="'+g[0]+'" alt=""'+(i>1?' loading="lazy"':"")+'>'+(p.c==="Ad Images"?'<i>'+svg("full",18)+'</i>':"")+'</button><figcaption>'+esc(g[1])+'</figcaption></figure>').join("")+'</div><div class="ga"><button type="button" data-g="-1" aria-label="Previous image">'+svg("al",22)+'</button><button type="button" data-g="1" aria-label="Next image">'+svg("ar",22)+'</button></div></div>';
  return '<img src="'+m.src+'" alt="'+esc(p.t)+'">';};
 const freeBox=p=>{const s=PRM[p.cp],many=s.length>1;
  return '<div class="freebox"><div class="fhead"><div><b>Free prompt</b><span>'+(many?"Three prompts, used in order. The first makes the room, the next two are edits on it.":"Copy it, paste it into your image tool and attach your references.")+'</span></div><button type="button" class="buy" data-copy="'+p.id+'" data-step="">'+svg("copy",16)+'<b>'+(many?"Copy all":"Copy prompt")+'</b></button></div>'
@@ -253,11 +253,18 @@ const ADP={h:"Your business deserves better content.",p:["You have products to s
 const adMade=p=>{let f=0,s=0,c=0;p.g.forEach(g=>{const t=g[1];if(t.indexOf("Feed ad")===0)f++;else if(t.indexOf("Story ads, set")===0||t==="Story ads")s+=3;else if(t.indexOf("Story ad")===0)s++;else c++});
  const n=(k,a,b)=>k+" "+(k===1?a:b),l=[];if(f)l.push(n(f,"feed ad","feed ads"));if(s)l.push(n(s,"Instagram Story","Instagram Stories"));if(c)l.push(n(c,"campaign image","campaign images"));
  return "Shown above: "+(l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0])+" created for "+p.t+"."};
+const WEBP={h:"Need a professional website without waiting weeks?",p:["We build quality, modern websites using AI-powered technology and professional creative direction. From design to development, our streamlined process means your website can be ready for live deployment within 72 hours. Get a professional online presence faster, without compromising on quality."],get:["A professionally designed website tailored to your business, brand and goals.","AI-powered design and development for faster project delivery.","Mobile-responsive layouts that look great across phones, tablets and desktops.","A completed website, ready for live deployment within 72 hours."]};
+const webMade=p=>{const a=p.about||p.made[0];return "Shown above: "+a.charAt(0).toLowerCase()+a.slice(1)+"."};
+const webBody=p=>'<div class="ca"><span class="lbl adk">AI website design</span><h2 id="ct">'+esc(p.t)+'</h2><p class="adm">'+esc(webMade(p))+'</p>'
+ +(p.live?'<a class="live" href="'+esc(p.live)+'" target="_blank" rel="noopener"><span>View live website</span><i>'+svg("ext",18)+'</i></a>':"")
+ +'<div class="pitch"><h3>'+WEBP.h+'</h3>'+WEBP.p.map(x=>'<p>'+x+'</p>').join("")+'</div></div>'
+ +'<div class="cz"><div><span class="lbl">What you get</span><ul class="made">'+WEBP.get.map(x=>'<li>'+svg("star",16)+'<span>'+x+'</span></li>').join("")+'</ul></div>'
+ +'<div class="want"><div><h3>Want a website like this for your business?</h3><p>Tell us about your business and what you need. We will take care of the rest.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Get your website</span><i>'+svg("heart",22)+'</i></a></div></div>';
 const adBody=p=>'<div class="ca"><span class="lbl adk">Social media content</span><h2 id="ct">'+esc(p.t)+'</h2><p class="adm">'+esc(adMade(p))+'</p>'
  +'<div class="pitch"><h3>'+ADP.h+'</h3>'+ADP.p.map(x=>'<p>'+x+'</p>').join("")+'</div></div>'
  +'<div class="cz"><div><span class="lbl">What you get</span><ul class="made">'+ADP.get.map(x=>'<li>'+svg("star",16)+'<span>'+x+'</span></li>').join("")+'</ul></div>'
  +'<div class="want"><div><h3>Ready to give your social media a lift?</h3><p>Tell us about your business. We will help you turn your ideas, products and offers into content worth sharing.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Let\'s create your content</span><i>'+svg("heart",22)+'</i></a></div></div>';
-const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);const q=p.pr&&byId(p.pr);
+const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);if(p.c==="Website")return webBody(p);const q=p.pr&&byId(p.pr);
  return '<div class="ctags">'+tagRow(p)+'</div><h2 id="ct">'+esc(p.t)+'</h2>'
  +(p.rev?'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>':'')
  +'<div><span class="lbl">'+(p.price||p.free?"What you get":"What we made")+'</span><ul class="made">'+p.made.map(x=>'<li>'+svg("star",16)+'<span>'+esc(x)+'</span></li>').join("")+'</ul></div>'
@@ -272,7 +279,7 @@ const gEnds=()=>{const g=cm.querySelector(".gal"),b=cm.querySelectorAll("[data-g
 const fitLv=()=>{};
 const openCase=id=>{const p=byId(id);if(!p)return;const col=PANEL[p.c];
  cm.style.setProperty("--cb","var("+(p.cb||col[0])+")");cm.style.setProperty("--cc","var("+(p.cb?"--cream":col[1])+")");
- const mm=p.res||p.m;const cg=dlg.querySelector(".cgrid"),ad=p.c==="Ad Images"&&!!p.g;const lvp=!!(p.live||p.pages);cg.classList.toggle("wide",!!mm.wide||ad||lvp);cg.classList.toggle("lvp",lvp);cg.classList.toggle("ads",ad);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();fitLv();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id);const gl=cm.querySelector(".gal");if(gl){gl.addEventListener("scroll",gEnds,{passive:true});const wd=i=>{if(i.naturalWidth>i.naturalHeight)i.classList.add("wd")};gl.querySelectorAll("img").forEach(i=>{i.addEventListener("load",()=>{wd(i);gEnds()});if(i.complete)wd(i)});gEnds()}};
+ const mm=p.res||p.m;const cg=dlg.querySelector(".cgrid"),ad=p.c==="Ad Images"&&!!p.g;const lvp=!!(p.live||p.pages),web=p.c==="Website";cg.classList.toggle("wide",!!mm.wide||ad||lvp||web);cg.classList.toggle("lvp",lvp);cg.classList.toggle("web",web);cg.classList.toggle("ads",ad||web);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();fitLv();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id);const gl=cm.querySelector(".gal");if(gl){gl.addEventListener("scroll",gEnds,{passive:true});const wd=i=>{if(i.naturalWidth>i.naturalHeight)i.classList.add("wd")};gl.querySelectorAll("img").forEach(i=>{i.addEventListener("load",()=>{wd(i);gEnds()});if(i.complete)wd(i)});gEnds()}};
 const promptText=(id,step)=>{const p=byId(id),s=p&&PRM[p.cp];if(!s)return"";if(step!=null&&step!=="")return s[+step][1];return s.length>1?s.map(x=>x[0]+"\n"+x[1]).join("\n\n"):s[0][1]};
 const copyText=t=>navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t):new Promise((ok,no)=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();const r=document.execCommand("copy");a.remove();r?ok():no()});
 const copyPrompt=(id,step,btn)=>{const t=promptText(id,step);if(!t)return;

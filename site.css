@@ -533,3 +533,11 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .lvwin{height:min(62vh,640px);overflow:hidden;position:relative}
 .lvwin iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 @media(max-width:900px){.cgrid.lvp .cm{padding:72px 12px 14px}.lvwin{height:62vh}}
+
+/* website pop-ups: big images on top, copy below */
+.gal.web figure{display:flex;flex-direction:column;align-items:center}
+.gal.web .zb{width:auto;max-width:100%}
+.gal.web img{width:auto;max-width:100%;max-height:min(66vh,660px);display:block}
+.cgrid.web .cm{min-height:0}
+.cgrid.web .ca .live{margin-top:16px}
+@media(max-width:900px){.gal.web figure{width:92%}.gal.web img{max-height:60vh}}
