@@ -221,7 +221,15 @@ const caseMedia=p=>{const m=p.res||p.m;
 const freeBox=p=>{const s=PRM[p.cp],many=s.length>1;
  return '<div class="freebox"><div class="fhead"><div><b>Free prompt</b><span>'+(many?"Three prompts, used in order. The first makes the room, the next two are edits on it.":"Copy it, paste it into your image tool and attach your references.")+'</span></div><button type="button" class="buy" data-copy="'+p.id+'" data-step="">'+svg("copy",16)+'<b>'+(many?"Copy all":"Copy prompt")+'</b></button></div>'
  +s.map((x,i)=>'<div class="pstep">'+(many?'<div class="psh"><b>'+esc(x[0])+'</b><button type="button" class="cp" data-copy="'+p.id+'" data-step="'+i+'">'+svg("copy",14)+'<b>Copy</b></button></div>':"")+'<p class="ptext" tabindex="0">'+esc(x[1])+'</p></div>').join("")+'</div>'};
-const caseBody=p=>{const q=p.pr&&byId(p.pr);
+const ADP={h:"Not sure what to post for your business?",p:"We plan, design and write your social media posts and deliver them every two weeks or every month. Your page stays active, your followers have something to reply to, and every post tells them a little more about what you do.",get:["A content plan built around your products, offers and key dates","Feed posts and Stories designed in your brand colours and fonts","Captions that ask questions and start conversations","New posts every two weeks or every month, ready to publish"]};
+const adMade=p=>{let f=0,s=0,c=0;p.g.forEach(g=>{const t=g[1];if(t.indexOf("Feed ad")===0)f++;else if(t.indexOf("Story ads, set")===0||t==="Story ads")s+=3;else if(t.indexOf("Story ad")===0)s++;else c++});
+ const n=(k,a,b)=>k+" "+(k===1?a:b),l=[];if(f)l.push(n(f,"feed ad","feed ads"));if(s)l.push(n(s,"Story","Stories"));if(c)l.push(n(c,"campaign image","campaign images"));
+ return "Shown above: "+(l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0])+" made for "+p.t+"."};
+const adBody=p=>'<div class="ca"><div class="ctags">'+tagRow(p)+'</div><h2 id="ct">'+esc(p.t)+'</h2><p class="adm">'+esc(adMade(p))+'</p>'
+ +'<div class="pitch"><h3>'+ADP.h+'</h3><p>'+ADP.p+'</p></div></div>'
+ +'<div class="cz"><div><span class="lbl">What you get</span><ul class="made">'+ADP.get.map(x=>'<li>'+svg("star",16)+'<span>'+x+'</span></li>').join("")+'</ul></div>'
+ +'<div class="want"><div><h3>Want posts like these for your business?</h3><p>Tell us about your business and how often you want to post.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Contact us</span><i>'+svg("heart",22)+'</i></a></div></div>';
+const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);const q=p.pr&&byId(p.pr);
  return '<div class="ctags">'+tagRow(p)+'</div><h2 id="ct">'+esc(p.t)+'</h2>'
  +'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>'
  +'<div><span class="lbl">'+(p.price||p.free?"What you get":"What we made")+'</span><ul class="made">'+p.made.map(x=>'<li>'+svg("star",16)+'<span>'+esc(x)+'</span></li>').join("")+'</ul></div>'
@@ -234,7 +242,7 @@ const caseBody=p=>{const q=p.pr&&byId(p.pr);
 const gEnds=()=>{const g=cm.querySelector(".gal"),b=cm.querySelectorAll("[data-g]");if(!g||b.length<2)return;b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
 const openCase=id=>{const p=byId(id);if(!p)return;const col=PANEL[p.c];
  cm.style.setProperty("--cb","var("+(p.cb||col[0])+")");cm.style.setProperty("--cc","var("+(p.cb?"--cream":col[1])+")");
- const mm=p.res||p.m;const cg=dlg.querySelector(".cgrid"),ad=p.c==="Ad Images"&&!!p.g;cg.classList.toggle("wide",!!mm.wide||ad);cg.classList.toggle("ads",ad);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id);const gl=cm.querySelector(".gal");if(gl){gl.addEventListener("scroll",gEnds,{passive:true});gl.querySelectorAll("img").forEach(i=>i.addEventListener("load",gEnds));gEnds()}};
+ const mm=p.res||p.m;const cg=dlg.querySelector(".cgrid"),ad=p.c==="Ad Images"&&!!p.g;cg.classList.toggle("wide",!!mm.wide||ad);cg.classList.toggle("ads",ad);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id);const gl=cm.querySelector(".gal");if(gl){gl.addEventListener("scroll",gEnds,{passive:true});const wd=i=>{if(i.naturalWidth>i.naturalHeight)i.classList.add("wd")};gl.querySelectorAll("img").forEach(i=>{i.addEventListener("load",()=>{wd(i);gEnds()});if(i.complete)wd(i)});gEnds()}};
 const promptText=(id,step)=>{const p=byId(id),s=p&&PRM[p.cp];if(!s)return"";if(step!=null&&step!=="")return s[+step][1];return s.length>1?s.map(x=>x[0]+"\n"+x[1]).join("\n\n"):s[0][1]};
 const copyText=t=>navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t):new Promise((ok,no)=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();const r=document.execCommand("copy");a.remove();r?ok():no()});
 const copyPrompt=(id,step,btn)=>{const t=promptText(id,step);if(!t)return;
@@ -248,7 +256,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.close();return}
  const o=e.target.closest("[data-open]");if(o){openCase(o.dataset.open);return}
  const y=e.target.closest("[data-copy]");if(y){copyPrompt(y.dataset.copy,y.dataset.step,y);return}
  const z=e.target.closest("[data-z]");if(z){zOpen(byId((location.hash||"").slice(3)),+z.dataset.z);return}
- const b=e.target.closest("[data-g]");if(b){const g=dlg.querySelector(".gal");g.scrollBy({left:(+b.dataset.g)*(g.classList.contains("ads")?g.clientWidth+14:g.clientWidth*.7),behavior:"smooth"})}});
+ const b=e.target.closest("[data-g]");if(b){const g=dlg.querySelector(".gal");g.scrollBy({left:(+b.dataset.g)*(g.classList.contains("ads")?g.firstElementChild.offsetWidth+14:g.clientWidth*.7),behavior:"smooth"})}});
 /* full screen view of one gallery image: tap to zoom, swipe or arrows to move */
 const zd=document.createElement("dialog");zd.id="zoom";zd.setAttribute("aria-label","Full screen image");
 zd.innerHTML='<div class="zs"><img alt=""></div><div class="zbar"><button type="button" data-zg="-1" aria-label="Previous image">'+svg("al",22)+'</button><span class="zc"></span><button type="button" data-zg="1" aria-label="Next image">'+svg("ar",22)+'</button></div><button class="x" type="button" data-zx aria-label="Close full screen">&times;</button>';

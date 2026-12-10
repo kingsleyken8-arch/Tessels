@@ -191,6 +191,23 @@ dialog::backdrop{background:rgba(91,0,41,.82)}
 .gal.ads img{width:auto;max-width:100%;max-height:calc(100dvh - 250px);display:block}
 .zb i{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:var(--wine);color:var(--cream);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .cgrid.ads .cm{padding-top:72px}
+/* ad pop-ups: the sales pitch */
+.adm{margin:2px 0 0;font-size:15px;opacity:.8}
+.pitch{background:#fff;border-radius:var(--r);padding:22px 24px;margin-top:18px}
+.pitch h3{font-size:clamp(22px,2vw,28px);line-height:1.1}
+.pitch p{margin:10px 0 0;font-size:17px;line-height:1.5}
+.cz{display:flex;flex-direction:column;gap:22px}
+.cgrid.ads .cb{gap:22px}
+@media(min-width:901px){
+ .gal.ads{container-type:inline-size}
+ .gal.ads figure,.gal.tall.ads figure{width:calc((100cqw - 28px) / 2.3)}
+ .gal.ads .zb{width:auto;max-width:100%}
+ .gal.ads img{width:auto;max-width:100%;height:min(calc((100cqw - 28px) / 2.3 / .89),60vh);max-height:none}
+ .gal.ads img.wd{width:100%;height:auto}
+ .cgrid.ads .cm{padding:64px 26px 22px}
+ .cgrid.ads .cb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:start;padding:36px 40px 36px}
+ .cgrid.ads .want{margin-top:0}
+}
 #zoom{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;background:rgba(40,0,18,.96);color:var(--cream);flex-direction:column}
 #zoom::backdrop{background:rgba(40,0,18,.9)}
 #zoom .zs{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:16px}
