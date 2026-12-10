@@ -591,3 +591,9 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .gal.web figure{width:97%}
 .gal.web img{max-height:70vh}
 }
+
+.bp .sub+.sub{margin-top:12px}
+.bready{border-top:1px dashed rgba(255,248,240,.35);margin-top:30px;padding-top:24px}
+.bready h3{font-size:clamp(22px,2vw,28px);line-height:1.1;color:var(--sun)}
+.bready p{margin:10px 0 0;font-size:17px;line-height:1.5}
+.bready+.bbuy{margin-top:20px}
