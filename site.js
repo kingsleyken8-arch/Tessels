@@ -142,7 +142,7 @@ const P=[
  made:["A landing page for AI agents that handle calls, notes and numbers","Warm cream and amber palette with an editorial serif","Seventeen sections, from the hero to the closing call"],w:"Designed and built in code."},
 {id:"cube",t:"Cube",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/cube.jpg",pos:"50% 0%"},g:[["img/web/cube.jpg","Home page and product sections"]],
  made:["A product website for a smart bedside clock","Hero, colour options, features and full specs","3D product renders on a clean white layout"],w:"Designed in Figma."},
-{id:"spaceion",t:"Spaceion",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/spaceion_1.jpg",pos:"50% 0%"},g:[["img/web/spaceion_1.jpg","Home page"],["img/web/spaceion_2.jpg","About page"]],
+{id:"spaceion",t:"Spaceion",c:"Website",live:"https://spaceion.framer.ai/",tags:["Web design"],m:{k:"img",src:"img/web/spaceion_1.jpg",pos:"50% 0%"},g:[["img/web/spaceion_1.jpg","Home page"],["img/web/spaceion_2.jpg","About page"]],
  made:["A website for an AI web design product","Home and about pages","Soft lilac gradients with serif headlines"],w:"Designed in Figma."},
 {id:"looks",t:"Looks",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/looks.jpg",pos:"50% 50%"},g:[["img/web/looks.jpg","Home page"]],
  made:["A landing page for an eyewear shop","One product, one headline, one button","Rose and crimson tones with an elegant serif"],w:"Designed in Figma."},
