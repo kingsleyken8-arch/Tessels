@@ -124,7 +124,7 @@ const P=[
  rev:"A whole website about me. Finally.",made:["One page, filtered by service","Every project opens as its own case","Sparkles that follow the cursor. Prime insisted."],w:"Designed and coded by hand."},
 {id:"regency",t:"Regeancy",c:"Website",live:"https://regeancy.framer.website/",tags:["Web design"],m:{k:"img",src:"img/web/regency_2.jpg",pos:"50% 0%"},g:[["img/web/regency_2.jpg","Home page"],["img/web/regency_1.jpg","Pages at a glance"],["img/web/regency_3.jpg","Case study page"],["img/web/regency_4.jpg","Strategy section"]],
  made:["A website for a branding agency","Home, case study and services pages","Bold type and real campaign photography"],w:"Designed in Figma, built in Framer."},
-{id:"covenant",t:"Covenant",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/covenant.jpg",pos:"50% 0%"},g:[["img/web/covenant.jpg","Home page"]],
+{id:"covenant",t:"Covenant",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/covenant.jpg",pos:"50% 0%"},g:[["img/web/covenant.jpg","Home page"],["img/web/covenant_2.jpg","Hero, second version"]],
  made:["A website for an AI finance product","A hero built around clear numbers","Clean layout that keeps the message first"],w:"Designed in Figma."},
 {id:"goobly",t:"Goobly",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/goobly.jpg",pos:"50% 0%"},g:[["img/web/goobly.jpg","Home page and sections"]],
  made:["A website for a long-term investing brand","Home page, story and track record sections","Calm type with lime green accents"],w:"Designed in Figma."},
@@ -134,6 +134,14 @@ const P=[
  made:["A website for an AI web design product","Home and about pages","Soft lilac gradients with serif headlines"],w:"Designed in Figma."},
 {id:"looks",t:"Looks",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/looks.jpg",pos:"50% 50%"},g:[["img/web/looks.jpg","Home page"]],
  made:["A landing page for an eyewear shop","One product, one headline, one button","Rose and crimson tones with an elegant serif"],w:"Designed in Figma."},
+{id:"uniq",t:"UNIQ",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/uniq.jpg",pos:"50% 50%"},g:[["img/web/uniq.jpg","Home page"]],
+ made:["A website for a content marketing agency","A full-screen hero with one bold promise","Blurred motion photography behind clean white type"],w:"Designed in Figma."},
+{id:"raveai",t:"Rave.AI",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/raveai_1.jpg",pos:"50% 50%"},pages:[["img/web/raveai_home.jpg","Home page"],["img/web/raveai_works.jpg","Works page"]],g:[["img/web/raveai_1.jpg","Hero on desktop"],["img/web/raveai_2.jpg","Hero on mobile"]],
+ made:["A website for a content and search agency","A full home page and a works page","Bold 3D hero art with clean black and white pages"],w:"Designed in Figma."},
+{id:"novahealth",t:"NovaHealth",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/novahealth.jpg",pos:"50% 50%"},g:[["img/web/novahealth.jpg","Home page"]],
+ made:["A website for an AI health diagnosis product","A hero built around live health data cards","Cool blue tones with a futuristic portrait"],w:"Designed in Figma."},
+{id:"motive",t:"Motive",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/motive_1.jpg",pos:"50% 30%"},g:[["img/web/motive_1.jpg","Home page hero"],["img/web/motive_2.jpg","Testimonials section"]],
+ made:["A website for a creative studio","A dark, cinematic hero and a testimonials section","Fine grid lines and mono labels for a crafted feel"],w:"Designed in Figma."},
 {id:"prompt-ruins",t:"The Ruins Photoshoot",c:"Prompts",tags:["Images"],price:"$12",tall:1,m:{k:"pr",bg:"--blue",st:"09_in_full_bloom"},g:RUING,
  rev:"I found my light in four seconds. This is how.",made:["The location prompt for the plaster ruins","The two-character scene prompt","The pose prompts for both stills"]},
 {id:"stickers",t:"The Sticker Pack",c:"Brand Identity",tags:["Illustration"],pr:"prompt-stickers",cb:"--violet",m:{k:"st"},
@@ -225,6 +233,13 @@ grid.querySelectorAll(".card").forEach(a=>{const v=a.querySelector("video");if(!
 const dlg=$("case"),cm=$("cm"),cb=$("cb");
 const buyBtn=p=>'<a class="buy" href="'+esc(cHref("Prompts","I would like to buy the prompt: "+p.t+" ("+p.price+")."))+'">Buy the prompt</a>';
 const caseMedia=p=>{const m=p.res||p.m;
+ if(p.live||p.pages){const T=[];if(p.live)T.push(["Live site","live"]);(p.pages||[]).forEach(x=>T.push([x[1],"page"]));T.push(["Design screens","shots"]);
+  const host=(p.live||"").replace(/^https?:\/\//,"").replace(/\/$/,"");
+  const bar=u=>'<div class="lvbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">'+esc(u)+'</span>'+(p.live?'<a href="'+esc(p.live)+'" target="_blank" rel="noopener" aria-label="Open the live website in a new tab">'+svg("ext",16)+'</a>':'')+'</div>';
+  let pi=0;const panes=T.map((t,i)=>{const h=i?' hidden':'';if(t[1]==="live")return '<div class="lv lvpane"'+h+'>'+bar(host)+'<div class="lvwin"><iframe src="'+esc(p.live)+'" title="Live preview of '+esc(p.t)+'" loading="lazy"></iframe></div></div>';
+   if(t[1]==="page"){const pg=p.pages[pi++];return '<div class="lv lvpane"'+h+'>'+bar(p.t.toLowerCase().replace(/[^a-z0-9.]+/g,"")+" / "+pg[1].toLowerCase())+'<div class="lvwin lvscroll" tabindex="0" aria-label="'+esc(pg[1])+', scroll to see the whole page"><img src="'+pg[0]+'" alt="'+esc(p.t+" "+pg[1])+'" loading="lazy"></div></div>'}
+   return '<div class="lvshots lvpane"'+h+'>'+caseMedia(Object.assign({},p,{live:null,pages:null}))+'</div>'}).join("");
+  return '<div class="lvtabs" role="tablist">'+T.map((t,i)=>'<button type="button"'+(i?'':' class="on"')+' data-lv="'+i+'" role="tab" aria-selected="'+!i+'">'+esc(t[0])+'</button>').join("")+'</div>'+panes}
  if(m.k==="vid")return '<video controls playsinline preload="metadata" poster="'+m.poster+'" src="'+m.src+'"></video>';
  if(m.k==="st")return '<div class="stg">'+ST.map(s=>'<img src="img/st_'+s+'.png" alt="">').join("")+'</div>';
  if(p.g)return '<div class="gwrap"><div class="gal'+(p.tall?" tall":"")+(p.c==="Ad Images"?" ads":"")+'">'+p.g.map((g,i)=>'<figure><button type="button" class="zb" data-z="'+i+'" aria-label="See this image full screen"><img src="'+g[0]+'" alt=""'+(i>1?' loading="lazy"':"")+'>'+(p.c==="Ad Images"?'<i>'+svg("full",18)+'</i>':"")+'</button><figcaption>'+esc(g[1])+'</figcaption></figure>').join("")+'</div><div class="ga"><button type="button" data-g="-1" aria-label="Previous image">'+svg("al",22)+'</button><button type="button" data-g="1" aria-label="Next image">'+svg("ar",22)+'</button></div></div>';
@@ -252,9 +267,10 @@ const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);const q=p.pr&&byId
    :'<div class="buyrow"><div><b>The prompt is for sale</b><span>'+esc(q.t)+', '+q.price+'</span></div><button type="button" class="buy" data-open="'+q.id+'">See the prompt</button></div>'):"")
  +'<div class="want"><div><h3>Want something like this?</h3><p>Tell us what you need.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Contact us</span><i>'+svg("heart",22)+'</i></a></div>'};
 const gEnds=()=>{const g=cm.querySelector(".gal"),b=cm.querySelectorAll("[data-g]");if(!g||b.length<2)return;b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
+const fitLv=()=>{};
 const openCase=id=>{const p=byId(id);if(!p)return;const col=PANEL[p.c];
  cm.style.setProperty("--cb","var("+(p.cb||col[0])+")");cm.style.setProperty("--cc","var("+(p.cb?"--cream":col[1])+")");
- const mm=p.res||p.m;const cg=dlg.querySelector(".cgrid"),ad=p.c==="Ad Images"&&!!p.g;cg.classList.toggle("wide",!!mm.wide||ad);cg.classList.toggle("ads",ad);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id);const gl=cm.querySelector(".gal");if(gl){gl.addEventListener("scroll",gEnds,{passive:true});const wd=i=>{if(i.naturalWidth>i.naturalHeight)i.classList.add("wd")};gl.querySelectorAll("img").forEach(i=>{i.addEventListener("load",()=>{wd(i);gEnds()});if(i.complete)wd(i)});gEnds()}};
+ const mm=p.res||p.m;const cg=dlg.querySelector(".cgrid"),ad=p.c==="Ad Images"&&!!p.g;const lvp=!!(p.live||p.pages);cg.classList.toggle("wide",!!mm.wide||ad||lvp);cg.classList.toggle("lvp",lvp);cg.classList.toggle("ads",ad);cm.innerHTML=caseMedia(p);cb.innerHTML=caseBody(p);if(!dlg.open)dlg.showModal();fitLv();dlg.querySelector(".cgrid").scrollTop=0;history.replaceState(null,"","#p-"+id);const gl=cm.querySelector(".gal");if(gl){gl.addEventListener("scroll",gEnds,{passive:true});const wd=i=>{if(i.naturalWidth>i.naturalHeight)i.classList.add("wd")};gl.querySelectorAll("img").forEach(i=>{i.addEventListener("load",()=>{wd(i);gEnds()});if(i.complete)wd(i)});gEnds()}};
 const promptText=(id,step)=>{const p=byId(id),s=p&&PRM[p.cp];if(!s)return"";if(step!=null&&step!=="")return s[+step][1];return s.length>1?s.map(x=>x[0]+"\n"+x[1]).join("\n\n"):s[0][1]};
 const copyText=t=>navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t):new Promise((ok,no)=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();const r=document.execCommand("copy");a.remove();r?ok():no()});
 const copyPrompt=(id,step,btn)=>{const t=promptText(id,step);if(!t)return;
@@ -267,6 +283,7 @@ $("cx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.close();return}
  const o=e.target.closest("[data-open]");if(o){openCase(o.dataset.open);return}
  const y=e.target.closest("[data-copy]");if(y){copyPrompt(y.dataset.copy,y.dataset.step,y);return}
+ const lt=e.target.closest("[data-lv]");if(lt){const n=+lt.dataset.lv;cm.querySelectorAll("[data-lv]").forEach((b,i)=>{b.classList.toggle("on",i===n);b.setAttribute("aria-selected",i===n)});cm.querySelectorAll(".lvpane").forEach((d,i)=>d.hidden=i!==n);fitLv();return}
  const z=e.target.closest("[data-z]");if(z){zOpen(byId((location.hash||"").slice(3)),+z.dataset.z);return}
  const b=e.target.closest("[data-g]");if(b){const g=dlg.querySelector(".gal");g.scrollBy({left:(+b.dataset.g)*(g.classList.contains("ads")?g.firstElementChild.offsetWidth+14:g.clientWidth*.7),behavior:"smooth"})}});
 /* full screen view of one gallery image: tap to zoom, swipe or arrows to move */

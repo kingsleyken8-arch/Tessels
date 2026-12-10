@@ -508,3 +508,28 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 @media(max-width:360px){.cst.c1{width:108px;top:-40px}.cst.c3{width:76px;top:-16px;right:-4px}.psay{gap:11px}.psay img{width:48px;height:48px}.psay p{padding:9px 15px 10px;font-size:14px}}
 @media(hover:hover) and (min-width:901px){.cst{pointer-events:auto;transition:rotate .4s cubic-bezier(.3,1.7,.5,1),scale .4s cubic-bezier(.3,1.7,.5,1)}.cst:hover{rotate:calc(var(--a)*-.7);scale:1.08}}
 @media(prefers-reduced-motion:reduce){.cst,.cst.c4,.chip span.pop,.psay.in p,.psay.in img{animation:none}.cst{transition:none}}
+
+/* website cards: landscape so the whole design shows */
+.card[data-c="Website"] .media{aspect-ratio:4/3}
+.card[data-c="Website"] .media>img{object-position:50% 0%}
+/* live website preview inside the pop-up */
+.cgrid.lvp .cm{padding:64px 26px 22px}
+.cgrid.lvp .cm{display:block;place-items:normal}
+.cgrid.lvp .lvpane{width:100%}
+.lvtabs{justify-content:center}
+.lvtabs{display:flex;gap:8px;margin:0 0 12px}
+.lvtabs button{font:inherit;font-weight:800;font-size:14px;line-height:1;text-transform:uppercase;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:10px 16px;cursor:pointer}
+.lvtabs button.on{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.lv{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lvpane[hidden]{display:none}
+.lvtabs{flex-wrap:wrap}
+.lvwin.lvscroll{overflow-y:auto;overscroll-behavior:contain;background:#fff}
+.lvscroll img{display:block;width:100%;height:auto}
+.lvscroll:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.lvbar{display:flex;align-items:center;gap:12px;padding:8px 10px;background:#f1ece6;color:var(--wine)}
+.lvbar .dots{display:flex;gap:6px}.lvbar .dots i{width:10px;height:10px;border-radius:50%;background:rgba(91,0,41,.25)}
+.lvbar .url{flex:1;background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvbar a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--wine);color:var(--cream)}
+.lvwin{height:min(62vh,640px);overflow:hidden;position:relative}
+.lvwin iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+@media(max-width:900px){.cgrid.lvp .cm{padding:72px 12px 14px}.lvwin{height:62vh}}
