@@ -142,6 +142,8 @@ const P=[
  made:["A website for an AI health diagnosis product","A hero built around live health data cards","Cool blue tones with a futuristic portrait"],w:"Designed in Figma."},
 {id:"motive",t:"Motive",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/motive_1.jpg",pos:"50% 30%"},g:[["img/web/motive_1.jpg","Home page hero"],["img/web/motive_2.jpg","Testimonials section"]],
  made:["A website for a creative studio","A dark, cinematic hero and a testimonials section","Fine grid lines and mono labels for a crafted feel"],w:"Designed in Figma."},
+{id:"axven",t:"Axven",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/axven_1.jpg",pos:"50% 0%"},pages:[["img/web/axven_home.jpg","Home page"],["img/web/axven_property.jpg","Property page"]],g:[["img/web/axven_1.jpg","Home page hero"]],
+ made:["A website for a real estate brand","A full home page and a property listing page","Hot pink accents on clean, editorial layouts"],w:"Designed in Figma."},
 {id:"prompt-ruins",t:"The Ruins Photoshoot",c:"Prompts",tags:["Images"],price:"$12",tall:1,m:{k:"pr",bg:"--blue",st:"09_in_full_bloom"},g:RUING,
  rev:"I found my light in four seconds. This is how.",made:["The location prompt for the plaster ruins","The two-character scene prompt","The pose prompts for both stills"]},
 {id:"stickers",t:"The Sticker Pack",c:"Brand Identity",tags:["Illustration"],pr:"prompt-stickers",cb:"--violet",m:{k:"st"},
