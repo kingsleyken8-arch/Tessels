@@ -215,7 +215,7 @@ let cat="All",ptype="All",cost="all";
 const pbtn=$("pbtn"),pmenu=$("pmenu"),PL={all:"Pricing",free:"Free",paid:"Paid"};
 /* keep the chosen tab in view when a tab bar scrolls sideways, and fade the edge that has more */
 const showTab=bar=>{const on=bar.querySelector("[aria-pressed=true]");if(on&&bar.scrollWidth>bar.clientWidth){const L=on.offsetLeft,R=L+on.offsetWidth;if(L<bar.scrollLeft||R>bar.scrollLeft+bar.clientWidth)bar.scrollTo({left:L-24,behavior:still?"auto":"smooth"})}};
-const fade=bar=>{const l=bar.scrollLeft>2,r=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2;bar.classList.toggle("fl",l);bar.classList.toggle("fr",r)};
+const fade=bar=>{const l=bar.scrollLeft>2,r=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2;bar.classList.toggle("tfl",l);bar.classList.toggle("tfr",r)};
 [tabs,ptabs].forEach(bar=>{bar.addEventListener("scroll",()=>fade(bar),{passive:true});addEventListener("resize",()=>fade(bar));document.fonts.ready.then(()=>fade(bar));fade(bar)});
 /* on phones the All tab opens with a short pick, then a Load more button shows the rest */
 const PICK=[["AI Videos",4],["Website",3],["Ad Images",2],["Brand Identity",2]],phoneQ=matchMedia("(max-width:900px)");let more=false;
