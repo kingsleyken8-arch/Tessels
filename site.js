@@ -262,7 +262,7 @@ const adMade=p=>{let f=0,s=0,c=0;p.g.forEach(g=>{const t=g[1];if(t.indexOf("Feed
  const n=(k,a,b)=>k+" "+(k===1?a:b),l=[];if(f)l.push(n(f,"feed ad","feed ads"));if(s)l.push(n(s,"Instagram Story","Instagram Stories"));if(c)l.push(n(c,"campaign image","campaign images"));
  return "Shown above: "+(l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0])+" created for "+p.t+"."};
 const WEBP={h:"Need a professional website without waiting weeks?",p:["We build quality, modern websites using AI-powered technology and professional creative direction. From design to development, our streamlined process means your website can be ready for live deployment within 72 hours. Get a professional online presence faster, without compromising on quality."],get:["A professionally designed website tailored to your business, brand and goals.","AI-powered design and development for faster project delivery.","Mobile-responsive layouts that look great across phones, tablets and desktops.","A completed website, ready for live deployment within 72 hours."]};
-const webMade=p=>{const a=p.about||p.made[0];return "Shown above: "+a.charAt(0).toLowerCase()+a.slice(1)+"."};
+const webMade=p=>{const a=p.about||p.made[0];return "Shown here: "+a.charAt(0).toLowerCase()+a.slice(1)+"."};
 const webBody=p=>'<div class="ca"><span class="lbl adk">AI website design</span><h2 id="ct">'+esc(p.t)+'</h2><p class="adm">'+esc(webMade(p))+'</p>'
  +(p.live?'<a class="live" href="'+esc(p.live)+'" target="_blank" rel="noopener"><span>View live website</span><i>'+svg("ext",18)+'</i></a>':"")
  +'<div class="pitch"><h3>'+WEBP.h+'</h3>'+WEBP.p.map(x=>'<p>'+x+'</p>').join("")+'</div></div>'

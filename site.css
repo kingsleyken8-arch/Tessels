@@ -544,9 +544,31 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 
 .gal.web figcaption{display:none}
 @media(max-width:900px){
-.gal.ads,.gal.web{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:18px}
-.gal.ads figure,.gal.tall.ads figure,.gal.web figure{width:100%}
-.gal.ads .zb,.gal.web .zb{width:100%}
-.gal.ads img,.gal.web img{width:100%;height:auto;max-height:none}
-.gal.ads+.ga,.gal.web+.ga{display:none}
+.gal.web{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:18px}
+.gal.web figure{width:100%}
+.gal.web .zb{width:100%}
+.gal.web img{width:100%;height:auto;max-height:none}
+.gal.web+.ga{display:none}
+.grid:not(.list){grid-auto-flow:row dense}
+.grid:not(.list) .card[data-c="Website"],.grid:not(.list) .card[data-c="Ad Images"]{grid-column:1/-1}
+.grid:not(.list) .card[data-c="Website"] .name,.grid:not(.list) .card[data-c="Ad Images"] .name{font-size:16px}
+}
+@media(min-width:901px){
+.cgrid.web{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);overflow:hidden;max-height:calc(100dvh - 24px)}
+.cgrid.web .cm{overflow-y:auto;max-height:calc(100dvh - 24px);padding:64px 22px 22px;display:flex;flex-direction:column;justify-content:center}
+.cgrid.web.lvp .cm{display:block}
+.cgrid.web .cb{display:flex;flex-direction:column;gap:18px;overflow-y:auto;max-height:calc(100dvh - 24px);padding:64px 30px 28px}
+.cgrid.web .cb h2{font-size:clamp(28px,2.6vw,40px)}
+.cgrid.web .pitch{padding:18px 20px;margin-top:14px}
+.cgrid.web .pitch h3{font-size:20px}
+.cgrid.web .pitch p{font-size:15px}
+.cgrid.web .want{margin-top:0}
+.cgrid.web .gal.web img{max-height:calc(100dvh - 200px)}
+.cgrid.web .cb{gap:12px;padding:56px 28px 24px}
+.cgrid.web .cz{gap:14px}
+.cgrid.web .made li{font-size:15px;line-height:1.4;margin-bottom:6px}
+.cgrid.web .want{padding-top:14px}
+.cgrid.web .want h3{font-size:20px}
+.cgrid.web .want p{font-size:15px}
+.cgrid.web .pitch p{line-height:1.45}
 }
