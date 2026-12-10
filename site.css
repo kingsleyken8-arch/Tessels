@@ -541,3 +541,5 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .cgrid.web .cm{min-height:0}
 .cgrid.web .ca .live{margin-top:16px}
 @media(max-width:900px){.gal.web figure{width:92%}.gal.web img{max-height:60vh}}
+
+.gal.web figcaption{display:none}
