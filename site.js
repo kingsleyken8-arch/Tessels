@@ -128,6 +128,8 @@ const P=[
  made:["A website for an AI finance product","A hero built around clear numbers","Clean layout that keeps the message first"],w:"Designed in Figma."},
 {id:"goobly",t:"Goobly",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/goobly.jpg",pos:"50% 0%"},g:[["img/web/goobly.jpg","Home page and sections"]],
  made:["A website for a long-term investing brand","Home page, story and track record sections","Calm type with lime green accents"],w:"Designed in Figma."},
+{id:"uav",t:"UAV Website",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/uav.jpg",pos:"50% 50%"},g:[["img/web/uav.jpg","Home page hero"]],
+ made:["A corporate website for a drone developer and manufacturer","Home page hero styled like a live flight camera feed","Deep blue particle art with heading, speed and altitude dials"],w:"Designed in Figma."},
 {id:"forma",t:"Forma",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/forma.jpg",pos:"50% 30%"},g:[["img/web/forma.jpg","Home page hero"]],
  made:["A website for a software and AI studio","Home page hero with a playful folder mascot","Giant type, glass tags and a bright blue sky gradient"],w:"Designed in Figma."},
 {id:"cube",t:"Cube",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/cube.jpg",pos:"50% 0%"},g:[["img/web/cube.jpg","Home page and product sections"]],
