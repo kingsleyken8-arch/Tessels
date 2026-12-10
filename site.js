@@ -125,7 +125,7 @@ const P=[
 {id:"regency",t:"Regeancy",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/regency_2.jpg",pos:"50% 0%"},g:[["img/web/regency_2.jpg","Home page"],["img/web/regency_1.jpg","Pages at a glance"],["img/web/regency_3.jpg","Case study page"],["img/web/regency_4.jpg","Strategy section"]],
  made:["A website for a branding agency","Home, case study and services pages","Bold type and real campaign photography"],w:"Designed in Figma."},
 {id:"covenant",t:"Covenant",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/covenant.jpg",pos:"50% 0%"},g:[["img/web/covenant.jpg","Home page"]],
- made:["A website for an AI finance product","A hero built around clear numbers","Clean layout that keeps the message first"],w:"Designed in Framer."},
+ made:["A website for an AI finance product","A hero built around clear numbers","Clean layout that keeps the message first"],w:"Designed in Figma."},
 {id:"goobly",t:"Goobly",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/goobly.jpg",pos:"50% 0%"},g:[["img/web/goobly.jpg","Home page and sections"]],
  made:["A website for a long-term investing brand","Home page, story and track record sections","Calm type with lime green accents"],w:"Designed in Figma."},
 {id:"cube",t:"Cube",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/cube.jpg",pos:"50% 0%"},g:[["img/web/cube.jpg","Home page and product sections"]],
