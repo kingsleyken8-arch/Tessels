@@ -555,7 +555,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 }
 @media(min-width:901px){
 #case:has(.cgrid.web){width:min(1440px,calc(100% - 24px))}
-.cgrid.web{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,420px);overflow:hidden;max-height:calc(100dvh - 24px)}
+.cgrid.web{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);overflow:hidden;max-height:calc(100dvh - 24px)}
 .cgrid.web .gal.web figure{width:100%}
 .cgrid.web .gal.web .zb{width:100%}
 .cgrid.web .gal.web img{width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain}
