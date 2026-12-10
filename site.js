@@ -86,7 +86,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){setOpen(false
 phone.addEventListener("change",()=>{setOpen(false);measure()});addEventListener("pageshow",e=>{if(e.persisted)setOpen(false)});
 new ResizeObserver(measure).observe(nav);addEventListener("resize",measure);document.fonts.ready.then(measure);
 /* the counts under each link: the homepage works them out, and the contact page remembers them */
-try{const tx=JSON.parse(localStorage.getItem("mp-menu")||"[]");document.querySelectorAll(".td-row small").forEach((el,n)=>{if(typeof tx[n]==="string"&&tx[n])el.textContent=tx[n]})}catch(_){}
+try{const tx=JSON.parse(localStorage.getItem("mp-menu")||"[]");document.querySelectorAll(".td-row:not(.td-home) small").forEach((el,n)=>{if(typeof tx[n]==="string"&&tx[n])el.textContent=tx[n]})}catch(_){}
 /* the drop slides out of the pill once the page has settled */
 measure();setTimeout(()=>to(S.i,1),still?0:350);
 }
@@ -205,7 +205,7 @@ const cardIcon=p=>p.free?'<button type="button" class="cp" data-cp="'+p.id+'" ar
 const isPr=p=>p.c==="Prompts",PRS=P.filter(isPr),PTYPES=["All"].concat([...new Set(PRS.map(p=>p.tags[0]))]);
 const card=p=>'<article class="card" data-c="'+esc(isPr(p)?p.tags[0]:p.c)+'" data-price="'+(p.free?"free":p.price?"paid":"")+'"><div class="tags">'+cardIcon(p)+(isPr(p)?p.tags.map(t=>'<span>'+esc(t)+'</span>').join(""):tagRow(p))+'</div><a class="frame" href="#p-'+p.id+'" data-id="'+p.id+'"><div class="media">'+tile(p)+'</div><span class="name">'+esc(p.t)+'</span><span class="meta">'+esc(isPr(p)?p.tags[0]+" prompt":p.c)+'</span><span class="go">'+(p.free?"Free ":p.price?p.price+" ":"View ")+'&rarr;</span></a></article>';
 grid.innerHTML=P.filter(p=>!isPr(p)).map(card).join("");
-{const tx=[(P.length-PRS.length)+" projects",PRS.length+" prompts, "+PRS.filter(p=>p.free).length+" of them free"];document.querySelectorAll(".td-row small").forEach((el,n)=>{if(tx[n])el.textContent=tx[n]});try{localStorage.setItem("mp-menu",JSON.stringify(tx))}catch(_){}}
+{const tx=[(P.length-PRS.length)+" projects",PRS.length+" prompts, "+PRS.filter(p=>p.free).length+" of them free"];document.querySelectorAll(".td-row:not(.td-home) small").forEach((el,n)=>{if(tx[n])el.textContent=tx[n]});try{localStorage.setItem("mp-menu",JSON.stringify(tx))}catch(_){}}
 pgrid.innerHTML=PRS.map(card).join("");
 ptabs.innerHTML=PTYPES.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
 tabs.innerHTML=CATS.map((c,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("");
