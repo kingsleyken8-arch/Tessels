@@ -576,3 +576,8 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .cgrid.web .want p{font-size:15px}
 .cgrid.web .pitch p{line-height:1.45}
 }
+@media(max-width:900px){
+.cgrid.web .cm{padding:10px 10px 10px}
+.gal.web{gap:10px}
+.cgrid.web~.x,#case .x{box-shadow:0 2px 10px rgba(91,0,41,.35)}
+}
