@@ -554,8 +554,13 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .grid:not(.list) .card[data-c="Website"] .name,.grid:not(.list) .card[data-c="Ad Images"] .name{font-size:16px}
 }
 @media(min-width:901px){
-.cgrid.web{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);overflow:hidden;max-height:calc(100dvh - 24px)}
-.cgrid.web .cm{overflow-y:auto;max-height:calc(100dvh - 24px);padding:64px 22px 22px;display:flex;flex-direction:column;justify-content:center}
+#case:has(.cgrid.web){width:min(1440px,calc(100% - 24px))}
+.cgrid.web{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,420px);overflow:hidden;max-height:calc(100dvh - 24px)}
+.cgrid.web .gal.web figure{width:100%}
+.cgrid.web .gal.web .zb{width:100%}
+.cgrid.web .gal.web img{width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain}
+.cgrid.web .cm .ga{margin-top:12px}
+.cgrid.web .cm{overflow-y:auto;max-height:calc(100dvh - 24px);padding:24px 22px 20px;display:flex;flex-direction:column;justify-content:center}
 .cgrid.web.lvp .cm{display:block}
 .cgrid.web .cb{display:flex;flex-direction:column;gap:18px;overflow-y:auto;max-height:calc(100dvh - 24px);padding:64px 30px 28px}
 .cgrid.web .cb h2{font-size:clamp(28px,2.6vw,40px)}
@@ -563,7 +568,6 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .cgrid.web .pitch h3{font-size:20px}
 .cgrid.web .pitch p{font-size:15px}
 .cgrid.web .want{margin-top:0}
-.cgrid.web .gal.web img{max-height:calc(100dvh - 200px)}
 .cgrid.web .cb{gap:12px;padding:56px 28px 24px}
 .cgrid.web .cz{gap:14px}
 .cgrid.web .made li{font-size:15px;line-height:1.4;margin-bottom:6px}
