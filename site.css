@@ -543,3 +543,10 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 @media(max-width:900px){.gal.web figure{width:92%}.gal.web img{max-height:60vh}}
 
 .gal.web figcaption{display:none}
+@media(max-width:900px){
+.gal.ads,.gal.web{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:18px}
+.gal.ads figure,.gal.tall.ads figure,.gal.web figure{width:100%}
+.gal.ads .zb,.gal.web .zb{width:100%}
+.gal.ads img,.gal.web img{width:100%;height:auto;max-height:none}
+.gal.ads+.ga,.gal.web+.ga{display:none}
+}
