@@ -128,6 +128,8 @@ const P=[
  made:["A website for an AI finance product","A hero built around clear numbers","Clean layout that keeps the message first"],w:"Designed in Figma."},
 {id:"goobly",t:"Goobly",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/goobly.jpg",pos:"50% 0%"},g:[["img/web/goobly.jpg","Home page and sections"]],
  made:["A website for a long-term investing brand","Home page, story and track record sections","Calm type with lime green accents"],w:"Designed in Figma."},
+{id:"forma",t:"Forma",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/forma.jpg",pos:"50% 30%"},g:[["img/web/forma.jpg","Home page hero"]],
+ made:["A website for a software and AI studio","Home page hero with a playful folder mascot","Giant type, glass tags and a bright blue sky gradient"],w:"Designed in Figma."},
 {id:"cube",t:"Cube",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/cube.jpg",pos:"50% 0%"},g:[["img/web/cube.jpg","Home page and product sections"]],
  made:["A product website for a smart bedside clock","Hero, colour options, features and full specs","3D product renders on a clean white layout"],w:"Designed in Figma."},
 {id:"spaceion",t:"Spaceion",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/spaceion_1.jpg",pos:"50% 0%"},g:[["img/web/spaceion_1.jpg","Home page"],["img/web/spaceion_2.jpg","About page"]],
