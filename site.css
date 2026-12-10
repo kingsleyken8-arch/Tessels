@@ -585,9 +585,9 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .gmore{display:flex;justify-content:center;margin-top:22px}
 .gmore[hidden]{display:none}
 @media(max-width:900px){
-#case:has(.cgrid.web){width:calc(100% - 8px);max-width:none}
-.cgrid.web .cm{padding:6px 6px 8px}
-.gal.web{gap:6px}
-.gal.web figure{width:95%}
+#case:has(.cgrid.web){width:100%;max-width:none}
+.cgrid.web .cm{padding:4px 4px 6px}
+.gal.web{gap:4px}
+.gal.web figure{width:97%}
 .gal.web img{max-height:70vh}
 }
