@@ -122,6 +122,18 @@ const P=[
  rev:"A whole keynote, and nobody asked me to present.",made:["An 86-second brand film in 16:9","A keynote stage, a presenter and a glowing assistant","Ends on the brand card"]},
 {id:"this-website",t:"This Website",c:"Website",tags:["Design and build"],m:{k:"img",src:"img/site.jpg",pos:"50% 0%"},
  rev:"A whole website about me. Finally.",made:["One page, filtered by service","Every project opens as its own case","Sparkles that follow the cursor. Prime insisted."],w:"Designed and coded by hand."},
+{id:"regency",t:"Regeancy",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/regency_2.jpg",pos:"50% 0%"},g:[["img/web/regency_2.jpg","Home page"],["img/web/regency_1.jpg","Pages at a glance"],["img/web/regency_3.jpg","Case study page"],["img/web/regency_4.jpg","Strategy section"]],
+ made:["A website for a branding agency","Home, case study and services pages","Bold type and real campaign photography"],w:"Designed in Figma."},
+{id:"covenant",t:"Covenant",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/covenant.jpg",pos:"50% 0%"},g:[["img/web/covenant.jpg","Home page"]],
+ made:["A website for an AI finance product","A hero built around clear numbers","Clean layout that keeps the message first"],w:"Designed in Framer."},
+{id:"goobly",t:"Goobly",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/goobly.jpg",pos:"50% 0%"},g:[["img/web/goobly.jpg","Home page and sections"]],
+ made:["A website for a long-term investing brand","Home page, story and track record sections","Calm type with lime green accents"],w:"Designed in Figma."},
+{id:"cube",t:"Cube",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/cube.jpg",pos:"50% 0%"},g:[["img/web/cube.jpg","Home page and product sections"]],
+ made:["A product website for a smart bedside clock","Hero, colour options, features and full specs","3D product renders on a clean white layout"],w:"Designed in Figma."},
+{id:"spaceion",t:"Spaceion",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/spaceion_1.jpg",pos:"50% 0%"},g:[["img/web/spaceion_1.jpg","Home page"],["img/web/spaceion_2.jpg","About page"]],
+ made:["A website for an AI web design product","Home and about pages","Soft lilac gradients with serif headlines"],w:"Designed in Figma."},
+{id:"looks",t:"Looks",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/looks.jpg",pos:"50% 50%"},g:[["img/web/looks.jpg","Home page"]],
+ made:["A landing page for an eyewear shop","One product, one headline, one button","Rose and crimson tones with an elegant serif"],w:"Designed in Figma."},
 {id:"prompt-ruins",t:"The Ruins Photoshoot",c:"Prompts",tags:["Images"],price:"$12",tall:1,m:{k:"pr",bg:"--blue",st:"09_in_full_bloom"},g:RUING,
  rev:"I found my light in four seconds. This is how.",made:["The location prompt for the plaster ruins","The two-character scene prompt","The pose prompts for both stills"]},
 {id:"stickers",t:"The Sticker Pack",c:"Brand Identity",tags:["Illustration"],pr:"prompt-stickers",cb:"--violet",m:{k:"st"},
@@ -230,7 +242,7 @@ const adBody=p=>'<div class="ca"><span class="lbl adk">Social media content</spa
  +'<div class="want"><div><h3>Ready to give your social media a lift?</h3><p>Tell us about your business. We will help you turn your ideas, products and offers into content worth sharing.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Let\'s create your content</span><i>'+svg("heart",22)+'</i></a></div></div>';
 const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);const q=p.pr&&byId(p.pr);
  return '<div class="ctags">'+tagRow(p)+'</div><h2 id="ct">'+esc(p.t)+'</h2>'
- +'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>'
+ +(p.rev?'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>':'')
  +'<div><span class="lbl">'+(p.price||p.free?"What you get":"What we made")+'</span><ul class="made">'+p.made.map(x=>'<li>'+svg("star",16)+'<span>'+esc(x)+'</span></li>').join("")+'</ul></div>'
  +(p.w?'<p class="with">'+esc(p.w)+'</p>':"")
  +(p.price?'<div class="buyrow"><div><b>Buy this prompt</b><span>Sample price. Checkout moves to Contra soon.</span></div><b>'+p.price+'</b>'+buyBtn(p)+'</div>':"")
