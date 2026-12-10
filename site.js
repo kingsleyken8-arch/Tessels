@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const IC={full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',heart:'<path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/>',
+const IC={ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',heart:'<path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/>',
  star:'<path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/>',
  play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
  copy:'<rect x="8" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 15.5V6a3 3 0 0 1 3-3h7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
@@ -122,8 +122,8 @@ const P=[
  rev:"A whole keynote, and nobody asked me to present.",made:["An 86-second brand film in 16:9","A keynote stage, a presenter and a glowing assistant","Ends on the brand card"]},
 {id:"this-website",t:"This Website",c:"Website",tags:["Design and build"],m:{k:"img",src:"img/site.jpg",pos:"50% 0%"},
  rev:"A whole website about me. Finally.",made:["One page, filtered by service","Every project opens as its own case","Sparkles that follow the cursor. Prime insisted."],w:"Designed and coded by hand."},
-{id:"regency",t:"Regeancy",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/regency_2.jpg",pos:"50% 0%"},g:[["img/web/regency_2.jpg","Home page"],["img/web/regency_1.jpg","Pages at a glance"],["img/web/regency_3.jpg","Case study page"],["img/web/regency_4.jpg","Strategy section"]],
- made:["A website for a branding agency","Home, case study and services pages","Bold type and real campaign photography"],w:"Designed in Figma."},
+{id:"regency",t:"Regeancy",c:"Website",live:"https://regeancy.framer.website/",tags:["Web design"],m:{k:"img",src:"img/web/regency_2.jpg",pos:"50% 0%"},g:[["img/web/regency_2.jpg","Home page"],["img/web/regency_1.jpg","Pages at a glance"],["img/web/regency_3.jpg","Case study page"],["img/web/regency_4.jpg","Strategy section"]],
+ made:["A website for a branding agency","Home, case study and services pages","Bold type and real campaign photography"],w:"Designed in Figma, built in Framer."},
 {id:"covenant",t:"Covenant",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/covenant.jpg",pos:"50% 0%"},g:[["img/web/covenant.jpg","Home page"]],
  made:["A website for an AI finance product","A hero built around clear numbers","Clean layout that keeps the message first"],w:"Designed in Figma."},
 {id:"goobly",t:"Goobly",c:"Website",tags:["Web design"],m:{k:"img",src:"img/web/goobly.jpg",pos:"50% 0%"},g:[["img/web/goobly.jpg","Home page and sections"]],
@@ -245,6 +245,7 @@ const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);const q=p.pr&&byId
  +(p.rev?'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>':'')
  +'<div><span class="lbl">'+(p.price||p.free?"What you get":"What we made")+'</span><ul class="made">'+p.made.map(x=>'<li>'+svg("star",16)+'<span>'+esc(x)+'</span></li>').join("")+'</ul></div>'
  +(p.w?'<p class="with">'+esc(p.w)+'</p>':"")
+ +(p.live?'<a class="live" href="'+esc(p.live)+'" target="_blank" rel="noopener"><span>View live website</span><i>'+svg("ext",18)+'</i></a>':"")
  +(p.price?'<div class="buyrow"><div><b>Buy this prompt</b><span>Sample price. Checkout moves to Contra soon.</span></div><b>'+p.price+'</b>'+buyBtn(p)+'</div>':"")
  +(p.free?freeBox(p):"")
  +(q?(q.free?'<div class="buyrow" style="background:var(--mint)"><div><b>The prompt is free</b><span>'+esc(q.t)+'</span></div><button type="button" class="buy" data-open="'+q.id+'">Get the prompt</button></div>'
