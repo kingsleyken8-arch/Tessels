@@ -27,8 +27,7 @@ if($("m2"))$("m2").innerHTML=stRow+stRow;
 const SOC=[
 ["Instagram","https://www.instagram.com/mayaandprime/",'<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.35" fill="currentColor"/>'],
 ["TikTok","https://www.tiktok.com/@mayaandprime",'<path d="M9.4 11.1a4.2 4.2 0 1 0 4.2 4.2V3c.2 3 2.5 5.1 5.6 5.3" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>'],
-["YouTube","https://www.youtube.com/@mayaandprime",'<path fill="currentColor" fill-rule="evenodd" d="M6.5 5h11A4.5 4.5 0 0 1 22 9.5v5a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 2 14.5v-5A4.5 4.5 0 0 1 6.5 5zM10 8.8v6.4l5.6-3.2z"/>'],
-["Facebook","https://www.facebook.com/mayaandprime",'<path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8.2v3h2.5V21z"/>']];
+["Facebook","https://www.facebook.com/profile.php?id=61597016323993",'<path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8.2v3h2.5V21z"/>']];
 document.querySelectorAll("[data-soc]").forEach(el=>{el.innerHTML=SOC.map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener" aria-label="Maya and Prime on '+x[0]+'" title="'+x[0]+'"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+x[2]+'</svg></a>').join("")});
 
 /* the phone menu: a pill, a thin join and a drop, drawn as one liquid shape */
