@@ -544,10 +544,10 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 
 .gal.web figcaption{display:none}
 @media(max-width:900px){
-.gal.web{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:18px}
-.gal.web figure{width:100%}
+.gal.web{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;align-items:center;-webkit-overflow-scrolling:touch}
+.gal.web figure{width:90%;flex:none;scroll-snap-align:center}
 .gal.web .zb{width:100%}
-.gal.web img{width:100%;height:auto;max-height:none}
+.gal.web img{width:100%;height:auto;max-height:60vh;object-fit:contain}
 .gal.web+.ga{display:none}
 .grid:not(.list){grid-auto-flow:row dense}
 .grid:not(.list) .card[data-c="Website"],.grid:not(.list) .card[data-c="Ad Images"]{grid-column:1/-1}
