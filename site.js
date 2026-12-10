@@ -218,12 +218,12 @@ const showTab=bar=>{const on=bar.querySelector("[aria-pressed=true]");if(on&&bar
 const fade=bar=>{const l=bar.scrollLeft>2,r=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2;bar.classList.toggle("tfl",l);bar.classList.toggle("tfr",r)};
 [tabs,ptabs].forEach(bar=>{bar.addEventListener("scroll",()=>fade(bar),{passive:true});addEventListener("resize",()=>fade(bar));document.fonts.ready.then(()=>fade(bar));fade(bar)});
 /* on phones the All tab opens with a short pick, then a Load more button shows the rest */
-const PICK=[["AI Videos",4],["Website",3],["Ad Images",2],["Brand Identity",2]],phoneQ=matchMedia("(max-width:900px)");let more=false;
+const PICK=[["AI Videos",4],["Website",2,["regency","raveai"]],["Ad Images",2],["Brand Identity",2]],phoneQ=matchMedia("(max-width:900px)");let more=false;
 grid.insertAdjacentHTML("afterend",'<div class="gmore" id="gmore" hidden><button type="button" class="btn" id="gmoreb"><span>Load more</span><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i></button></div>');
 const gmore=$("gmore");
 const filter=c=>{cat=c;let n=0;const short=c==="All"&&phoneQ.matches&&!more,left={},rank={};let r=0;PICK.forEach(([k,v])=>{left[k]=v;rank[k]=r;r+=v});
  grid.querySelectorAll(".card").forEach(el=>{const on=c==="All"||el.dataset.c===c;let show=on;el.style.order="";
-  if(on&&c==="All"&&phoneQ.matches){const k=el.dataset.c;if(left[k]>0){el.style.order=rank[k]+PICK.find(x=>x[0]===k)[1]-left[k];left[k]--}else{el.style.order=100;if(short)show=false}}
+  if(on&&c==="All"&&phoneQ.matches){const k=el.dataset.c,pk=PICK.find(x=>x[0]===k),ids=pk&&pk[2],id=(el.querySelector(".frame")||{}).dataset?.id;if(ids?ids.includes(id):left[k]>0){el.style.order=rank[k]+(ids?ids.indexOf(id):pk[1]-left[k]);left[k]--}else{el.style.order=100;if(short)show=false}}
   el.hidden=!show;if(on)n++});
  gmore.hidden=!short;
  count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));showTab(tabs)};
