@@ -283,7 +283,15 @@ const adBody=p=>'<div class="ca"><span class="lbl adk">Social media content</spa
  +'<div class="pitch"><h3>'+ADP.h+'</h3>'+ADP.p.map(x=>'<p>'+x+'</p>').join("")+'</div></div>'
  +'<div class="cz"><div><span class="lbl">What you get</span><ul class="made">'+ADP.get.map(x=>'<li>'+svg("star",16)+'<span>'+x+'</span></li>').join("")+'</ul></div>'
  +'<div class="want"><div><h3>Ready to give your social media a lift?</h3><p>Tell us about your business. We will help you turn your ideas, products and offers into content worth sharing.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Let\'s create your content</span><i>'+svg("heart",22)+'</i></a></div></div>';
-const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);if(p.c==="Website")return webBody(p);const q=p.pr&&byId(p.pr);
+const VIDP={h:"Want videos that make your brand impossible to ignore?",p:["We create captivating AI-powered videos that bring ideas, products and brands to life. From cinematic advertisements and UGC-style content to virtual influencers and AI-generated brand storytelling, we combine creative direction, AI technology and professional editing to produce videos that capture attention and give your brand a distinctive presence."],get:["AI-generated advertisements and promotional videos tailored to your brand and campaign goals.","UGC-style videos featuring realistic AI creators and product experiences.","Virtual influencers and AI characters that bring personality and storytelling to your brand.","Professionally edited videos ready to publish across your preferred platforms."]};
+const promoRow=q=>q?(q.free?'<div class="buyrow" style="background:var(--mint)"><div><b>The prompt is free</b><span>'+esc(q.t)+'</span></div><button type="button" class="buy" data-open="'+q.id+'">Get the prompt</button></div>'
+   :'<div class="buyrow"><div><b>The prompt is for sale</b><span>'+esc(q.t)+', '+q.price+'</span></div><button type="button" class="buy" data-open="'+q.id+'">See the prompt</button></div>'):"";
+const vidBody=p=>'<div class="ca"><span class="lbl adk">AI video production</span><h2 id="ct">'+esc(p.t)+'</h2><p class="adm">'+esc(webMade(p))+'</p>'
+ +'<div class="pitch"><h3>'+VIDP.h+'</h3>'+VIDP.p.map(x=>'<p>'+x+'</p>').join("")+'</div></div>'
+ +'<div class="cz"><div><span class="lbl">What you get</span><ul class="made">'+VIDP.get.map(x=>'<li>'+svg("star",16)+'<span>'+x+'</span></li>').join("")+'</ul></div>'
+ +promoRow(p.pr&&byId(p.pr))
+ +'<div class="want"><div><h3>Ready to bring your ideas to life?</h3><p>Whether you need an engaging product video, UGC-style content or your own virtual influencer, let us create something worth watching.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Create your AI video</span><i>'+svg("heart",22)+'</i></a></div></div>';
+const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);if(p.c==="Website")return webBody(p);if(p.c==="AI Videos")return vidBody(p);const q=p.pr&&byId(p.pr);
  return '<div class="ctags">'+tagRow(p)+'</div><h2 id="ct">'+esc(p.t)+'</h2>'
  +(p.rev?'<blockquote class="rev"><b>Prime\'s review</b>"'+esc(p.rev)+'"</blockquote>':'')
  +'<div><span class="lbl">'+(p.price||p.free?"What you get":"What we made")+'</span><ul class="made">'+p.made.map(x=>'<li>'+svg("star",16)+'<span>'+esc(x)+'</span></li>').join("")+'</ul></div>'
