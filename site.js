@@ -254,7 +254,7 @@ const filter=c=>{cat=c;let n=0;const short=c==="All",base=phoneQ.matches?0:2,lef
   rl.forEach((el,d)=>{const k=el.dataset.c;el._k=k==="Ad Images"?Math.floor(ai/2)*3+(ai++%2):k==="Website"&&wi<pairs?3*wi++ +2:k==="Website"?1000+d:3*pairs-1.5+d/1000});
   rl.sort((x,y)=>x._k-y._k).forEach((el,i)=>{el.style.order=100+i;if(i>=extra+base)el.hidden=true})}
  if(!short||phoneQ.matches)gmore.hidden=!short||rl.length<=extra+base;
- count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));showTab(tabs)};
+ count.innerHTML="Our services <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));showTab(tabs)};
 const pfilter=()=>{let n=0;pgrid.querySelectorAll(".card").forEach(el=>{const on=(ptype==="All"||el.dataset.c===ptype)&&(cost==="all"||el.dataset.price===cost);el.hidden=!on;if(on)n++});
  const w=[];if(cost!=="all")w.push(PL[cost]);if(ptype!=="All")w.push(w.length?ptype.toLowerCase():ptype);w.push(w.length?"prompts":"All prompts");
  pcount.innerHTML=w.join(" ")+" <sup>("+n+")</sup>";$("pempty").hidden=n>0;
