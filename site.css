@@ -721,3 +721,5 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
  .grid:not(.list) .card.fill .frame{flex:1;display:flex;flex-direction:column}
  .grid:not(.list) .card.fill .media{flex:1;aspect-ratio:auto;min-height:0}
 }
+.mbr{display:none}
+@media(max-width:600px){.mbr{display:inline}.t3 span{white-space:nowrap}.fl h2.t3{font-size:min(36px,calc((100vw - 90px)/8.6))}}
