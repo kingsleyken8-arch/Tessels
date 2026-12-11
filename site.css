@@ -728,3 +728,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .pnudge i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff}
 .pnudge:hover{transform:translateY(-2px)}
 @media(max-width:600px){.pnudge{border-radius:22px;font-size:15px}}
+
+.btn.btn2{background:transparent;color:inherit;box-shadow:inset 0 0 0 2.5px currentColor;padding:7px 26px}
+.btn.btn2:hover{background:rgba(255,255,255,.14)}
+.bbtn{flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 0}

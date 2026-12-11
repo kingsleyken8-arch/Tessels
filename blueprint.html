@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The Blueprint: an 82-page guide to building your own AI characters and the brand around them, from Maya 'n' Prime.">
+<title>The Blueprint · Maya 'n' Prime</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#161616;font-family:Gabarito,system-ui,sans-serif;font-size:18px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+.n{max-width:720px}
+header{border-bottom:1px solid #ececec}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+header img{height:38px;width:auto}
+header a.bk{font-weight:700;font-size:15px;text-decoration:none;color:#555}
+header a.bk:hover{color:#161616}
+section{padding:72px 0;border-bottom:1px solid #ececec}
+section:last-of-type{border-bottom:0}
+.lb{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#777;margin:0 0 14px}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.01em;margin:0 0 22px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;font-weight:900;margin:0 0 20px}
+h3{font-size:20px;line-height:1.3;font-weight:800;margin:0 0 6px}
+p{margin:0 0 16px}
+.lead{font-size:20px;color:#333}
+.mut{color:#666}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero .cv{border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.buy b{font-size:40px;font-weight:900;line-height:1}
+.buy small{display:block;font-size:15px;color:#666;line-height:1.35}
+.btn{display:inline-block;background:#161616;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:16px 28px;border-radius:999px}
+.btn:hover{background:#333}
+ul.ck{list-style:none;padding:0;margin:0}
+ul.ck li{position:relative;padding:0 0 14px 34px}
+ul.ck li:before{content:"";position:absolute;left:4px;top:8px;width:14px;height:8px;border-left:2.5px solid #161616;border-bottom:2.5px solid #161616;transform:rotate(-45deg)}
+ol.ch{list-style:none;padding:0;margin:8px 0 0;border-top:1px solid #ececec}
+ol.ch li{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #ececec}
+ol.ch li span{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#888;padding-top:2px}
+ol.ch li p{margin:0;color:#555}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+.steps div{border:1px solid #ececec;border-radius:10px;padding:20px}
+.steps i{font-style:normal;font-weight:900;font-size:15px;color:#999;display:block;margin-bottom:8px}
+.steps p{margin:0;font-size:16px;color:#555}
+.pages{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+.pages figure{margin:0}
+.pages img{border:1px solid #e4e4e4;border-radius:6px}
+.pages figcaption{font-size:15px;color:#666;line-height:1.4;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.note{background:#f6f6f4;border-radius:12px;padding:32px 36px}
+.note p:last-child{margin:0}
+details{border-bottom:1px solid #ececec;padding:18px 0}
+details:first-of-type{border-top:1px solid #ececec}
+summary{font-weight:800;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:500;font-size:24px;line-height:1;color:#888}
+details[open] summary:after{content:"\2212"}
+details p{margin:12px 0 0;color:#555}
+.end{text-align:center}
+.end .buy{justify-content:center}
+footer{border-top:1px solid #ececec;padding:28px 0;font-size:15px;color:#777}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:#555}
+@media(max-width:860px){
+  section{padding:56px 0}
+  .hero{grid-template-columns:1fr;gap:36px}
+  .hero .cv{max-width:340px}
+  .two{grid-template-columns:1fr;gap:40px}
+  .steps,.pages{grid-template-columns:1fr 1fr}
+  ol.ch li{grid-template-columns:1fr;gap:4px}
+  .note{padding:26px 24px}
+}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a href="index.html"><img src="img/logo.png" alt="Maya 'n' Prime"></a>
+  <a class="bk" href="index.html#blueprint">Back to the site</a>
+</div></header>
+
+<main>
+
+<section><div class="w hero">
+  <div>
+    <span class="lb">The Blueprint · Ebook · 82 pages</span>
+    <h1>Build your own AI characters, and the brand around them.</h1>
+    <p class="lead">The Blueprint is the method behind Maya &amp; Prime: how two AI characters became a show, a brand, a website and paid services. It is written as steps you can follow with characters of your own.</p>
+    <div class="buy">
+      <b>$29</b>
+      <small>One-time purchase<br>PDF, sent to you by email</small>
+      <a class="btn" href="https://contra.com/payment-link/jAP1Ldfl-the-blueprint-build-your-own-viral-ai-influencer" target="_blank" rel="noopener">Get the blueprint</a>
+    </div>
+  </div>
+  <img class="cv" src="img/blueprint_cover.jpg" alt="The cover of The Blueprint" width="720" height="960">
+</div></section>
+
+<section><div class="w n">
+  <span class="lb">Why this book exists</span>
+  <h2>The first picture is the easy part.</h2>
+  <p>Anyone can make an AI character in a minute. The problems start with the second picture. The face changes. A new outfit turns your character into someone else. The video looks nothing like the photos. And when people do start to like what you make, there is nowhere to send them and nothing for them to buy.</p>
+  <p>The Blueprint covers everything after that first picture, in the order you build it: the idea, the characters, the clothes, the set, the video, the brand, the website, the money and the posting.</p>
+</div></section>
+
+<section><div class="w n">
+  <span class="lb">What you will be able to do</span>
+  <h2>By the end of the book, you will know how to:</h2>
+  <ul class="ck">
+    <li>Plan your characters, your show and your business on one page, before you generate anything.</li>
+    <li>Choose a character whose looks suit the job your show gives them.</li>
+    <li>Keep a character's face the same in every picture, with reference sheets and a written guide for each one.</li>
+    <li>Build a wardrobe for your characters without losing who they are.</li>
+    <li>Build the room your show lives in, and test your characters in it before you make an episode.</li>
+    <li>Make short talking videos where the voice and the face stay the same from clip to clip.</li>
+    <li>Turn the feeling of your show into a logo, colours, type and stickers.</li>
+    <li>Put up a website you own, written in your characters' voice, with a way for people to pay you.</li>
+    <li>Decide what to sell to the people your characters attract: prompts, your method, services for businesses and, later, products.</li>
+    <li>Keep up five to seven posts a week, and read what your results are telling you.</li>
+  </ul>
+</div></section>
+
+<section><div class="w">
+  <div class="n">
+    <span class="lb">What is inside</span>
+    <h2>Ten chapters, in the order you build.</h2>
+    <p class="mut">Plus a chapter for when things go wrong, a chapter for when you are ready for scenes, and the templates.</p>
+  </div>
+  <ol class="ch">
+    <li><span>Introduction</span><div><h3>Read this first</h3><p>What the book covers, how to use it and the one rule for every prompt.</p></div></li>
+    <li><span>Chapter 1</span><div><h3>See the whole thing first</h3><p>Plan the characters, the show and the business on one page before you generate your first picture.</p></div></li>
+    <li><span>Chapter 2</span><div><h3>Cast the right character</h3><p>Choose the character whose looks can do the job the show gives them.</p></div></li>
+    <li><span>Chapter 3</span><div><h3>Lock your characters</h3><p>Make the reference sheets and written guides that keep a character the same in every picture.</p></div></li>
+    <li><span>Chapter 4</span><div><h3>Dress them</h3><p>Turn one locked character into a wardrobe, one outfit sheet at a time.</p></div></li>
+    <li><span>Chapter 5</span><div><h3>Test your locations before you commit</h3><p>Build the room your show lives in, then test your characters in it before you make a single episode.</p></div></li>
+    <li><span>Chapter 6</span><div><h3>Make them talk</h3><p>Five seconds, one line and a camera that does not move.</p></div></li>
+    <li><span>Chapter 7</span><div><h3>Turn the vibe into a brand</h3><p>Decide what people should feel, then make the logo, the colours, the type and the stickers carry that feeling.</p></div></li>
+    <li><span>Chapter 8</span><div><h3>Build a home and get paid</h3><p>A website you own, in your characters' voice, with a way for people to pay you.</p></div></li>
+    <li><span>Chapter 9</span><div><h3>From audience to income</h3><p>Your characters gather the audience. What you sell to that audience is the business.</p></div></li>
+    <li><span>Chapter 10</span><div><h3>Start small and keep posting</h3><p>Start with little money, post five to seven times a week, and build the whole thing in fourteen days.</p></div></li>
+    <li><span>Quick fixes</span><div><h3>When something goes wrong</h3><p>The usual problems, what causes them and the fix.</p></div></li>
+    <li><span>Level two</span><div><h3>When you are ready for scenes</h3><p>Moving cameras, two characters and longer scenes, for once your first clips work.</p></div></li>
+    <li><span>Templates</span><div><h3>The templates</h3><p>Prompts with blanks to fill in with your own words, and a map of which one to use when.</p></div></li>
+  </ol>
+</div></section>
+
+<section><div class="w">
+  <div class="n">
+    <span class="lb">How every chapter works</span>
+    <h2>The same four parts, every time.</h2>
+  </div>
+  <div class="steps">
+    <div><i>1</i><h3>What you will make</h3><p>The result of the chapter, stated before you start.</p></div>
+    <div><i>2</i><h3>Done when</h3><p>A simple test that tells you the step is finished.</p></div>
+    <div><i>3</i><h3>The steps</h3><p>What to do, in order, with the detours taken out.</p></div>
+    <div><i>4</i><h3>The prompt</h3><p>A finished prompt to copy, then a template for your own.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="n">
+    <span class="lb">Look inside</span>
+    <h2>A worked example on every page.</h2>
+    <p class="mut">Every prompt in the book is written for two example characters, Vera and her Yorkshire Terrier Toffee. You watch them go from one line on a page to a finished brand, then you do the same with your own.</p>
+  </div>
+  <div class="pages">
+    <figure><img src="img/bpg_07.jpg" alt="Chapter 1 opening page" loading="lazy" width="935" height="1210"><figcaption>Chapter 1. Every chapter opens with what you will make and how you know it is done.</figcaption></figure>
+    <figure><img src="img/bpg_24.jpg" alt="Chapter 4 page with three outfits" loading="lazy" width="935" height="1210"><figcaption>Chapter 4. Three looks, and the same face every time.</figcaption></figure>
+    <figure><img src="img/bpg_44.jpg" alt="Chapter 7 page with the logo" loading="lazy" width="935" height="1210"><figcaption>Chapter 7. The logo in four colourways.</figcaption></figure>
+    <figure><img src="img/bpg_64.jpg" alt="Quick fixes page" loading="lazy" width="935" height="1210"><figcaption>Quick fixes. The problem, the cause and the fix.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="w two">
+  <div>
+    <span class="lb">What you get</span>
+    <h2>One PDF. Everything in it.</h2>
+    <ul class="ck">
+      <li>The Blueprint, an 82-page PDF.</li>
+      <li>Ten chapters, plus Quick fixes, Level two and the templates.</li>
+      <li>A full worked example with two characters, Vera and Toffee.</li>
+      <li>9 worked prompts, word for word.</li>
+      <li>16 templates with blanks to fill: twelve for pictures and video, and four for your AI assistant.</li>
+      <li>A fourteen-day plan, day by day.</li>
+      <li>A troubleshooting table for when a result goes wrong.</li>
+    </ul>
+  </div>
+  <div>
+    <span class="lb">Who it is for</span>
+    <h2>It is for you if:</h2>
+    <ul class="ck">
+      <li>You are starting from nothing and want a clear order to work in.</li>
+      <li>You have made AI pictures before, but your characters look different from one post to the next.</li>
+      <li>You want your characters to become a brand people recognise, not a set of random pictures.</li>
+      <li>You want your characters to earn, through what you sell or the services you offer businesses.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="w n">
+  <div class="note">
+    <span class="lb">Before you buy</span>
+    <p>The word viral is on the cover, but nobody can promise you views, followers or income, and this book does not either.</p>
+    <p>What it gives you is the part you can control: an idea people can repeat in one sentence, characters who look the same in every post, a brand people recognise at a glance, a posting rhythm you can keep up and something to offer when people arrive.</p>
+  </div>
+</div></section>
+
+<section><div class="w n">
+  <span class="lb">Questions</span>
+  <h2>Before you ask.</h2>
+  <details><summary>What format is it?</summary><p>A PDF. You can read it on a phone, a tablet or a computer.</p></details>
+  <details><summary>How do I get it after I pay?</summary><p>The payment goes through Contra, and Contra emails you a link to download the book.</p></details>
+  <details><summary>Do I need any experience?</summary><p>No. The book starts with the idea and goes one step at a time. Every prompt is shown in full for the example characters before you write your own.</p></details>
+  <details><summary>Which tools does it use?</summary><p>The tools used to make Maya &amp; Prime: Higgsfield for pictures and video, an AI assistant such as Claude or ChatGPT for writing prompts, Pinterest for reference boards, CapCut for editing, Figma for the brand, and GitHub and Netlify for the website. The method works with other tools too.</p></details>
+  <details><summary>How much will the AI tools cost?</summary><p>It depends on the platform, the model, its current prices and how many attempts each result takes. The book does not ask for a big budget. Start with what you can afford, even if that is only a few short clips.</p></details>
+</div></section>
+
+<section class="end"><div class="w n">
+  <h2>Ready to build your own characters?</h2>
+  <p class="mut">Get the guide, follow the steps and start with what you have.</p>
+  <div class="buy">
+    <b>$29</b>
+    <small>One-time purchase<br>PDF, sent to you by email</small>
+    <a class="btn" href="https://contra.com/payment-link/jAP1Ldfl-the-blueprint-build-your-own-viral-ai-influencer" target="_blank" rel="noopener">Get the blueprint</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="w">
+  <span>©2026 Maya 'n' Prime</span>
+  <span><a href="mailto:hello.mayaandprime@gmail.com">hello.mayaandprime@gmail.com</a> · <a href="index.html">Back to the site</a></span>
+</div></footer>
+
+</body></html>
