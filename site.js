@@ -90,6 +90,9 @@ try{const tx=JSON.parse(localStorage.getItem("mp-menu")||"[]");document.querySel
 measure();setTimeout(()=>to(S.i,1),still?0:350);
 }
 /* every enquiry goes to the contact page, with the service ticked and the note filled in */
+const W3K="dae7eba3-d3d3-4dbf-8aba-a98c3e9653f9",sendForm=async(d,who)=>{const o=new FormData();o.append("access_key",W3K);o.append("subject",d._subject);o.append("from_name",who+" via Maya and Prime");o.append("replyto",d._replyto);for(const k in d)if(k[0]!=="_")o.append(k,d[k]);
+ const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:o});
+ const j=await r.json().catch(()=>({}));if(!r.ok||j.success!==true)throw new Error("not sent")};
 const WANT={"Brand Identity":["Ready for a brand people remember?","Tell us about your business. We will create the logo, colours and look that make it instantly yours.","Build your brand"],"Prompts":["Want a prompt made for your brand?","Tell us what you sell and we will write and test a custom prompt around it.","Request a custom prompt"],_:["Like what you see? Let us make yours.","Tell us about your business and what you have in mind. We will take it from there.","Start your project"]};
 const cHref=(s,n)=>"contact.html?"+new URLSearchParams(n?{svc:s,note:n}:{svc:s}).toString();
 
@@ -392,8 +395,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const fd=new FormData(f);if(fd.get("bot-field"))throw new Error("bot");
   const d={_subject:"[Services] New project from "+nm+": "+picked.join(", "),"Form":"Services enquiry (contact page)",_template:"table",_captcha:"false",_replyto:em,Name:nm,Email:em,Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
-  const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw new Error("not sent");f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
+  await sendForm(d,nm);f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
   const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";msg.prepend(g);burst(msg);}
  catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
   msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
@@ -423,8 +425,7 @@ pf.addEventListener("submit",async e=>{e.preventDefault();pmsg.className="fmsg";
  const v=id=>$(id).value.trim(),kinds=PK.filter((s,i)=>$("pk"+i).checked),nm=v("pnm"),em=v("pem"),co=v("pco");
  const d={_subject:"[Partnership] Brand deal from "+co,"Form":"Brand partnership (partnerships page)",_template:"table",_captcha:"false",_replyto:em,"Full name":nm,"Work email":em,"Company or brand":co,"Website or social":v("pweb")||"Not given",Industry:v("pind")||"Not said","Type of collaboration":kinds.join(", ")||"Not said","Campaign details":v("pms")||"(none)","Proposed budget":v("pbd")||"Not said","Campaign timeline":v("ptl")||"Not said"};
  const b=pf.querySelector(".send");b.disabled=true;pmsg.textContent="Sending.";
- try{const r=await fetch("https://formsubmit.co/ajax/"+PMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw new Error("not sent");
+ try{await sendForm(d,nm+", "+co);
   pf.reset();pmsg.className="fmsg ok";pmsg.textContent="Thank you, "+nm+". Your partnership enquiry for "+co+" is with us. Maya will reply to "+em+" by email.";
   const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";pmsg.prepend(g);pburst(pmsg)}
  catch(_){const body=Object.keys(d).filter(k=>k[0]!=="_").map(k=>k+": "+d[k]).join("\n");
