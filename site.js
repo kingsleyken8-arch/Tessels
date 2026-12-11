@@ -223,18 +223,30 @@ const showTab=bar=>{const on=bar.querySelector("[aria-pressed=true]");if(on&&bar
 const fade=bar=>{const l=bar.scrollLeft>2,r=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2;bar.classList.toggle("tfl",l);bar.classList.toggle("tfr",r)};
 [tabs,ptabs].forEach(bar=>{bar.addEventListener("scroll",()=>fade(bar),{passive:true});addEventListener("resize",()=>fade(bar));document.fonts.ready.then(()=>fade(bar));fade(bar)});
 /* on phones the All tab opens with a short pick, then a Load more button shows the rest */
-const PICK=[["AI Videos",4],["Ad Images",2,["ad-supergut","ad-pmd"]],["Website",2,["regency","velorah"]],["Brand Identity",2]],phoneQ=matchMedia("(max-width:900px)"),STEP=6;let extra=0;
+const PICK=[["AI Videos",4],["Ad Images",2,["ad-supergut","ad-pmd"]],["Website",2,["regency","velorah"]],["Brand Identity",2]],phoneQ=matchMedia("(max-width:900px)"),STEP=6;let extra=0,deskStep=9;
 grid.insertAdjacentHTML("afterend",'<div class="gmore" id="gmore" hidden><button type="button" class="btn" id="gmoreb"><span>Load more</span><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i></button></div>');
 const gmore=$("gmore");
 const filter=c=>{cat=c;let n=0;const short=c==="All",base=phoneQ.matches?0:2,left={},rank={},rl=[];let r=0;PICK.forEach(([k,v])=>{left[k]=v;rank[k]=r;r+=v});
- grid.querySelectorAll(".card").forEach(el=>{const on=c==="All"||el.dataset.c===c;let show=on;el.style.order="";
+ grid.querySelectorAll(".card").forEach(el=>{const on=c==="All"||el.dataset.c===c;let show=on;el.style.order="";el.classList.remove("fill");
   if(on&&c==="All"){const k=el.dataset.c,pk=PICK.find(x=>x[0]===k),ids=pk&&pk[2],id=(el.querySelector(".frame")||{}).dataset?.id;if(ids?ids.includes(id):left[k]>0){el.style.order=rank[k]+(ids?ids.indexOf(id):pk[1]-left[k]);left[k]--}else rl.push(el)}
   el.hidden=!show;if(on)n++});
  /* after the picks: two ad images, then a website, over and over, so each Load more is mostly ads with some websites */
- if(short){let ai=0,wi=0;const pairs=Math.ceil(rl.filter(e=>e.dataset.c==="Ad Images").length/2);
+ /* desktop: website cards sit in rows of their own, so every row lines up. The other works fill the rows between,
+    ads first, and each Load more adds three rows: works, websites, works */
+ if(short&&!phoneQ.matches){const C=Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(" ").length),cards=[...grid.querySelectorAll(".card")],used=new Set();
+  const idOf=e=>(e.querySelector(".frame")||{}).dataset?.id,of=k=>cards.filter(e=>e.dataset.c===k&&!used.has(e)),grab=a=>{a.forEach(e=>used.add(e));return a};
+  const N=[],W=[];PICK.forEach(([k,v,ids])=>{const a=ids?ids.map(i=>cards.find(e=>idOf(e)===i)).filter(Boolean):of(k).slice(0,v);(k==="Website"?W:N).push(...grab(a))});
+  N.push(...grab(of("Brand Identity").slice(0,1)),...grab(of("Ad Images")));W.push(...grab(of("Website")));N.push(...grab(cards.filter(e=>!used.has(e))));
+  const out=N.splice(0,Math.ceil(9/C)*C);out.push(...W.splice(0,C));const first=out.length;
+  while(N.length>=C||W.length>=C)for(const q of [N,W,N])if(q.length>=C)out.push(...q.splice(0,C));
+  out.push(...N,...W);deskStep=3*C;
+  out.forEach((el,i)=>{el.style.order=i;el.hidden=i>=first+extra});
+  /* a row that still mixes a website with taller works: the website picture grows to fill its card */
+  for(let i=0;i<out.length;i+=C){const r=out.slice(i,i+C),w=r.filter(e=>e.dataset.c==="Website");if(w.length&&w.length<r.length)w.forEach(e=>e.classList.add("fill"))}gmore.hidden=out.length<=first+extra}
+ else if(short){let ai=0,wi=0;const pairs=Math.ceil(rl.filter(e=>e.dataset.c==="Ad Images").length/2);
   rl.forEach((el,d)=>{const k=el.dataset.c;el._k=k==="Ad Images"?Math.floor(ai/2)*3+(ai++%2):k==="Website"&&wi<pairs?3*wi++ +2:k==="Website"?1000+d:3*pairs-1.5+d/1000});
   rl.sort((x,y)=>x._k-y._k).forEach((el,i)=>{el.style.order=100+i;if(i>=extra+base)el.hidden=true})}
- gmore.hidden=!short||rl.length<=extra+base;
+ if(!short||phoneQ.matches)gmore.hidden=!short||rl.length<=extra+base;
  count.innerHTML="Selected works <sup>("+n+")</sup>";tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));showTab(tabs)};
 const pfilter=()=>{let n=0;pgrid.querySelectorAll(".card").forEach(el=>{const on=(ptype==="All"||el.dataset.c===ptype)&&(cost==="all"||el.dataset.price===cost);el.hidden=!on;if(on)n++});
  const w=[];if(cost!=="all")w.push(PL[cost]);if(ptype!=="All")w.push(w.length?ptype.toLowerCase():ptype);w.push(w.length?"prompts":"All prompts");
@@ -250,7 +262,7 @@ $("price").addEventListener("keydown",e=>{if(e.key==="Escape"&&!pmenu.hidden){me
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filter(b.dataset.c)});
 ptabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){ptype=b.dataset.c;pfilter()}});
 filter("All");pfilter();
-$("gmoreb").addEventListener("click",()=>{extra+=STEP;filter(cat)});phoneQ.addEventListener("change",()=>filter(cat));
+$("gmoreb").addEventListener("click",()=>{extra+=phoneQ.matches?STEP:deskStep;filter(cat)});phoneQ.addEventListener("change",()=>filter(cat));matchMedia("(max-width:1000px)").addEventListener("change",()=>filter(cat));
 document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>filter(a.dataset.tab)));
 const vg=$("vg"),vl=$("vl");
 const setView=v=>{grid.classList.toggle("list",v==="list");vg.setAttribute("aria-pressed",v==="grid");vl.setAttribute("aria-pressed",v==="list")};

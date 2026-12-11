@@ -713,3 +713,11 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
  .ocard,.otop img,.pvis figure,.pcvis img{transition:none}
  .ocard:hover,.ocard:hover .otop img{transform:none}
 }
+
+/* desktop: website cards hug their content and line up along the top of the row */
+@media(min-width:901px){.grid:not(.list) .card[data-c="Website"]{align-self:start}}
+@media(min-width:901px){
+ .grid:not(.list) .card.fill{align-self:stretch;display:flex;flex-direction:column}
+ .grid:not(.list) .card.fill .frame{flex:1;display:flex;flex-direction:column}
+ .grid:not(.list) .card.fill .media{flex:1;aspect-ratio:auto;min-height:0}
+}
