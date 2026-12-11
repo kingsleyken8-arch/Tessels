@@ -666,7 +666,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .fmsg.ok img{width:92px;height:auto;flex:none;rotate:-5deg}
 
 /* homepage: the partnership invitation */
-.pcta{padding-top:0}
+.pcta{padding-top:0;padding-bottom:clamp(30px,4vw,60px)}
 .pccard{position:relative;background:var(--lp);border-radius:var(--r);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden}
 .pccard h2 span{color:var(--violet)}
 .pccard p{font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:44ch;margin:20px 0 30px}

@@ -20,7 +20,7 @@ const PILLS=[["Websites","star","--lp"],["AI videos","cam","--violet",1],["Brand
 const pillRow=PILLS.map(t=>'<span style="background:var('+t[2]+');color:var('+(t[3]?"--cream":"--wine")+')">'+svg(t[1])+t[0]+'</span>').join("");
 ["m1","m3"].forEach(i=>{if($(i))$(i).innerHTML=pillRow+pillRow+pillRow+pillRow});
 const ST=["01_selfie","07_back_to_back","02_confessional","08_heart_cushion","03_kibble","09_in_full_bloom","04_tote","10_tea_time","05_gift_box","11_pedicure","06_the_date","12_big_bow"];
-const stRow=ST.map(s=>'<img src="img/st_'+s+'.png" alt="" loading="lazy">').join("");
+const stRow=ST.map(s=>'<img src="img/st_'+s+'.webp" alt="" decoding="async">').join("");
 if($("m2"))$("m2").innerHTML=stRow+stRow;
 
 /* social links */
