@@ -383,6 +383,40 @@ f.addEventListener("submit",async e=>{e.preventDefault();
 
 }
 
+/* brand partnerships page */
+if($("m4")){const IND=[["Fashion","--lp"],["Beauty","--sun"],["Lifestyle","--mint"],["Technology","--lilac"],["Food & Beverage","--peach"],["Travel","--butter"],["Entertainment","--lp"],["Consumer products","--mint"]];
+ const r=IND.map(x=>'<span style="background:var('+x[1]+')">'+svg("star")+esc(x[0])+'</span>').join("");$("m4").innerHTML=r+r+r+r}
+if($("pf")){
+const PK=["Sponsored Content","Product Placement","Brand Campaign","Brand Ambassadorship","Creative Collaboration","Other"];
+const PKC=[["--lp"],["--sun"],["--mint"],["--lilac"],["--peach"],["--wine",1]];
+$("pchips").innerHTML=PK.map((s,i)=>'<label class="chip" style="--c:var('+PKC[i][0]+')'+(PKC[i][1]?";--ct:var(--cream)":"")+'"><input type="checkbox" id="pk'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
+const pburst=el=>{if(still)return;const r=el.getBoundingClientRect();for(let i=0;i<7;i++)add(r.left+r.width*Math.random(),r.top+r.height*Math.random())};
+$("pchips").addEventListener("change",e=>{const s=e.target.nextElementSibling;if(e.target.checked){s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop");pburst(s)}});
+const pf=$("pf"),pmsg=$("pmsg"),PMAIL="hello.mayaandprime@gmail.com",EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const LINK=v=>/^@[\w.]{2,}$/.test(v)||/^(https?:\/\/)?[^\s/@]+\.[^\s/@]{2,}(\/\S*)?$/i.test(v);
+const CHECK={pnm:v=>v?"":"Please enter your full name.",pem:v=>!v?"Please enter your work email.":EM.test(v)?"":"That email address does not look right.",pco:v=>v?"":"Please enter your company or brand name.",pweb:v=>!v||LINK(v)?"":"Add a website (yourbrand.com) or a social handle (@yourbrand)."};
+const mark=id=>{const el=$(id),t=CHECK[id](el.value.trim());$("e-"+id).textContent=t;if(t)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid");return!t};
+Object.keys(CHECK).forEach(id=>{$(id).addEventListener("input",()=>{if($(id).getAttribute("aria-invalid"))mark(id)});$(id).addEventListener("blur",()=>{if($(id).value.trim())mark(id)})});
+pf.addEventListener("submit",async e=>{e.preventDefault();pmsg.className="fmsg";pmsg.textContent="";
+ const bad=Object.keys(CHECK).filter(id=>!mark(id));
+ if(bad.length){pmsg.className="fmsg err";pmsg.textContent=bad.length===1?"One field needs a look before this can send.":bad.length+" fields need a look before this can send.";$(bad[0]).focus();return}
+ if($("phoney").value)return;
+ const v=id=>$(id).value.trim(),kinds=PK.filter((s,i)=>$("pk"+i).checked),nm=v("pnm"),em=v("pem"),co=v("pco");
+ const d={_subject:"Partnership enquiry: "+co,_template:"table",_captcha:"false",_replyto:em,"Full name":nm,"Work email":em,"Company or brand":co,"Website or social":v("pweb")||"Not given",Industry:v("pind")||"Not said","Type of collaboration":kinds.join(", ")||"Not said","Campaign details":v("pms")||"(none)","Proposed budget":v("pbd")||"Not said","Campaign timeline":v("ptl")||"Not said"};
+ const b=pf.querySelector(".send");b.disabled=true;pmsg.textContent="Sending.";
+ try{const r=await fetch("https://formsubmit.co/ajax/"+PMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw new Error("not sent");
+  pf.reset();pmsg.className="fmsg ok";pmsg.textContent="Thank you, "+nm+". Your partnership enquiry for "+co+" is with us. Maya will reply to "+em+" by email.";
+  const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";pmsg.prepend(g);pburst(pmsg)}
+ catch(_){const body=Object.keys(d).filter(k=>k[0]!=="_").map(k=>k+": "+d[k]).join("\n");
+  pmsg.className="fmsg err";pmsg.textContent="The form did not send, so nothing reached us yet. Your answers are still here.";
+  const a=document.createElement("a");a.className="buy";a.href="mailto:"+PMAIL+"?subject="+encodeURIComponent(d._subject)+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";pmsg.appendChild(a)}
+ b.disabled=false});
+}
+/* a gentle reveal for the partnership cards */
+if(!still&&"IntersectionObserver" in window){const els=document.querySelectorAll(".ocard,.pnote,.pccard");if(els.length){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ els.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add("rv");if(el.classList.contains("ocard"))el.style.setProperty("--rd",(i%3)*.08+"s");io.observe(el)})}}
+
 /* sparkles */
 const cv=$("spark"),cx=cv.getContext("2d");let PT=[],W=0,H=0,run=false,lx=-99,ly=-99;
 const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
