@@ -20,8 +20,8 @@ const PILLS=[["Websites","star","--lp"],["AI videos","cam","--violet",1],["Brand
 const pillRow=PILLS.map(t=>'<span style="background:var('+t[2]+');color:var('+(t[3]?"--cream":"--wine")+')">'+svg(t[1])+t[0]+'</span>').join("");
 ["m1","m3"].forEach(i=>{if($(i))$(i).innerHTML=pillRow+pillRow+pillRow+pillRow});
 const ST=["01_selfie","07_back_to_back","02_confessional","08_heart_cushion","03_kibble","09_in_full_bloom","04_tote","10_tea_time","05_gift_box","11_pedicure","06_the_date","12_big_bow"];
-const stRow=ST.map(s=>'<img src="img/st_'+s+'.webp" alt="" decoding="async">').join("");
-if($("m2"))$("m2").innerHTML=stRow+stRow;
+const stRow=ST.map(s=>'<img src="img/st_'+s+'.webp" alt="">').join("");
+if($("m2")&&!$("m2").children.length)$("m2").innerHTML=stRow+stRow;
 
 /* social links */
 const SOC=[
@@ -199,9 +199,9 @@ const tile=p=>{const m=p.m;
  if(m.k==="img")return '<img src="'+m.src+'" alt="" loading="lazy" style="object-position:'+(m.pos||"50% 50%")+'">';
  if(m.k==="logo")return '<div class="cmp c-logo"><img src="img/logo.png" alt="" loading="lazy"></div>';
  if(m.k==="book")return '<div class="cmp c-book">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';
- if(m.k==="st")return '<div class="cmp c-st">'+stTile.map(s=>'<img src="img/st_'+s[0]+'.png" alt="" loading="lazy" style="left:'+s[1]+';top:'+s[2]+';width:'+s[3]+';transform:rotate('+s[4]+'deg)">').join("")+'</div>';
+ if(m.k==="st")return '<div class="cmp c-st">'+stTile.map(s=>'<img src="img/st_'+s[0]+'.webp" alt="" loading="lazy" style="left:'+s[1]+';top:'+s[2]+';width:'+s[3]+';transform:rotate('+s[4]+'deg)">').join("")+'</div>';
  if(m.k==="ph")return '<div class="cmp c-ph"><img src="img/ph_ig.jpg" alt="" loading="lazy"></div>';
- if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Prompt</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.png" alt="" loading="lazy"></div>'+(p.free?'<span class="pz free">Free</span>':'<span class="pz">'+p.price+'</span>');
+ if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Prompt</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.webp" alt="" loading="lazy"></div>'+(p.free?'<span class="pz free">Free</span>':'<span class="pz">'+p.price+'</span>');
  return '<div class="cmp c-mo">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';};
 const tagRow=p=>'<span>'+SHORT[p.c]+'</span>'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join("");
 const grid=$("grid"),tabs=$("tabs"),count=$("count"),pgrid=$("pgrid"),ptabs=$("ptabs"),pcount=$("pcount");
@@ -269,7 +269,7 @@ const caseMedia=p=>{const m=p.res||p.m;
    return '<div class="lvshots lvpane"'+h+'>'+caseMedia(Object.assign({},p,{live:null,pages:null}))+'</div>'}).join("");
   return '<div class="lvtabs" role="tablist">'+T.map((t,i)=>'<button type="button"'+(i?'':' class="on"')+' data-lv="'+i+'" role="tab" aria-selected="'+!i+'">'+esc(t[0])+'</button>').join("")+'</div>'+panes}
  if(m.k==="vid")return '<video controls playsinline preload="metadata" poster="'+m.poster+'" src="'+m.src+'"></video>';
- if(m.k==="st")return '<div class="stg">'+ST.map(s=>'<img src="img/st_'+s+'.png" alt="">').join("")+'</div>';
+ if(m.k==="st")return '<div class="stg">'+ST.map(s=>'<img src="img/st_'+s+'.webp" alt="">').join("")+'</div>';
  if(p.g)return '<div class="gwrap"><div class="gal'+(p.tall?" tall":"")+(p.c==="Ad Images"?" ads":"")+(p.c==="Website"?" web":"")+'">'+p.g.map((g,i)=>'<figure><button type="button" class="zb" data-z="'+i+'" aria-label="See this image full screen"><img src="'+g[0]+'" alt=""'+(i>1?' loading="lazy"':"")+'>'+(p.c==="Ad Images"?'<i>'+svg("full",18)+'</i>':"")+'</button><figcaption>'+esc(g[1])+'</figcaption></figure>').join("")+'</div><div class="ga"><button type="button" data-g="-1" aria-label="Previous image">'+svg("al",22)+'</button><button type="button" data-g="1" aria-label="Next image">'+svg("ar",22)+'</button></div></div>';
  return '<img src="'+m.src+'" alt="'+esc(p.t)+'">';};
 const freeBox=p=>{const s=PRM[p.cp],many=s.length>1;
@@ -349,7 +349,7 @@ if(location.hash.indexOf("#p-")===0)openCase(location.hash.slice(3));
 
 /* process */
 const STEPS=[["You get in touch.","Prime reads it. Eventually.","Tick the services you want and tell us your budget. It takes two minutes.","03_kibble","--lilac"],["Maya calls you.","Prime listens in and judges your lighting.","One short call to agree the scope, the price and the dates.","01_selfie","--mint"],["We make it.","Prime supervises from a cushion.","Drafts arrive in rounds, with room for your changes.","08_heart_cushion","--peach"],["You get it.","Prime takes the credit.","Final files, ready to post. The prompts too, if you want them.","05_gift_box","--butter"]];
-$("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" style="background:var('+s[4]+')"><img src="img/st_'+s[3]+'.png" alt="" loading="lazy"></div><div class="bd"><small>Step '+(i+1)+'</small><h3>'+s[0]+'</h3><p class="pv">'+s[1]+'</p><p class="rl">'+s[2]+'</p></div></article>').join("");
+$("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" style="background:var('+s[4]+')"><img src="img/st_'+s[3]+'.webp" alt="" loading="lazy"></div><div class="bd"><small>Step '+(i+1)+'</small><h3>'+s[0]+'</h3><p class="pv">'+s[1]+'</p><p class="rl">'+s[2]+'</p></div></article>').join("");
 }
 
 if($("f")){
