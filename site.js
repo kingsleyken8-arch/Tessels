@@ -221,7 +221,7 @@ const showTab=bar=>{const on=bar.querySelector("[aria-pressed=true]");if(on&&bar
 const fade=bar=>{const l=bar.scrollLeft>2,r=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2;bar.classList.toggle("tfl",l);bar.classList.toggle("tfr",r)};
 [tabs,ptabs].forEach(bar=>{bar.addEventListener("scroll",()=>fade(bar),{passive:true});addEventListener("resize",()=>fade(bar));document.fonts.ready.then(()=>fade(bar));fade(bar)});
 /* on phones the All tab opens with a short pick, then a Load more button shows the rest */
-const PICK=[["AI Videos",4],["Ad Images",2,["ad-supergut","ad-pmd"]],["Website",2,["regency","raveai"]],["Brand Identity",2]],phoneQ=matchMedia("(max-width:900px)"),STEP=6;let extra=0;
+const PICK=[["AI Videos",4],["Ad Images",2,["ad-supergut","ad-pmd"]],["Website",2,["regency","velorah"]],["Brand Identity",2]],phoneQ=matchMedia("(max-width:900px)"),STEP=6;let extra=0;
 grid.insertAdjacentHTML("afterend",'<div class="gmore" id="gmore" hidden><button type="button" class="btn" id="gmoreb"><span>Load more</span><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i></button></div>');
 const gmore=$("gmore");
 const filter=c=>{cat=c;let n=0;const short=c==="All",base=phoneQ.matches?0:2,left={},rank={},rl=[];let r=0;PICK.forEach(([k,v])=>{left[k]=v;rank[k]=r;r+=v});
