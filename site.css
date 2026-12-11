@@ -442,7 +442,7 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
  .td-btn:focus-visible{outline-offset:-4px}
  /* the links, inside the opened bar */
  .td-panel{display:block;position:absolute;left:var(--pl,0);top:0;width:var(--pw,100%);visibility:hidden;transform:translateY(var(--py,56px))}
- .td-in{display:grid;gap:4px;padding:8px 10px 14px}
+ .td-in{display:grid;gap:4px;padding:8px 10px 12px}
  .td-row{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 16px 8px 8px;border-radius:var(--r);text-decoration:none;opacity:0;filter:blur(8px);transform:translateY(10px) scale(.97);transition:opacity .16s,filter .16s,transform .16s,background .2s}
  .td-row:hover,.td-row:focus-visible{background:var(--butter)}
  .td-row:active{background:var(--butter);transform:scale(.98)}

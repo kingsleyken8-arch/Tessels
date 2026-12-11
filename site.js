@@ -76,14 +76,14 @@ const draw=()=>{if(!G)return;const {W0,cx,a,Hp}=G,o=S.o.x,e=S.e.x,i=S.i.x,st=nav
  tearP.setAttribute("d",tear(W0,dx,rd,p,e));
  st.setProperty("--sx",n2(a*q)+"px");st.setProperty("--k",n2(cl(o)));st.setProperty("--e",n2(e));st.setProperty("--bx",n2(dx-cx)+"px");st.setProperty("--io",n2(cl(i*1.6-.2)));
  if(q>.004){st.setProperty("--py",H+"px");panel.style.clipPath="inset(0 0 "+n2(Hp*(1-cl(q)))+"px 0)";panel.style.visibility="visible"}else panel.style.visibility="hidden"};
-const setOpen=s=>{if(open===s)return;open=s;S.i.t=1;D.classList.toggle("td-open",s);btn.setAttribute("aria-expanded",s);D.style.overflow=s?"hidden":"";size();to(S.o,s?1:0)};
+const setOpen=s=>{if(open===s)return;open=s;S.i.t=1;if(s)measure();D.classList.toggle("td-open",s);btn.setAttribute("aria-expanded",s);D.style.overflow=s?"hidden":"";size();to(S.o,s?1:0)};
 btn.addEventListener("pointerdown",()=>to(S.e,1));
 ["pointerup","pointerleave","pointercancel"].forEach(t=>btn.addEventListener(t,()=>to(S.e,0)));
 btn.addEventListener("click",()=>setOpen(!open));
 document.addEventListener("click",e=>{if(open&&(e.target.closest("[data-td]")||!e.target.closest("#nav")))setOpen(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){setOpen(false);btn.focus()}});
 phone.addEventListener("change",()=>{setOpen(false);measure()});addEventListener("pageshow",e=>{if(e.persisted)setOpen(false)});
-new ResizeObserver(measure).observe(nav);addEventListener("resize",measure);document.fonts.ready.then(measure);
+{const ro=new ResizeObserver(measure);ro.observe(nav);ro.observe(inner)}addEventListener("resize",measure);document.fonts.ready.then(measure);
 /* the counts under each link: the homepage works them out, and the contact page remembers them */
 try{const tx=JSON.parse(localStorage.getItem("mp-menu")||"[]");document.querySelectorAll(".td-row:not(.td-home) small").forEach((el,n)=>{if(typeof tx[n]==="string"&&tx[n])el.textContent=tx[n]})}catch(_){}
 /* the drop slides out of the pill once the page has settled */
