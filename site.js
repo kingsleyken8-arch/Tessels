@@ -90,6 +90,7 @@ try{const tx=JSON.parse(localStorage.getItem("mp-menu")||"[]");document.querySel
 measure();setTimeout(()=>to(S.i,1),still?0:350);
 }
 /* every enquiry goes to the contact page, with the service ticked and the note filled in */
+const WANT={"Brand Identity":["Ready for a brand people remember?","Tell us about your business. We will create the logo, colours and look that make it instantly yours.","Build your brand"],"Prompts":["Want a prompt made for your brand?","Tell us what you sell and we will write and test a custom prompt around it.","Request a custom prompt"],_:["Like what you see? Let us make yours.","Tell us about your business and what you have in mind. We will take it from there.","Start your project"]};
 const cHref=(s,n)=>"contact.html?"+new URLSearchParams(n?{svc:s,note:n}:{svc:s}).toString();
 
 /* questions: on the homepage and the contact page */
@@ -322,7 +323,7 @@ const caseBody=p=>{if(p.c==="Ad Images"&&p.g)return adBody(p);if(p.c==="Website"
  +(p.free?freeBox(p):"")
  +(q?(q.free?'<div class="buyrow" style="background:var(--mint)"><div><b>The prompt is free</b><span>'+esc(q.t)+'</span></div><button type="button" class="buy" data-open="'+q.id+'">Get the prompt</button></div>'
    :'<div class="buyrow"><div><b>The prompt is for sale</b><span>'+esc(q.t)+', '+q.price+'</span></div><button type="button" class="buy" data-open="'+q.id+'">See the prompt</button></div>'):"")
- +'<div class="want"><div><h3>Want something like this?</h3><p>Tell us what you need.</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>Contact us</span><i>'+svg("heart",22)+'</i></a></div>'};
+ +(w=>'<div class="want"><div><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div><a class="btn" href="'+esc(cHref(p.c))+'"><span>'+w[2]+'</span><i>'+svg("heart",22)+'</i></a></div>')(WANT[p.c]||WANT._)};
 const gEnds=()=>{const g=cm.querySelector(".gal"),b=cm.querySelectorAll("[data-g]");if(!g||b.length<2)return;b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
 const fitLv=()=>{};
 const openCase=id=>{const p=byId(id);if(!p)return;const col=PANEL[p.c];
@@ -390,13 +391,13 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className="err";msg.textContent="We need your name and a real email address to reply.";return}
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const fd=new FormData(f);if(fd.get("bot-field"))throw new Error("bot");
-  const d={_subject:"Project enquiry: "+picked.join(", "),_template:"table",_captcha:"false",_replyto:em,Name:nm,Email:em,Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
+  const d={_subject:"[Services] New project from "+nm+": "+picked.join(", "),"Form":"Services enquiry (contact page)",_template:"table",_captcha:"false",_replyto:em,Name:nm,Email:em,Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
   const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw new Error("not sent");f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
   const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";msg.prepend(g);burst(msg);}
  catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
   msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
-  const a=document.createElement("a");a.className="buy";a.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Project enquiry: "+picked.join(", "))+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";msg.appendChild(a)}
+  const a=document.createElement("a");a.className="buy";a.href="mailto:"+MAIL+"?subject="+encodeURIComponent("[Services] New project from "+nm+": "+picked.join(", "))+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";msg.appendChild(a)}
  b.disabled=false});
 
 }
@@ -420,7 +421,7 @@ pf.addEventListener("submit",async e=>{e.preventDefault();pmsg.className="fmsg";
  if(bad.length){pmsg.className="fmsg err";pmsg.textContent=bad.length===1?"One field needs a look before this can send.":bad.length+" fields need a look before this can send.";$(bad[0]).focus();return}
  if($("phoney").value)return;
  const v=id=>$(id).value.trim(),kinds=PK.filter((s,i)=>$("pk"+i).checked),nm=v("pnm"),em=v("pem"),co=v("pco");
- const d={_subject:"Partnership enquiry: "+co,_template:"table",_captcha:"false",_replyto:em,"Full name":nm,"Work email":em,"Company or brand":co,"Website or social":v("pweb")||"Not given",Industry:v("pind")||"Not said","Type of collaboration":kinds.join(", ")||"Not said","Campaign details":v("pms")||"(none)","Proposed budget":v("pbd")||"Not said","Campaign timeline":v("ptl")||"Not said"};
+ const d={_subject:"[Partnership] Brand deal from "+co,"Form":"Brand partnership (partnerships page)",_template:"table",_captcha:"false",_replyto:em,"Full name":nm,"Work email":em,"Company or brand":co,"Website or social":v("pweb")||"Not given",Industry:v("pind")||"Not said","Type of collaboration":kinds.join(", ")||"Not said","Campaign details":v("pms")||"(none)","Proposed budget":v("pbd")||"Not said","Campaign timeline":v("ptl")||"Not said"};
  const b=pf.querySelector(".send");b.disabled=true;pmsg.textContent="Sending.";
  try{const r=await fetch("https://formsubmit.co/ajax/"+PMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw new Error("not sent");
