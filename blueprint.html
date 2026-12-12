@@ -94,6 +94,19 @@
 @media(max-width:1000px){.bstrip{grid-template-columns:repeat(2,minmax(0,1fr))}.chs{grid-template-columns:repeat(2,minmax(0,1fr))}.bpages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.bwhy .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.chs{grid-template-columns:minmax(0,1fr)}.bpages{gap:14px}.bpages figcaption{font-size:14px}}
+
+.bspon{background:var(--cream)}
+.spcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--wine);color:var(--cream);border-radius:var(--r);padding:clamp(28px,5vw,64px)}
+.spcard .tag{background:var(--sun);color:var(--wine)}
+.spcard h2 span{color:var(--sun)}
+.spcard p{font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:46ch;margin:20px 0 22px}
+.spcard .made{gap:14px;font-size:17px;line-height:1.45;margin:0 0 30px;max-width:54ch}
+.spcard .made svg{color:var(--sun)}
+.spcard .made b{color:var(--sun)}
+.cst.sp1{width:min(100%,340px);justify-self:center;--a:6deg;--p:.3s}
+.pcspon{margin:12px 0 0;font-size:14px;font-weight:700}
+.pcspon a{color:inherit;text-underline-offset:3px}
+@media(max-width:900px){.spcard{grid-template-columns:minmax(0,1fr)}.cst.sp1{width:200px;justify-self:start}}
 </style>
 <main id="top">
 <section class="band phero bph">
@@ -186,6 +199,24 @@
   </div>
 </section>
 
+<section class="band bspon rt" id="sponsor">
+  <div class="wrap">
+    <div class="spcard">
+      <div class="sptx">
+        <span class="tag">Buy it for others</span>
+        <h2>Give someone <span>a head start.</span></h2>
+        <p>Know someone who should be building their own AI influencer? Buy The Blueprint for them.</p>
+        <ul class="made">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span><b>For your team.</b> One licence for five people at your agency, studio or business.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span><b>For your community.</b> Sponsor 25 copies for new creators. Hand them out yourself, or Maya &amp; Prime will send them as free gifts on your behalf.</span></li>
+        </ul>
+        <a class="btn" href="contact.html"><span>Buy for others</span><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i></a>
+      </div>
+      <img class="cst sp1" src="img/hs_05_gift_box.webp" alt="" width="420" height="431" loading="lazy" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
 <section class="band faq bfaq rt">
   <div class="wrap">
     <div class="qh"><span class="tag">Questions</span><h2>Before <span>you ask.</span></h2><p class="sub">The short answers about the book.</p><img class="cst c3" src="img/hs_02_confessional.webp" alt="" width="420" height="552" aria-hidden="true"></div>
@@ -195,6 +226,7 @@
       <details><summary>Do I need any experience?</summary><p>No. The book starts with the idea and goes one step at a time. Every prompt is shown in full for the example characters before you write your own.</p></details>
       <details><summary>Which tools does it use?</summary><p>The tools used to make Maya &amp; Prime: Higgsfield for pictures and video, an AI assistant such as Claude or ChatGPT for writing prompts, Pinterest for reference boards, CapCut for editing, Figma for the brand, and GitHub and Netlify for the website. The method works with other tools too.</p></details>
       <details><summary>How much will the AI tools cost?</summary><p>It depends on the platform, the model, its current prices and how many attempts each result takes. The book does not ask for a big budget. Start with what you can afford, even if that is only a few short clips.</p></details>
+      <details><summary>Can I buy it for other people?</summary><p>Yes. You can buy one licence for five people on your team, or sponsor 25 copies for new creators in your community. Maya &amp; Prime can send the gift copies for you. See <a href="#sponsor">Buy it for others</a> above.</p></details>
     </div>
   </div>
 </section>
@@ -209,6 +241,7 @@
         <div class="bprice"><b>$19</b><s aria-label="Was $37">$37</s><div><span>One-time purchase</span></div></div>
         <a class="btn" href="https://contra.com/payment-link/ZUIKY7ly-the-blueprint-build-your-own-viral-ai-influencer-individual-license" target="_blank" rel="noopener"><span>Get the blueprint</span><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i></a>
         <p class="bsafe"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Secure checkout via Contra · Visa · Mastercard · Amex</span></p>
+        <p class="pcspon">Buying for others? <a href="#sponsor">See how it works</a></p>
       </div>
       <div class="pcvis" aria-hidden="true">
         <img class="pc1" src="img/blueprint_cover.jpg" alt="" width="720" height="960" loading="lazy">
