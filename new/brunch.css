@@ -1,4 +1,4 @@
-/* Soft editorial restyle of the Maya 'n' Prime site.
+/* Soft editorial restyle of the Maya & Prime site.
    Loaded after site.css and each page's own styles, so it only changes the look:
    white pages, a fine serif for headings, small clean body text,
    pink pill buttons, raspberry accents, blush and peach bands, rounded photo cards. */
@@ -81,7 +81,7 @@ p{font-family:var(--sans)}
 .htop h1{color:#fff;font-size:clamp(46px,6.2vw,92px);text-transform:none}
 .htop h1 span{color:#fff!important;display:block}
 .htop .lead{color:#fff;max-width:56ch;font-size:clamp(15px,1.15vw,17px);line-height:1.55}
-.htop::before{content:"Maya 'n' Prime presents";position:absolute;left:0;right:0;top:clamp(84px,17vh,170px);text-align:center;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;z-index:1}
+.htop::before{content:"Maya & Prime presents";position:absolute;left:0;right:0;top:clamp(84px,17vh,170px);text-align:center;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;z-index:1}
 .htop .marq{margin-bottom:26px}
 .mt span{font:500 12px/1 var(--sans)!important;letter-spacing:.04em;min-height:40px;padding:0 20px;border-radius:999px;color:var(--wine)!important;background:var(--card)!important}
 .mt span svg{width:13px;height:13px}
