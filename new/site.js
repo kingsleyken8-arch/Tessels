@@ -16,7 +16,7 @@ const IC={ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-
 const svg=(k,s)=>'<svg viewBox="0 0 24 24" width="'+(s||20)+'" height="'+(s||20)+'" aria-hidden="true">'+IC[k]+'</svg>';
 
 /* the pills across the hero: what we make, plus a little Prime */
-const PILLS=[["Websites","star","--lp"],["AI videos","cam","--violet",1],["Brand identity","heart","--cream"],["Ad images","eye","--mint"],["Prompts","play","--sun"],["Run by a chihuahua","heart","--tang"],["Side-eye included","eye","--lilac"],["Paid in treats","pearl","--mp",1]];
+const PILLS=[["Websites","star","--lp"],["AI videos","cam","--violet",1],["Brand identity","heart","--cream"],["Ad images","eye","--mint"],["Run by a chihuahua","heart","--tang"],["Side-eye included","eye","--lilac"],["Paid in treats","pearl","--mp",1]];
 const pillRow=PILLS.map(t=>'<span style="background:var('+t[2]+');color:var('+(t[3]?"--cream":"--wine")+')">'+svg(t[1])+t[0]+'</span>').join("");
 ["m1","m3"].forEach(i=>{if($(i))$(i).innerHTML=pillRow+pillRow+pillRow+pillRow});
 const ST=["01_selfie","07_back_to_back","02_confessional","08_heart_cushion","03_kibble","09_in_full_bloom","04_tote","10_tea_time","05_gift_box","11_pedicure","06_the_date","12_big_bow"];
@@ -382,14 +382,14 @@ $("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" st
 if($("f")){
 
 /* the contact form */
-const SV=["Website","AI Videos","Brand Identity","Ad Images","Prompts","Blueprint ebook"];
-const SC=[["--lp"],["--violet",1],["--lilac"],["--mint"],["--sun"],["--tang"]];
+const SV=["Website","AI Videos","Brand Identity","Ad Images"];
+const SC=[["--lp"],["--violet",1],["--lilac"],["--mint"]];
 $("chips").innerHTML=SV.map((s,i)=>'<label class="chip" style="--c:var('+SC[i][0]+')'+(SC[i][1]?";--ct:var(--cream)":"")+'"><input type="checkbox" id="sv'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
 const qp=new URLSearchParams(location.search);
 qp.getAll("svc").forEach(s=>{const i=SV.indexOf(s);if(i>-1)$("sv"+i).checked=true});
 if(qp.get("note"))$("ms").value=qp.get("note");
 /* Prime has an opinion about whatever gets ticked */
-const SAY=["A website. Somewhere to be admired.","Videos. I assume I am in them.","A brand identity. I do love a makeover.","Ad images. I am very hard to scroll past.","Prompts. Our exact words. Use them well.","The Blueprint. Maya wrote it. I supervised."];
+const SAY=["A website. Somewhere to be admired.","Videos. I assume I am in them.","A brand identity. I do love a makeover.","Ad images. I am very hard to scroll past."];
 const pline=$("pline"),psay=$("psay"),say=()=>{const on=SV.map((s,i)=>i).filter(i=>$("sv"+i).checked),n=on.length;
  const t=!n?"Tick something. I will wait. Briefly.":n==1?SAY[on[0]]:n==2?"Two things. Ambitious. I respect it.":n<SV.length?"Somebody came prepared.":"Everything. We are going to get along.";
  if(pline.textContent!==t){pline.textContent=t;psay.classList.remove("in");void psay.offsetWidth;psay.classList.add("in")}};
