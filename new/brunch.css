@@ -182,7 +182,7 @@ footer .soc a{background:var(--card);color:var(--wine)}
 .apply{background:var(--lp)}
 .ocard{border:1px solid rgba(184,42,86,.18)!important;box-shadow:none!important}
 .form{background:var(--card)}
-.form input,.form select,.form textarea{border:1px solid rgba(184,42,86,.4)!important;border-radius:12px!important;font:400 15px/1.4 var(--sans)!important;background:var(--card)!important}
+.form input,.form select,.form textarea{border:1px solid rgba(184,42,86,.4)!important;border-radius:12px!important;font:400 15px/1.4 var(--sans)!important;background-color:var(--card)!important}
 .form label,.f{font:500 13px/1.4 var(--sans)}
 .chip span{font:500 12px/1 var(--sans)!important;letter-spacing:.03em;text-transform:uppercase;border:1px solid rgba(184,42,86,.35);background:var(--card)!important;color:var(--ink)!important}
 .chip input:checked+span{background:var(--sun)!important;color:var(--ink)!important;border-color:var(--sun)}
@@ -236,3 +236,6 @@ summary{-webkit-tap-highlight-color:transparent;box-shadow:none!important;backgr
 summary:focus{outline:none}
 summary:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:6px}
 details,details:focus-within{box-shadow:none!important}
+
+/* dropdowns: a raspberry arrow on the right */
+select{appearance:none;-webkit-appearance:none;padding-right:46px!important;background-color:var(--card)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23B82A56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 18px center!important;background-size:14px 9px!important}
