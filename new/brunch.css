@@ -286,3 +286,7 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
   .td-liq{filter:none!important;overflow:visible}
   .td-liq .tdo{fill:none;stroke:#E8BBC4;stroke-width:2px}
 }
+
+/* work grid: Load more stands out */
+.gmore .btn{background:var(--wine)!important;color:#fff!important;border-color:var(--wine)!important;min-height:52px;padding:0 44px}
+.gmore .btn:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
