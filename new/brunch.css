@@ -280,11 +280,11 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
 /* Meet the boss: portraits share the card's corner shape */
 .per .av{border-radius:var(--r);-webkit-mask:none;mask:none}
 
-/* phones: one clean edge on the menu, no clipped shadow box */
+/* phones: the menu shadow is drawn inside the shape's own drawing (an SVG filter), not as a CSS filter
+   on the moving layer, which Safari repaints in patches and leaves square marks behind */
 @media(max-width:900px){
   .nav{box-shadow:none!important}
-  .td-liq{filter:none!important;overflow:visible}
-  .td-liq .tdo{fill:none;stroke:#E8BBC4;stroke-width:2px}
+  .td-liq{filter:none!important;overflow:visible;transform:translateZ(0)}
 }
 
 /* work grid: Load more stands out */
