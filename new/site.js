@@ -504,3 +504,6 @@ if(!still)addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-lx,e.client
  zs.addEventListener("touchend",e=>{if(!zt||(window.visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-zt[0],dy=t.clientY-zt[1];zt=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(zi+(dx<0?1:-1))},{passive:true});
  zd.addEventListener("close",()=>zim.removeAttribute("src"));
 })();
+
+/* footer year follows the calendar, so it moves to the new year on 1 January by itself */
+document.querySelectorAll(".yr").forEach(e=>{e.textContent=new Date().getFullYear()});
