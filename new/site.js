@@ -481,3 +481,26 @@ if(!still)addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-lx,e.client
   e.preventDefault();run(d);
  });
 })();
+
+/* Blueprint page: open the sample pages full screen so they can be read */
+(()=>{
+ const figs=[...document.querySelectorAll(".bstrip figure")];if(!figs.length||document.getElementById("zoom"))return;
+ const list=figs.map(f=>{const im=f.querySelector("img"),n=(im.getAttribute("src").match(/bookpage_(\d+)/)||[])[1];return [n?"bookpage_"+n+"_lg.jpg":im.src,n?"Page "+n:"A page from The Blueprint"]});
+ const ar=d=>'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const zd=document.createElement("dialog");zd.id="zoom";zd.setAttribute("aria-label","A page from The Blueprint");
+ zd.innerHTML='<div class="zs"><img alt=""></div><div class="zbar"><button type="button" data-zg="-1" aria-label="Previous page">'+ar("M19 12H6M11.5 6l-6 6 6 6")+'</button><span class="zc"></span><button type="button" data-zg="1" aria-label="Next page">'+ar("M5 12h13M12.5 6l6 6-6 6")+'</button></div><button class="x" type="button" data-zx aria-label="Close">&times;</button>';
+ document.body.appendChild(zd);
+ const zs=zd.querySelector(".zs"),zim=zs.querySelector("img"),zc=zd.querySelector(".zc"),zb=zd.querySelectorAll("[data-zg]");let zi=0;
+ const show=i=>{zi=Math.max(0,Math.min(list.length-1,i));zs.classList.remove("big");zim.src=list[zi][0];zim.alt=list[zi][1]+" of The Blueprint";zc.textContent=list[zi][1]+"  ·  "+(zi+1)+" / "+list.length;zb[0].disabled=zi===0;zb[1].disabled=zi===list.length-1};
+ figs.forEach((f,i)=>{f.classList.add("zoomable");f.tabIndex=0;f.setAttribute("role","button");f.setAttribute("aria-label","Open "+list[i][1]+" full screen");
+  f.addEventListener("click",()=>{show(i);zd.showModal()});
+  f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i);zd.showModal()}})});
+ zd.addEventListener("click",e=>{if(e.target.closest("[data-zx]")){zd.close();return}
+  const b=e.target.closest("[data-zg]");if(b){show(zi+(+b.dataset.zg));return}
+  if(e.target===zim){const big=!zs.classList.contains("big");if(big){const r=zim.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;zs.classList.add("big");zs.scrollLeft=fx*zs.scrollWidth-zs.clientWidth/2;zs.scrollTop=fy*zs.scrollHeight-zs.clientHeight/2}else zs.classList.remove("big");return}
+  if(e.target===zs||e.target===zd)zd.close()});
+ zd.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(zi+1);if(e.key==="ArrowLeft")show(zi-1)});
+ let zt=null;zs.addEventListener("touchstart",e=>{zt=e.touches.length===1&&!zs.classList.contains("big")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+ zs.addEventListener("touchend",e=>{if(!zt||(window.visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-zt[0],dy=t.clientY-zt[1];zt=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(zi+(dx<0?1:-1))},{passive:true});
+ zd.addEventListener("close",()=>zim.removeAttribute("src"));
+})();
