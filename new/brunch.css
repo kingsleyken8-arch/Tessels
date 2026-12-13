@@ -1,0 +1,187 @@
+/* Soft editorial restyle of the Maya 'n' Prime site.
+   Loaded after site.css and each page's own styles, so it only changes the look:
+   white pages, a fine serif for headings, small clean body text,
+   pink pill buttons, raspberry accents, blush and peach bands, rounded photo cards. */
+
+:root{
+  --r:18px;
+  --wine:#B82A56;      /* raspberry: headings, links, accents */
+  --cream:#FFFFFF;     /* page background */
+  --sun:#FFBFEA;       /* pink pill buttons */
+  --violet:#8E1E45;    /* deep raspberry for hovers and small icons */
+  --mp:#D63E74;
+  --blue:#B82A56;
+  --lp:#FDE3F2;        /* blush */
+  --lilac:#F8E4F4;
+  --peach:#F9E8DE;
+  --butter:#FDF3EF;
+  --mint:#FCEBF4;
+  --tang:#FCE4EF;
+  --ink:#141414;
+  --serif:Fraunces,Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+body{background:#fff;color:var(--ink);font:400 16px/1.6 var(--sans)}
+::selection{background:var(--sun);color:var(--ink)}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:500;text-transform:none;letter-spacing:-.045em;line-height:1.06;color:var(--ink)}
+h1{font-weight:420}
+h2{font-size:clamp(32px,3.4vw,50px)}
+h3{font-size:clamp(20px,1.7vw,25px);letter-spacing:-.035em;line-height:1.12}
+h1 span,h2 span,h3 span{color:var(--wine)!important;opacity:1!important}
+p{font-family:var(--sans)}
+.sub,.lead,.lead2{font-family:var(--sans);font-weight:400}
+
+/* small labels instead of solid pills */
+.tag,.tag.lt{background:none;color:var(--wine);padding:0;border-radius:0;font:500 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+.tags span,.ctags span,.step small,.per h3 small,.otop small{background:#fff;color:var(--wine);font:500 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(184,42,86,.35)}
+
+/* buttons: soft pink pills with small capitals */
+.btn,.nav .cta,.send,.buy,.live{font:500 12px/1 var(--sans)!important;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);background:var(--sun);border-radius:999px;min-height:46px;padding:0 34px;gap:0;box-shadow:none;border:1px solid transparent}
+.btn i{display:none}
+.btn:hover,.nav .cta:hover,.send:hover,.buy:hover{background:var(--wine);color:#fff}
+.btn.btn2{background:transparent;color:currentColor;border:1px solid currentColor;box-shadow:none;padding:0 34px}
+.btn.btn2:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.send{min-height:50px;padding:0 40px}
+
+/* navigation: a plain white bar on desktop, the same soft pill on phones */
+.nav{background:#fff;box-shadow:0 1px 0 rgba(184,42,86,.12),0 10px 30px rgba(20,20,20,.06)}
+.nav nav{font:400 12px/1.6 var(--sans);letter-spacing:.02em;text-transform:uppercase;gap:30px}
+.nav nav a{color:var(--ink)}
+.nav nav a:hover,.nav nav a[aria-current]{color:var(--wine)}
+@media(min-width:901px){
+  .navw{height:auto;position:sticky;top:0;background:#fff}
+  .nav{position:relative;top:0;left:0;transform:none;width:100%;max-width:none;border-radius:0;padding:14px max(3.4vw,16px);justify-content:space-between;gap:40px;box-shadow:none}
+  .nav nav{margin-left:auto}
+  html{scroll-padding-top:90px}
+}
+.td-panel,.td-in{background:#fff}
+.td-row b{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;text-transform:none}
+
+/* sections */
+.band{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+.shead{margin-bottom:44px}
+
+/* home hero: a rounded photo card with a soft dark veil, words in the middle */
+#top{padding:clamp(6px,1vw,14px) max(3vw,12px) 0}
+.htop{border-radius:var(--r);min-height:min(84vh,860px);background:linear-gradient(rgba(10,4,8,.5),rgba(10,4,8,.3) 40%,rgba(10,4,8,.38)),url(hero.jpg) center 38%/cover no-repeat,#2a1020;color:#fff}
+.htop .hst,.htop .hsr{display:none}
+.hin{padding-top:clamp(60px,10vh,110px)}
+.htop h1{color:#fff;font-size:clamp(46px,6.2vw,92px);text-transform:none}
+.htop h1 span{color:#fff!important;display:block}
+.htop .lead{color:#fff;max-width:56ch;font-size:clamp(15px,1.15vw,17px);line-height:1.55}
+.htop::before{content:"Maya 'n' Prime presents";position:absolute;left:0;right:0;top:clamp(84px,17vh,170px);text-align:center;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;z-index:1}
+.htop .marq{margin-bottom:26px}
+.mt span{font:500 12px/1 var(--sans)!important;letter-spacing:.04em;min-height:40px;padding:0 20px;border-radius:999px;color:var(--wine)!important;background:#fff!important}
+.mt span svg{width:13px;height:13px}
+.strip{display:none}
+@media(max-width:900px){
+  #top{padding-top:76px}
+  .htop{min-height:78svh;background:linear-gradient(rgba(10,4,8,.4),rgba(10,4,8,.4)),url(../img/v_prime.jpg) center/cover no-repeat}
+  .htop::before{top:clamp(70px,14vh,120px)}
+}
+
+/* the work: soft filter bar and clean cards */
+.hbot{background:#fff}
+.tabs{background:#fff;border:1px solid rgba(184,42,86,.3);box-shadow:none}
+.tabs button{font:500 12px/1 var(--sans);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.tabs button:hover{background:var(--lp)}
+.tools p,#count{font:500 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--wine)}
+.view button{font:500 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.grid:not(.list) .card{border:1px solid rgba(184,42,86,.18);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.name{font:500 11px/1 var(--sans)!important;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.media{background:var(--lp)}
+.c-logo{background:#3a0d1e}
+
+/* blueprint promo band on the home page: blush with a wavy top edge */
+.bp{background:var(--lp);color:var(--ink);position:relative}
+.bp h2{color:var(--ink)}
+.bp .tag{color:var(--wine)}
+.bp p,.bp li{color:var(--ink)}
+.bp .btn.btn2{color:var(--ink)}
+.bp::before,.proc::before{content:"";position:absolute;left:0;right:0;top:-1px;height:44px;background:
+  radial-gradient(28px 22px at 28px 0,#fff 96%,transparent 100%) 0 0/56px 44px repeat-x}
+.proc{background:var(--peach);color:var(--ink);position:relative}
+.proc h2,.proc .tag{color:var(--ink)}
+.proc .tag{color:var(--wine)}
+
+/* home blueprint band details */
+.bp .lbl,.lbl{color:var(--wine)!important;font:500 12px/1.4 var(--sans);letter-spacing:.06em}
+.bp .made svg{color:var(--wine)}
+.bp .made{font-size:16px}
+.bready{border-top:1px solid rgba(184,42,86,.3)}
+.bready h3{color:var(--ink)}
+.bbuy>b,.bprice>b{font-family:var(--serif);font-weight:500;letter-spacing:-.04em}
+.bbuy div span{font:500 12px/1.4 var(--sans);letter-spacing:.05em}
+
+/* about cards and process steps */
+.per,.step{background:#fff;border:1px solid rgba(184,42,86,.16);box-shadow:none}
+.step .top{background:var(--lp)!important}
+.step .bd h3{font-size:24px}
+.step .pv{color:var(--wine);font-weight:500}
+
+/* questions: thin raspberry lines instead of boxes */
+.faq{background:#fff}
+details{background:transparent!important;border:0!important;border-bottom:1px solid var(--wine)!important;border-radius:0!important;box-shadow:none!important}
+summary{font:400 17px/1.45 var(--sans)!important;color:var(--wine);text-transform:none;padding-left:0!important}
+summary::after{background:none!important;color:var(--wine);font-weight:300;width:28px;height:28px;font-size:24px}
+details p{color:var(--ink);font-size:15px}
+
+/* closing cards: blush with a scalloped top edge like a paper invite */
+.pccard{background:var(--lp);border-radius:var(--r);position:relative}
+.pccard::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;background:radial-gradient(14px 14px at 50% 0,#fff 95%,transparent 100%) 0 0/44px 22px repeat-x;pointer-events:none}
+.pccard h2{color:var(--ink)}
+.pccard p{color:var(--ink)}
+.bend .pccard{background:var(--lp)}
+
+/* sticker rail stays, on white */
+.sm{background:#fff}
+
+/* footer: peach, raspberry links, a huge pale wordmark at the bottom */
+footer{background:var(--peach);color:var(--wine);position:relative;overflow:hidden;padding-bottom:0}
+footer a{color:var(--wine)}
+footer ul a{text-decoration:none;font-size:15px}
+footer ul a:hover{text-decoration:underline}
+footer .copy{font:400 13px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--wine)}
+footer .soc a{background:#fff;color:var(--wine)}
+footer .fmarq{display:none}
+footer::after{content:"Maya 'n' Prime.";display:block;font:500 clamp(72px,16.5vw,250px)/.82 var(--serif);letter-spacing:-.06em;color:#F6C4E4;white-space:nowrap;text-align:center;margin:clamp(30px,5vw,60px) -2vw -.12em}
+.soc a,.soc.dk a{background:var(--lp);color:var(--wine)}
+.soc a:hover,.soc.dk a:hover{background:var(--sun);color:var(--ink)}
+
+/* inner page heroes: white instead of burgundy */
+.phero{background:#fff;color:var(--ink)}
+.phero h1,.phero h2{color:var(--ink)}
+.phero p{color:var(--ink)}
+.phero .tag{color:var(--wine)}
+.pstamp{background:var(--sun);color:var(--ink);font-family:var(--sans);font-weight:500}
+
+/* blueprint page pieces */
+.bcan{background:#fff!important;border:1px solid rgba(184,42,86,.2)!important}
+.bget{background:var(--butter)!important}
+.bwhy,.bsee,.bfaq,.bspon{background:#fff!important}
+.spcard{background:var(--lp)!important;color:var(--ink)!important}
+.spcard h2,.spcard p,.spcard .made{color:var(--ink)!important}
+.spcard .tag{background:none!important;color:var(--wine)!important}
+.spcard .made b,.spcard .made svg{color:var(--wine)!important}
+.bprice b{font-family:var(--serif);font-weight:500;letter-spacing:-.04em}
+.made svg{color:var(--wine)}
+
+/* partnerships and contact */
+.apply{background:var(--lp)}
+.ocard{border:1px solid rgba(184,42,86,.18)!important;box-shadow:none!important}
+.form{background:#fff}
+.form input,.form select,.form textarea{border:1px solid rgba(184,42,86,.4)!important;border-radius:12px!important;font:400 15px/1.4 var(--sans)!important;background:#fff!important}
+.form label,.f{font:500 13px/1.4 var(--sans)}
+.chip span{font:500 12px/1 var(--sans)!important;letter-spacing:.03em;text-transform:uppercase;border:1px solid rgba(184,42,86,.35);background:#fff!important;color:var(--ink)!important}
+.chip input:checked+span{background:var(--sun)!important;color:var(--ink)!important;border-color:var(--sun)}
+.psay p,.pnudge{background:var(--lp)!important}
+.pnudge i{background:var(--wine)!important}
+
+/* partnerships: close the gap under the industry strip */
+.pmarq{padding-bottom:0}
+.phero{padding-bottom:0}
+.phero+.offer{padding-top:clamp(56px,6vw,88px);margin-top:0}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Blueprint: an 82-page guide to building your own AI characters and the brand around them, from Maya 'n' Prime.">
+<title>The Blueprint | Maya 'n' Prime</title>
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="../site.css?v=20261213a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
+<link rel="stylesheet" href="brunch.css?v=1">
+</head>
+<body>
+<canvas id="spark" aria-hidden="true"></canvas>
+<div class="navw"><header class="nav" id="nav">
+  <svg class="td-liq" id="tdsvg" aria-hidden="true" focusable="false"><rect id="tdbody"/><path id="tdtear"/></svg>
+  <a href="./" data-td><img src="../img/logo.png" alt="Maya 'n' Prime"></a>
+  <nav aria-label="Main"><a href="./#work">Work</a><a href="blueprint.html" aria-current="page">Blueprint</a><a href="partnerships.html">Partnerships</a></nav>
+  <a class="cta" href="contact.html" data-td>Contact us</a>
+  <button class="td-btn" type="button" id="tdb" aria-expanded="false" aria-controls="tdp" aria-label="Menu"><i></i><i></i></button>
+  <div class="td-panel" id="tdp"><div class="td-in"><a class="td-row td-home" href="./" data-td style="--i:0"><i style="background:var(--mp)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></i><span><b>Home</b><small>Back to the start</small></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="td-row" href="./#work" data-td style="--i:1"><i style="background:var(--sun)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg></i><span><b>Work</b><small>42 projects</small></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="td-row" href="blueprint.html" data-td style="--i:2" aria-current="page"><i style="background:var(--lp)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i><span><b>Blueprint</b><small>The ebook, $19</small></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="td-row" href="partnerships.html" data-td style="--i:3"><i style="background:var(--peach)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9.5v5h3.2l6.8 5V4.5l-6.8 5z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i><span><b>Partnerships</b><small>For brands and agencies</small></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="td-foot" style="--i:5"><div class="soc dk" data-soc></div></div></div></div>
+</header></div>
+<div class="td-shade"></div>
+<style>
+/* the blueprint page */
+.bph{background:var(--cream);color:var(--wine);padding-bottom:calc(clamp(56px,7vw,104px) + var(--r))}
+.bph h1{font-size:clamp(40px,5vw,78px)}
+.bph h1 span{color:var(--violet)}
+.bph .pvis figure{border-color:#fff;box-shadow:0 18px 40px rgba(91,0,41,.22)}
+.bph .pv1{width:58%;left:21%;top:4%;rotate:-3deg;z-index:2;aspect-ratio:3/4}
+.bph .pv2{width:42%;left:0;top:30%;rotate:-10deg;aspect-ratio:1100/619}
+.bph .pv3{width:42%;right:0;top:26%;rotate:9deg;aspect-ratio:1100/619}
+.bph .pv1,.bph .pv2,.bph .pv3{height:auto}
+.bend .pcvis .pc1{height:auto;aspect-ratio:3/4}
+.bend .pcvis .pc2{height:auto;aspect-ratio:1100/619}
+.bph .cst.pv4{position:absolute;width:30%;right:-2%;bottom:2%;z-index:3;--a:8deg}
+.bph .pvis{margin-bottom:0}
+.bprice{display:flex;align-items:center;gap:14px}
+.bprice b{font-size:clamp(40px,4vw,56px);font-weight:900;line-height:1}
+.bprice span{display:block;font-weight:800;text-transform:uppercase;font-size:15px;line-height:1.2}
+.bprice small{display:block;font-size:14px;opacity:.8;margin-top:4px}
+.bwhy{background:#fff}
+.bwhy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.bwhy h2 span{color:var(--mp)}
+.bwhy .sub{font-size:19px;line-height:1.5;max-width:52ch;margin:18px 0 0}
+.bcan{background:var(--cream);border:2px solid var(--wine);border-radius:var(--r);padding:clamp(24px,3vw,36px)}
+.bcan h3{font-size:clamp(22px,2vw,28px);margin-bottom:20px}
+.bcan .made{gap:12px;font-size:17px;line-height:1.4}
+.bch{background:var(--violet);color:var(--cream)}
+.bch h2 span{color:var(--sun)}
+.bch .sub{font-size:19px;max-width:54ch;margin:18px 0 0}
+.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.chs li{background:var(--cream);color:var(--wine);border-radius:var(--r);padding:22px 24px 26px}
+.chs small{display:inline-block;background:var(--wine);color:var(--cream);font-weight:800;font-size:13px;line-height:1;text-transform:uppercase;padding:8px 12px 9px;border-radius:var(--r)}
+.chs h3{font-size:24px;line-height:1;margin:14px 0 10px}
+.chs p{font-size:16px;line-height:1.4;margin:0}
+.chs li.bx{background:var(--sun)}
+.bhow{background:var(--butter)}
+.bhow h2 span{color:var(--violet)}
+.bhow .step{border:2px solid var(--wine)}
+.bin{background:#fff}
+.bin h2 span{color:var(--mp)}
+.bin .sub{font-size:19px;line-height:1.45;max-width:58ch;margin:18px 0 0}
+.bpages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.bpages figure{margin:0}
+.bpages img{width:100%;height:auto;border:2px solid var(--wine);border-radius:18px;background:#fff}
+.bpages figcaption{font-weight:700;font-size:16px;line-height:1.35;margin-top:12px}
+.bget{background:var(--cream)}
+.bget h2 span{color:var(--mp)}
+.bget .duo{align-items:stretch}
+.bget .bcan{background:#fff}
+.bnote{margin-top:22px;background:var(--lp);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
+.bnote h3{font-size:clamp(22px,2vw,28px);margin-bottom:14px}
+.bnote p{font-size:18px;line-height:1.5;max-width:70ch;margin:0 0 12px}
+.bnote p:last-child{margin:0}
+.bfaq{background:#fff}
+.bqs{display:grid;gap:14px}
+.bend .pccard{background:var(--lilac)}
+.bend .pccard h2 span{color:var(--wine);opacity:1}
+.bend .pctx .bprice{margin:0 0 26px}
+.bend .pctx p.bsafe{font-size:13px;line-height:1.4;margin:16px 0 0;max-width:none}
+@media(max-width:700px){.bend .pctx p.bsafe{font-size:12px}}
+.bend .pcvis img.pc1{object-position:50% 50%}
+.bsee{background:#fff}
+.bsee .shead{text-align:center}
+.bsee .shead .sub{margin:18px auto 0}
+.bsee h2 span{color:var(--mp)}
+.bstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.bstrip figure{margin:0;background:var(--cream);border:2px solid var(--wine);border-radius:var(--r);overflow:hidden}
+.bstrip img{display:block;width:100%;height:auto;background:#fff}
+.bstrip figcaption{padding:14px 16px 16px;font-weight:800;font-size:15px;line-height:1.3;text-align:center}
+.bstrip figcaption small{display:block;font-weight:700;font-size:12px;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
+.bsee .bfoot{text-align:center;font-weight:700;font-size:16px;margin:22px 0 0}
+@media(max-width:1000px){.bstrip{grid-template-columns:repeat(2,minmax(0,1fr))}.chs{grid-template-columns:repeat(2,minmax(0,1fr))}.bpages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.bwhy .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.chs{grid-template-columns:minmax(0,1fr)}.bpages{gap:14px}.bpages figcaption{font-size:14px}}
+
+.bspon{background:var(--cream);padding-top:0}
+.spcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--wine);color:var(--cream);border-radius:var(--r);padding:clamp(28px,5vw,64px)}
+.spcard .tag{background:var(--sun);color:var(--wine)}
+.spcard h2 span{color:var(--sun)}
+.spcard p{font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:46ch;margin:20px 0 22px}
+.spcard .made{gap:14px;font-size:17px;line-height:1.45;margin:0 0 30px;max-width:54ch}
+.spcard .made svg{color:var(--sun)}
+.spcard .made b{color:var(--sun)}
+.cst.sp1{width:min(100%,340px);justify-self:center;--a:6deg;--p:.3s}
+@media(max-width:900px){.bspon{padding-top:18px}.spcard{grid-template-columns:minmax(0,1fr)}.cst.sp1{width:200px;justify-self:start}}
+</style>
+<main id="top">
+<section class="band phero bph">
+  <div class="wrap phw">
+    <div class="ptx">
+      <span class="tag">The Blueprint · Ebook · 82 pages</span>
+      <h1>Build your own AI influencers. <span>And the brand around them.</span></h1>
+      <p class="plead">The Blueprint is the method behind Maya &amp; Prime: how two AI characters became a show, a brand, a website and paid services.</p>
+      <p class="plead2">It is written as steps you can follow with characters of your own, from the first idea to your first posts.</p>
+      <div class="pbtns">
+        <a class="btn" href="https://contra.com/payment-link/ZUIKY7ly-the-blueprint-build-your-own-viral-ai-influencer-individual-license" target="_blank" rel="noopener"><span>Get the blueprint</span><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i></a>
+        <div class="bprice"><b>$19</b><s aria-label="Was $37">$37</s><div><span>One-time purchase</span></div></div>
+      </div>
+      <p class="bsafe"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Secure checkout via Contra · Visa · Mastercard · Amex</span></p>
+    </div>
+    <div class="pvis" aria-hidden="true">
+      <figure class="pv2"><img src="../img/bb_05.jpg" alt="" width="1100" height="619"></figure>
+      <figure class="pv3"><img src="../img/bb_08.jpg" alt="" width="1100" height="619"></figure>
+      <figure class="pv1"><img src="../img/blueprint_cover.jpg" alt="" width="720" height="960"></figure>
+      <img class="cst pv4" src="../img/hs_05_gift_box.webp" alt="" width="420" height="431">
+    </div>
+  </div>
+</section>
+
+<section class="band bwhy rt">
+  <div class="wrap">
+    <div>
+      <span class="tag">Why it exists</span>
+      <h2>The first picture is <span>the easy part.</span></h2>
+      <p class="sub">Anyone can make an AI character in a minute. The problems start with the second picture. The face changes. A new outfit turns your character into someone else. The video looks nothing like the photos. And when people do start to like what you make, there is nowhere to send them and nothing for them to buy.</p>
+      <p class="sub">The Blueprint covers everything after that first picture, in the order you build it: the idea, the characters, the clothes, the set, the video, the brand, the website, the money and the posting.</p>
+    </div>
+    <div class="bcan">
+      <h3>By the end, you will know how to:</h3>
+      <ul class="made">
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Plan your characters, your show and your business on one page, before you generate anything.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Choose a character whose looks suit the job your show gives them.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Keep a character's face the same in every picture, with reference sheets and a written guide for each one.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Build a wardrobe for your characters without losing who they are.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Build the room your show lives in, and test your characters in it before you make an episode.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Make short talking videos where the voice and the face stay the same from clip to clip.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Turn the feeling of your show into a logo, colours, type and stickers.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Put up a website you own, in your characters' voice, with a way for people to pay you.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Decide what to sell to the people your characters attract: prompts, your method, services for businesses and, later, products.</span></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Keep up five to seven posts a week, and read what your results are telling you.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band bsee rt">
+  <div class="wrap">
+    <div class="shead"><span class="tag">See what is inside</span><h2>A few real pages <span>from the book.</span></h2><p class="sub">Every step is shown with the two example characters, Vera and Toffee, so you can see the result before you make your own.</p></div>
+    <div class="bstrip">
+      <figure><img src="../img/bookpage_15.jpg" alt="A page from The Blueprint" width="600" height="776" loading="lazy"></figure>
+      <figure><img src="../img/bookpage_24.jpg" alt="A page from The Blueprint" width="600" height="776" loading="lazy"></figure>
+      <figure><img src="../img/bookpage_44.jpg" alt="A page from The Blueprint" width="600" height="776" loading="lazy"></figure>
+      <figure><img src="../img/bookpage_52.jpg" alt="A page from The Blueprint" width="600" height="776" loading="lazy"></figure>
+    </div>
+    <p class="bfoot">This is a real, finished book, not a stack of blog posts. 82 pages, professionally typeset.</p>
+  </div>
+</section>
+
+<section class="band bget rt">
+  <div class="wrap">
+    <div class="shead"><span class="tag">What you get</span><h2>One PDF. <span>Everything in it.</span></h2></div>
+    <div class="duo">
+      <div class="bcan">
+        <h3>Inside the book</h3>
+        <ul class="made">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>The Blueprint, an 82-page PDF.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>Ten chapters, plus Quick fixes, Level two and the templates.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>A full worked example with two characters, Vera and Toffee.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>9 worked prompts, word for word.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>16 templates with blanks to fill: twelve for pictures and video, and four for your AI assistant.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>A fourteen-day plan, day by day.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>A troubleshooting table for when a result goes wrong.</span></li>
+        </ul>
+      </div>
+      <div class="bcan">
+        <h3>It is for you if</h3>
+        <ul class="made">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>You are starting from nothing and want a clear order to work in.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>You have made AI pictures before, but your characters look different from one post to the next.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>You want your characters to become a brand people recognise, not a set of random pictures.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span>You want your characters to earn, through what you sell or the services you offer businesses.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pcta bend">
+  <div class="wrap">
+    <div class="pccard">
+      <div class="pctx">
+        <span class="tag">The Blueprint</span>
+        <h2>Ready to build <span>your own AI influencers?</span></h2>
+        <p>Get the guide, follow the steps and start with what you have.</p>
+        <div class="bprice"><b>$19</b><s aria-label="Was $37">$37</s><div><span>One-time purchase</span></div></div>
+        <a class="btn" href="https://contra.com/payment-link/ZUIKY7ly-the-blueprint-build-your-own-viral-ai-influencer-individual-license" target="_blank" rel="noopener"><span>Get the blueprint</span><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i></a>
+        <p class="bsafe"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Secure checkout via Contra · Visa · Mastercard · Amex</span></p>
+      </div>
+      <div class="pcvis" aria-hidden="true">
+        <img class="pc1" src="../img/blueprint_cover.jpg" alt="" width="720" height="960" loading="lazy">
+        <img class="pc2" src="../img/bb_05.jpg" alt="" width="1100" height="619" loading="lazy">
+        <img class="cst pc3" src="../img/hs_12_big_bow.webp" alt="" width="480" height="581" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band bspon rt" id="sponsor">
+  <div class="wrap">
+    <div class="spcard">
+      <div class="sptx">
+        <span class="tag">Buy it for others</span>
+        <h2>Give someone <span>a head start.</span></h2>
+        <p>Know someone who should be building their own AI influencer? Buy The Blueprint for them.</p>
+        <ul class="made">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span><b>For your team.</b> One licence for five people at your agency, studio or business.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1 C13 9 15 11 23 12 C15 13 13 15 12 23 C11 15 9 13 1 12 C9 11 11 9 12 1Z" fill="currentColor"/></svg><span><b>For your community.</b> Sponsor 25 copies for new creators. Hand them out yourself, or Maya &amp; Prime will send them as free gifts on your behalf.</span></li>
+        </ul>
+        <a class="btn" href="https://contra.com/payment-link/G0G9sjnK-the-blueprint-build-your-own-viral-ai-influencer-25-copy-gift-package" target="_blank" rel="noopener"><span>Buy for others</span><i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg></i></a>
+      </div>
+      <img class="cst sp1" src="../img/hs_05_gift_box.webp" alt="" width="420" height="431" loading="lazy" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<section class="band faq bfaq rt">
+  <div class="wrap">
+    <div class="qh"><span class="tag">Questions</span><h2>Before <span>you ask.</span></h2><p class="sub">The short answers about the book.</p><img class="cst c3" src="../img/hs_02_confessional.webp" alt="" width="420" height="552" aria-hidden="true"></div>
+    <div class="bqs">
+      <details><summary>What format is it?</summary><p>A PDF. You can read it on a phone, a tablet or a computer.</p></details>
+      <details><summary>How do I get it after I pay?</summary><p>The payment goes through Contra, and Contra emails you a link to download the book.</p></details>
+      <details><summary>Do I need any experience?</summary><p>No. The book starts with the idea and goes one step at a time. Every prompt is shown in full for the example characters before you write your own.</p></details>
+      <details><summary>Which tools does it use?</summary><p>The tools used to make Maya &amp; Prime: Higgsfield for pictures and video, an AI assistant such as Claude or ChatGPT for writing prompts, Pinterest for reference boards, CapCut for editing, Figma for the brand, and GitHub and Netlify for the website. The method works with other tools too.</p></details>
+      <details><summary>How much will the AI tools cost?</summary><p>It depends on the platform, the model, its current prices and how many attempts each result takes. The book does not ask for a big budget. Start with what you can afford, even if that is only a few short clips.</p></details>
+      <details><summary>Can I buy it for other people?</summary><p>Yes. You can buy one licence for five people on your team, or sponsor 25 copies for new creators in your community. Maya &amp; Prime can send the gift copies for you. See <a href="#sponsor">Buy it for others</a> above.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="../img/logo.png" alt="Maya 'n' Prime" loading="lazy"><p style="margin:18px 0 0"><a href="mailto:hello.mayaandprime@gmail.com">hello.mayaandprime@gmail.com</a></p><div class="soc" data-soc></div></div>
+    <ul><li><a href="./#work">Work</a></li><li><a href="blueprint.html">Blueprint</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="./#about">About</a></li></ul>
+    <ul><li><a href="./#process">Process</a></li><li><a href="contact.html#faq">Questions</a></li><li><a href="contact.html">Contact us</a></li></ul>
+  </div>
+  <div class="copy"><span>©2026 Maya 'n' Prime. Prime owns everything. Maya pays for it.</span><a href="#top">Back to the top</a></div>
+  <div class="marq fmarq" aria-hidden="true"><div class="mt" id="m3"></div></div>
+</footer>
+
+<script src="site.js?v=1"></script>
+</body>
+</html>
