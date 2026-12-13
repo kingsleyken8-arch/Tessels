@@ -284,7 +284,7 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
    on the moving layer, which Safari repaints in patches and leaves square marks behind */
 @media(max-width:900px){
   .nav{box-shadow:none!important}
-  .td-liq{filter:none!important;overflow:hidden;transform:translateZ(0)}
+  .td-liq{filter:none!important;overflow:visible;transform:translateZ(0)}
 }
 
 /* work grid: Load more stands out */
