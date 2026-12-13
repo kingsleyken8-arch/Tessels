@@ -172,10 +172,10 @@ footer::after{content:"Maya 'n' Prime.";display:block;font:500 clamp(72px,16.5vw
 .bcan{background:var(--card)!important;border:1px solid rgba(184,42,86,.2)!important}
 .bget{background:var(--butter)!important}
 .bwhy,.bsee,.bfaq,.bspon{background:var(--paper)!important}
-.spcard{background:#F4C3DD!important;color:var(--ink)!important}
-.spcard h2,.spcard p,.spcard .made{color:var(--ink)!important}
-.spcard .tag{background:none!important;color:var(--wine)!important}
-.spcard .made b,.spcard .made svg{color:var(--wine)!important}
+.spcard{background:#B82A56!important;color:#fff!important}
+.spcard h2,.spcard p,.spcard .made,.spcard li{color:#fff!important}
+.spcard .tag{background:none!important;color:#FFBFEA!important}
+.spcard .made b,.spcard .made svg,.spcard h2 span{color:#FFBFEA!important}
 .bprice b{font-family:var(--serif);font-weight:500;letter-spacing:-.04em}
 .made svg{color:var(--wine)}
 
@@ -195,8 +195,8 @@ footer::after{content:"Maya 'n' Prime.";display:block;font:500 clamp(72px,16.5vw
 .phero{padding-bottom:0}
 .phero+.offer{padding-top:clamp(56px,6vw,88px);margin-top:0}
 
-.spcard .btn{background:var(--wine)!important;color:#fff!important}
-.spcard .btn:hover{background:var(--ink)!important}
+.spcard .btn{background:#FFBFEA!important;color:var(--ink)!important}
+.spcard .btn:hover{background:#fff!important;color:var(--ink)!important}
 
 /* hero video */
 .htop{background:#2a1020!important}
