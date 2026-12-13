@@ -290,3 +290,4 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
 /* work grid: Load more stands out */
 .gmore .btn{background:var(--wine)!important;color:#fff!important;border-color:var(--wine)!important;min-height:52px;padding:0 44px}
 .gmore .btn:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.spcard h2 .hrt{display:inline-block;width:.95em;height:.95em;color:#FFBFEA;vertical-align:-.1em;margin-left:.16em;transform:rotate(12deg)}
