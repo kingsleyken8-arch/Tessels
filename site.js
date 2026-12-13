@@ -199,6 +199,8 @@ const P=[
 {"id": "ad-pmd", "t": "PMD", "c": "Ad Images", "tags": [], "tall": 1, "m": {"k": "img", "src": "img/ads/pmd_02.jpg", "pos": "50% 40%"}, "g": [["img/ads/pmd_02_1.jpg", "Feed ad 1 of 16"], ["img/ads/pmd_02_2.jpg", "Feed ad 2 of 16"], ["img/ads/pmd_02_3.jpg", "Feed ad 3 of 16"], ["img/ads/pmd_02_4.jpg", "Feed ad 4 of 16"], ["img/ads/pmd_03_1.jpg", "Feed ad 5 of 16"], ["img/ads/pmd_03_2.jpg", "Feed ad 6 of 16"], ["img/ads/pmd_03_3.jpg", "Feed ad 7 of 16"], ["img/ads/pmd_03_4.jpg", "Feed ad 8 of 16"], ["img/ads/pmd_05_1.jpg", "Feed ad 9 of 16"], ["img/ads/pmd_05_2.jpg", "Feed ad 10 of 16"], ["img/ads/pmd_05_3.jpg", "Feed ad 11 of 16"], ["img/ads/pmd_05_4.jpg", "Feed ad 12 of 16"], ["img/ads/pmd_06_1.jpg", "Feed ad 13 of 16"], ["img/ads/pmd_06_2.jpg", "Feed ad 14 of 16"], ["img/ads/pmd_06_3.jpg", "Feed ad 15 of 16"], ["img/ads/pmd_06_4.jpg", "Feed ad 16 of 16"], ["img/ads/pmd_01.jpg", "Story ads, set 1 of 3"], ["img/ads/pmd_04.jpg", "Story ads, set 2 of 3"], ["img/ads/pmd_07.jpg", "Story ads, set 3 of 3"], ["img/ads/pmd_00.jpg", "Campaign image"]], "rev": "Built to stop a thumb mid-scroll. It stopped mine.", "made": ["16 feed ads for Instagram and Facebook", "3 sets of Story ads in 9:16", "1 campaign image", "Designed to stop the scroll"], "w": "Made for PMD."},
 {"id": "ad-tapouts", "t": "Tapouts", "c": "Ad Images", "tags": [], "tall": 1, "m": {"k": "img", "src": "img/ads/tapouts_02.jpg", "pos": "50% 40%"}, "g": [["img/ads/tapouts_02_1.jpg", "Feed ad 1 of 24"], ["img/ads/tapouts_02_2.jpg", "Feed ad 2 of 24"], ["img/ads/tapouts_02_3.jpg", "Feed ad 3 of 24"], ["img/ads/tapouts_02_4.jpg", "Feed ad 4 of 24"], ["img/ads/tapouts_03_1.jpg", "Feed ad 5 of 24"], ["img/ads/tapouts_03_2.jpg", "Feed ad 6 of 24"], ["img/ads/tapouts_03_3.jpg", "Feed ad 7 of 24"], ["img/ads/tapouts_03_4.jpg", "Feed ad 8 of 24"], ["img/ads/tapouts_04_1.jpg", "Feed ad 9 of 24"], ["img/ads/tapouts_04_2.jpg", "Feed ad 10 of 24"], ["img/ads/tapouts_04_3.jpg", "Feed ad 11 of 24"], ["img/ads/tapouts_04_4.jpg", "Feed ad 12 of 24"], ["img/ads/tapouts_05_1.jpg", "Feed ad 13 of 24"], ["img/ads/tapouts_05_2.jpg", "Feed ad 14 of 24"], ["img/ads/tapouts_05_3.jpg", "Feed ad 15 of 24"], ["img/ads/tapouts_05_4.jpg", "Feed ad 16 of 24"], ["img/ads/tapouts_06_1.jpg", "Feed ad 17 of 24"], ["img/ads/tapouts_06_2.jpg", "Feed ad 18 of 24"], ["img/ads/tapouts_06_3.jpg", "Feed ad 19 of 24"], ["img/ads/tapouts_06_4.jpg", "Feed ad 20 of 24"], ["img/ads/tapouts_07_1.jpg", "Feed ad 21 of 24"], ["img/ads/tapouts_07_2.jpg", "Feed ad 22 of 24"], ["img/ads/tapouts_07_3.jpg", "Feed ad 23 of 24"], ["img/ads/tapouts_07_4.jpg", "Feed ad 24 of 24"], ["img/ads/tapouts_01.jpg", "Story ads, set"], ["img/ads/tapouts_00.jpg", "Campaign image"]], "rev": "Bold colours, bold claims. I respect the confidence.", "made": ["24 feed ads for Instagram and Facebook", "1 set of Story ads in 9:16", "1 campaign image", "Designed to stop the scroll"], "w": "Made for Tapouts."},
 ];
+/* hidden in this version: the "This Website" card */
+{const i=P.findIndex(p=>p.id==="this-website");if(i>-1)P.splice(i,1)}
 const CATS=["All","Website","AI Videos","Ad Images","Brand Identity"];
 const SHORT={"Website":"Website","AI Videos":"AI video","Brand Identity":"Brand identity","Ad Images":"Ad image","Prompts":"Prompt"};
 const PANEL={"Website":["--mp","--cream"],"AI Videos":["--violet","--cream"],"Brand Identity":["--sun","--wine"],"Ad Images":["--blue","--cream"],"Prompts":["--tang","--cream"]};
@@ -452,3 +454,56 @@ const loop=()=>{run=true;cx.clearRect(0,0,W,H);PT=PT.filter(p=>p.l>0);for(const 
 const add=(x,y)=>{for(let i=0;i<2;i++)PT.push({x:x+(Math.random()-.5)*10,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*1.4,vy:Math.random()*.6,s:Math.random()*5+3,r:Math.random()*3,vr:(Math.random()-.5)*.2,c:C[Math.random()*C.length|0],l:1});if(PT.length>260)PT.splice(0,PT.length-260);if(!run)loop()};
 if(!still)addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)<6)return;lx=e.clientX;ly=e.clientY;add(lx,ly)},{passive:true});
 }
+
+/* questions: open and close smoothly instead of snapping */
+(()=>{
+ const calm=matchMedia("(prefers-reduced-motion: reduce)");
+ const ease="cubic-bezier(.22,.8,.24,1)";
+ function run(d){
+  const s=d.querySelector("summary");if(!s)return;
+  const closing=d.open&&!d._closing;
+  if(d._a)d._a.cancel();if(d._f)d._f.cancel();
+  const from=d.getBoundingClientRect().height;
+  d.style.overflow="hidden";
+  let to;
+  if(closing){d._closing=true;to=s.getBoundingClientRect().height+(d.offsetHeight-d.clientHeight)}
+  else{d._closing=false;d.open=true;to=d.scrollHeight+(d.offsetHeight-d.clientHeight);}
+  const dur=Math.min(420,Math.max(240,Math.abs(to-from)*1.6));
+  d._a=d.animate({height:[from+"px",to+"px"]},{duration:dur,easing:ease});
+  const body=[...d.children].filter(x=>x!==s);
+  d._f=body.length?body[0].animate({opacity:closing?[1,0]:[0,1],transform:closing?["none","translateY(-4px)"]:["translateY(-4px)","none"]},{duration:closing?dur*.6:dur,easing:ease,fill:"both"}):null;
+  d.classList.toggle("is-closing",closing);
+  d._a.onfinish=()=>{if(closing)d.open=false;d.classList.remove("is-closing");d._closing=false;d.style.overflow="";d._a=null;if(d._f){d._f.cancel();d._f=null}};
+ }
+ document.addEventListener("click",e=>{
+  const s=e.target.closest("summary");if(!s)return;
+  const d=s.parentElement;if(!d||d.tagName!=="DETAILS"||calm.matches)return;
+  e.preventDefault();run(d);
+ });
+})();
+
+/* Blueprint page: open the sample pages full screen so they can be read */
+(()=>{
+ const figs=[...document.querySelectorAll(".bstrip figure")];if(!figs.length||document.getElementById("zoom"))return;
+ const list=figs.map(f=>{const im=f.querySelector("img"),n=(im.getAttribute("src").match(/bookpage_(\d+)/)||[])[1];return [n?"bookpage_"+n+"_lg.jpg":im.src,n?"Page "+n:"A page from The Blueprint"]});
+ const ar=d=>'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const zd=document.createElement("dialog");zd.id="zoom";zd.setAttribute("aria-label","A page from The Blueprint");
+ zd.innerHTML='<div class="zs"><img alt=""></div><div class="zbar"><button type="button" data-zg="-1" aria-label="Previous page">'+ar("M19 12H6M11.5 6l-6 6 6 6")+'</button><span class="zc"></span><button type="button" data-zg="1" aria-label="Next page">'+ar("M5 12h13M12.5 6l6 6-6 6")+'</button></div><button class="x" type="button" data-zx aria-label="Close">&times;</button>';
+ document.body.appendChild(zd);
+ const zs=zd.querySelector(".zs"),zim=zs.querySelector("img"),zc=zd.querySelector(".zc"),zb=zd.querySelectorAll("[data-zg]");let zi=0;
+ const show=i=>{zi=Math.max(0,Math.min(list.length-1,i));zs.classList.remove("big");zim.src=list[zi][0];zim.alt=list[zi][1]+" of The Blueprint";zc.textContent=list[zi][1]+"  ·  "+(zi+1)+" / "+list.length;zb[0].disabled=zi===0;zb[1].disabled=zi===list.length-1};
+ figs.forEach((f,i)=>{f.classList.add("zoomable");f.tabIndex=0;f.setAttribute("role","button");f.setAttribute("aria-label","Open "+list[i][1]+" full screen");
+  f.addEventListener("click",()=>{show(i);zd.showModal()});
+  f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i);zd.showModal()}})});
+ zd.addEventListener("click",e=>{if(e.target.closest("[data-zx]")){zd.close();return}
+  const b=e.target.closest("[data-zg]");if(b){show(zi+(+b.dataset.zg));return}
+  if(e.target===zim){const big=!zs.classList.contains("big");if(big){const r=zim.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;zs.classList.add("big");zs.scrollLeft=fx*zs.scrollWidth-zs.clientWidth/2;zs.scrollTop=fy*zs.scrollHeight-zs.clientHeight/2}else zs.classList.remove("big");return}
+  if(e.target===zs||e.target===zd)zd.close()});
+ zd.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(zi+1);if(e.key==="ArrowLeft")show(zi-1)});
+ let zt=null;zs.addEventListener("touchstart",e=>{zt=e.touches.length===1&&!zs.classList.contains("big")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+ zs.addEventListener("touchend",e=>{if(!zt||(window.visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-zt[0],dy=t.clientY-zt[1];zt=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(zi+(dx<0?1:-1))},{passive:true});
+ zd.addEventListener("close",()=>zim.removeAttribute("src"));
+})();
+
+/* footer year follows the calendar, so it moves to the new year on 1 January by itself */
+document.querySelectorAll(".yr").forEach(e=>{e.textContent=new Date().getFullYear()});
