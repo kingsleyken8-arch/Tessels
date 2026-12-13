@@ -266,3 +266,13 @@ footer ul a:hover,footer p a:hover,footer .copy a:hover{color:var(--ink)!importa
 
 /* desktop menu sits inside the top box, not across its edge */
 @media(min-width:901px){.nav{top:30px}}
+
+/* footer tags: each one its own colour */
+footer .fmarq .mt span:nth-child(8n+1){background:#FFBFEA!important;color:#141414!important}
+footer .fmarq .mt span:nth-child(8n+2){background:#B82A56!important;color:#fff!important}
+footer .fmarq .mt span:nth-child(8n+3){background:#FFFBF8!important;color:#B82A56!important}
+footer .fmarq .mt span:nth-child(8n+4){background:#F4B9A0!important;color:#141414!important}
+footer .fmarq .mt span:nth-child(8n+5){background:#8E1E45!important;color:#fff!important}
+footer .fmarq .mt span:nth-child(8n+6){background:#E7C6F2!important;color:#141414!important}
+footer .fmarq .mt span:nth-child(8n+7){background:#D63E74!important;color:#fff!important}
+footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#141414!important}
