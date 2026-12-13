@@ -218,3 +218,7 @@ footer::after{content:"Maya 'n' Prime.";display:block;font:500 clamp(72px,16.5vw
   .hblur{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px) saturate(1.1);z-index:0;pointer-events:none}
   .hvid{object-fit:contain;object-position:center;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 40vh),#000 calc(50% - 26vh),#000 calc(50% + 26vh),transparent calc(50% + 40vh));mask-image:linear-gradient(90deg,transparent calc(50% - 40vh),#000 calc(50% - 26vh),#000 calc(50% + 26vh),transparent calc(50% + 40vh))}
 }
+
+/* questions: the plus turns as the answer opens and closes */
+summary::after{transition:transform .35s cubic-bezier(.22,.8,.24,1)!important}
+details.is-closing summary::after{transform:none!important}
