@@ -52,16 +52,16 @@ p{font-family:var(--sans)}
 .nav nav a{color:var(--ink)}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--wine)}
 @media(min-width:901px){
-  /* desktop: the floating bar from the current site, with its own colours and font */
+  /* desktop: the floating bar from the current site, in the new colours and type */
   .navw{height:0;position:sticky;top:0;background:none}
-  .nav{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;justify-content:flex-start;gap:22px;padding:6px 6px 6px 18px;border-radius:28px;background:#FEF7EF;box-shadow:0 6px 24px rgba(91,0,41,.2)}
+  .nav{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;justify-content:flex-start;gap:22px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--paper);box-shadow:0 6px 24px rgba(184,42,86,.16)}
   .nav img{height:38px}
-  .nav nav{margin-left:0;display:flex;gap:20px;font:800 14px/1.5 Gabarito,"Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:0;text-transform:uppercase}
-  .nav nav a,.nav nav a:visited{color:#5B0029}
-  .nav nav a:hover{color:#9910F6}
-  .nav nav a[aria-current=page]{color:#9910F6;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-  .nav .cta{font:800 14px/1 Gabarito,"Arial Rounded MT Bold",Arial,sans-serif!important;letter-spacing:0;text-transform:uppercase;background:#FBBD2C;color:#5B0029;border:0;border-radius:28px;padding:0 20px;min-height:44px}
-  .nav .cta:hover{background:#5B0029;color:#FEF7EF}
+  .nav nav{margin-left:0;display:flex;gap:24px;font:500 12px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+  .nav nav a,.nav nav a:visited{color:var(--ink)}
+  .nav nav a:hover{color:var(--wine)}
+  .nav nav a[aria-current=page]{color:var(--wine);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+  .nav .cta{font:500 12px/1 var(--sans)!important;letter-spacing:.02em;text-transform:uppercase;background:var(--sun);color:var(--ink);border:0;border-radius:999px;padding:0 24px;min-height:44px}
+  .nav .cta:hover{background:var(--wine);color:#fff}
   html{scroll-padding-top:84px}
   .phero{padding-top:calc(clamp(56px,7vw,104px) + 64px)}
 }
@@ -87,6 +87,7 @@ p{font-family:var(--sans)}
 .mt span svg{width:13px;height:13px}
 .strip{display:none}
 @media(max-width:900px){
+  .nav .cta{padding:0 18px}
   #top{padding-top:76px}
   .htop{min-height:78svh;background:linear-gradient(rgba(10,4,8,.4),rgba(10,4,8,.4)),url(../img/v_prime.jpg) center/cover no-repeat}
   .htop::before{top:clamp(70px,14vh,120px)}
