@@ -66,11 +66,13 @@ const tear=(xe,cx,r,p,e)=>{const cy=RR,al=lerp(rad(J.al),Math.PI/2,p),ph=lerp(ra
 const size=()=>{if(!G)return;const live=open||S.o.x>.004||S.o.t>0,x0=-G.nl,w=G.vw,y0=-Math.min(30,G.nt),h=(live?H+G.Hp+60:90)-y0,k=x0+"|"+w+"|"+h+"|"+y0;
  if(liq._k===k)return;liq._k=k;liq.style.left=n2(x0)+"px";liq.style.top=n2(y0)+"px";liq.style.width=w+"px";liq.style.height=h+"px";liq.setAttribute("viewBox",n2(x0)+" "+n2(y0)+" "+w+" "+h)};
 const measure=()=>{if(!phone.matches){D.classList.remove("td-on");G=null;return}
+ /* a pinch zoom is not a new screen size: keep the shape where it is */
+ if(G&&window.visualViewport&&Math.abs(visualViewport.scale-1)>.01)return;
  /* on a very narrow screen the join gives way so the pill never has to shrink */
  const vw=D.clientWidth;gap=Math.max(8,Math.min(J.g,vw-300));D.style.setProperty("--tg",gap+"px");
  const W0=nav.offsetWidth;if(!W0)return;const Wc=Math.min(vw-24,430),a=Math.max(0,(Wc-W0-gap-2*RR)/2),nr=nav.getBoundingClientRect();
  nav.style.setProperty("--pl",-a+"px");nav.style.setProperty("--pw",Wc+"px");
- G={W0,cx:W0+gap+RR,a,Hp:inner.offsetHeight,nl:nr.left,nt:Math.max(0,nr.top),vw};D.classList.add("td-on");size();draw()};
+ G={W0,cx:W0+gap+RR,a,Hp:inner.offsetHeight,nl:nr.left-D.getBoundingClientRect().left,nt:Math.max(0,nr.top),vw};D.classList.add("td-on");size();draw()};
 const draw=()=>{if(!G)return;const {W0,cx,a,Hp}=G,o=S.o.x,e=S.e.x,i=S.i.x,st=nav.style;
  const dx=lerp(W0-RR,cx,i)-2.5*e,rd=RR*(1-.06*e),p=Math.max(cl(1-i*1.25),cl(o/.42)),q=Math.max(0,(o-.42)/.58);
  if(q>0)rect(bodyR,-a*q,0,cx+RR+2*a*q,H+Hp*q,RR);else rect(bodyR,0,0,W0,H,RR);
