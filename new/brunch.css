@@ -157,8 +157,6 @@ footer ul a{text-decoration:none;font-size:15px}
 footer ul a:hover{text-decoration:underline}
 footer .copy{font:400 13px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--wine)}
 footer .soc a{background:var(--card);color:var(--wine)}
-footer .fmarq{display:none}
-footer::after{content:"Maya 'n' Prime.";display:block;font:500 clamp(72px,16.5vw,250px)/.82 var(--serif);letter-spacing:-.06em;color:#F6C4E4;white-space:nowrap;text-align:center;margin:clamp(30px,5vw,60px) -2vw -.12em}
 .soc a,.soc.dk a{background:var(--lp);color:var(--wine)}
 .soc a:hover,.soc.dk a:hover{background:var(--sun);color:var(--ink)}
 
@@ -222,3 +220,19 @@ footer::after{content:"Maya 'n' Prime.";display:block;font:500 clamp(72px,16.5vw
 /* questions: the plus turns as the answer opens and closes */
 summary::after{transition:transform .35s cubic-bezier(.22,.8,.24,1)!important}
 details.is-closing summary::after{transform:none!important}
+
+/* hero buttons */
+.hbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(22px,3.4vh,34px)}
+.htop .btn.btn2{color:#fff;border-color:rgba(255,255,255,.85)}
+.htop .btn.btn2:hover{background:#fff;color:var(--ink);border-color:#fff}
+.htop{grid-template-rows:1fr!important}
+.hin{padding-bottom:clamp(48px,8vh,90px)}
+
+/* footer: the tag strip closes the page */
+footer .fmarq{display:block;margin-top:clamp(36px,5vw,56px);margin-bottom:clamp(24px,3vw,36px)}
+
+/* questions: no grey flash or ring when tapped or clicked */
+summary{-webkit-tap-highlight-color:transparent;box-shadow:none!important;background:none!important}
+summary:focus{outline:none}
+summary:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:6px}
+details,details:focus-within{box-shadow:none!important}
