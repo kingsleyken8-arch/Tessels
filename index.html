@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="site.css?v=20261213a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
 <link rel="stylesheet" href="brunch.css?v=28">
-<link rel="stylesheet" href="hero2.css?v=4">
+<link rel="stylesheet" href="hero2.css?v=6">
 </head>
 <body>
 <canvas id="spark" aria-hidden="true"></canvas>
@@ -31,50 +31,125 @@
       <div class="mh-txt">
         <h1>Big Work. <span>Small Boss.</span></h1>
         <p class="mh-lead">AI videos, virtual influencers, ad images, branding and websites, ready to launch in 48 hours. Every piece signed off by Prime.</p>
-        <div class="mh-btns"><a class="mh-btn" href="contact.html">Start a project</a><a class="mh-btn mh-btn2" href="#work" data-tab="All">View works</a></div>
+        <div class="mh-btns"><a class="mh-btn" href="blueprint.html">Buy Blueprint</a><a class="mh-btn mh-btn2" href="#work" data-tab="All">View works</a></div>
         <a class="mh-new" href="blueprint.html"><b>NEW</b>The Blueprint: build your own AI influencer &rarr;</a>
       </div>
-      <div class="mh-stage" aria-hidden="true">
+      <div class="mh-stage" aria-hidden="true" data-t="reel">
        <div class="mh-deck" id="mhdeck">
-        <div class="mh-phone cur"><div class="mh-screen"><span class="mh-island"></span>
+        <div class="mh-phone cur" data-t="reel" data-l="48.2K" data-c="1,204"><div class="mh-screen"><span class="mh-island"></span>
           <div class="mh-top"><span>Reels</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="4"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div>
           <div class="mh-reel">
-            <video src="hero_maya.mp4" poster="hero_maya.jpg" autoplay muted loop playsinline preload="auto" tabindex="-1"></video><div class="mh-shade"></div>
+            <video src="hero_maya.mp4" poster="hero_maya.jpg" muted loop playsinline preload="auto" tabindex="-1"></video><div class="mh-shade"></div>
             <div class="mh-burst"><span style="--x:-8px">&#10084;</span><span style="--x:10px;animation-delay:.8s">&#10084;</span><span style="--x:-14px;animation-delay:1.6s">&#10084;</span><span style="--x:6px;animation-delay:2.4s">&#10084;</span></div>
             <div class="mh-side">
-              <div class="mh-liked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>48.2K</div>
-              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>1,204</div>
-              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>3,918</div>
+              <div class="mh-liked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>48.2K</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>1,204</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>3,918</div>
               <div><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
-              <img class="mh-au" src="img/maya_face.jpg" alt="">
+              <img class="mh-au" src="img/maya_face.jpg" alt="" loading="lazy">
             </div>
-            <div class="mh-meta"><div class="mh-who"><img src="img/maya_face.jpg" alt="">maya.and.prime<i>Follow</i></div><p class="mh-cap">Tea at four. The boss insists.</p><div class="mh-music">&#9835; Original audio</div></div>
+            <div class="mh-meta"><div class="mh-who"><img src="img/maya_face.jpg" alt="" loading="lazy">maya.and.prime<i>Follow</i></div><p class="mh-cap">Tea at four. The boss insists.</p><div class="mh-music">&#9835; Original audio</div></div>
           </div>
         </div></div>
-        <div class="mh-phone nxt"><div class="mh-screen"><span class="mh-island"></span>
+        <div class="mh-phone nxt" data-t="post" data-l="21.6K" data-c="842"><div class="mh-screen mh-light"><span class="mh-island"></span>
+          <div class="mh-pbar"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><b>Posts</b><span></span></div>
+          <div class="mh-phead"><img src="img/hero/av_vera_toffee.jpg" alt="" loading="lazy"><div><b>vera.and.toffee</b><small>Sponsored</small></div><svg viewBox="0 0 24 24" fill="#141414"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+          <img class="mh-pimg" src="img/hero/hp_pmd2.jpg" alt="" loading="lazy">
+          <div class="mh-pact"><svg viewBox="0 0 24 24" fill="#FF3B5C" stroke="#FF3B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></div>
+          <p class="mh-plk">Liked by <b>maya.and.prime</b> and others</p>
+          <p class="mh-pcap"><b>vera.and.toffee</b> Ad images made by Maya &amp; Prime.</p>
+          <p class="mh-pmore">View all 842 comments</p>
+          <div class="mh-pnav"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg><img src="img/maya_face.jpg" alt="" loading="lazy"></div>
+        </div></div>
+        <div class="mh-phone nxt" data-t="web" data-l="" data-c=""><div class="mh-screen mh-light mh-webs"><span class="mh-island"></span>
+          <div class="mh-url"><svg viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10.5" width="12" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>spaceion.framer.ai</span></div>
+          <div class="mh-wv"><img src="img/hero/hw_spaceion.jpg" alt="" loading="lazy"></div>
+        </div></div>
+        <div class="mh-phone nxt" data-t="reel" data-l="63.1K" data-c="1,877"><div class="mh-screen"><span class="mh-island"></span>
           <div class="mh-top"><span>Reels</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="4"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div>
           <div class="mh-reel">
-            <video src="hero_prime.mp4" poster="hero_prime.jpg" autoplay muted loop playsinline preload="auto" tabindex="-1"></video><div class="mh-shade"></div>
+            <video src="vid/vitamins.mp4" poster="img/vp_vitamins.jpg" muted loop playsinline preload="none" tabindex="-1"></video><div class="mh-shade"></div>
             <div class="mh-burst"><span style="--x:-8px">&#10084;</span><span style="--x:10px;animation-delay:.8s">&#10084;</span><span style="--x:-14px;animation-delay:1.6s">&#10084;</span><span style="--x:6px;animation-delay:2.4s">&#10084;</span></div>
             <div class="mh-side">
-              <div class="mh-liked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>96.7K</div>
-              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>2,580</div>
-              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>7,402</div>
+              <div class="mh-liked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>63.1K</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>1,877</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>5,240</div>
               <div><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
-              <img class="mh-au" src="img/prime_head.webp" alt="">
+              <img class="mh-au" src="img/maya_face.jpg" alt="" loading="lazy">
             </div>
-            <div class="mh-meta"><div class="mh-who"><img src="img/prime_head.webp" alt="">maya.and.prime<i>Follow</i></div><p class="mh-cap">The boss has reviewed your brief.</p><div class="mh-music">&#9835; Original audio</div></div>
+            <div class="mh-meta"><div class="mh-who"><img src="img/maya_face.jpg" alt="" loading="lazy">maya.and.prime<i>Follow</i></div><p class="mh-cap">AI UGC ad for a vitamin brand.</p><div class="mh-music">&#9835; Original audio</div></div>
           </div>
+        </div></div>
+        <div class="mh-phone nxt" data-t="post" data-l="18.9K" data-c="611"><div class="mh-screen mh-light"><span class="mh-island"></span>
+          <div class="mh-pbar"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><b>Posts</b><span></span></div>
+          <div class="mh-phead"><img src="img/hero/av_vera_toffee.jpg" alt="" loading="lazy"><div><b>vera.and.toffee</b><small>Sponsored</small></div><svg viewBox="0 0 24 24" fill="#141414"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+          <img class="mh-pimg" src="img/hero/hp_supergut.jpg" alt="" loading="lazy">
+          <div class="mh-pact"><svg viewBox="0 0 24 24" fill="#FF3B5C" stroke="#FF3B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></div>
+          <p class="mh-plk">Liked by <b>maya.and.prime</b> and others</p>
+          <p class="mh-pcap"><b>vera.and.toffee</b> Ad images made by Maya &amp; Prime.</p>
+          <p class="mh-pmore">View all 611 comments</p>
+          <div class="mh-pnav"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg><img src="img/maya_face.jpg" alt="" loading="lazy"></div>
+        </div></div>
+        <div class="mh-phone nxt" data-t="web" data-l="" data-c=""><div class="mh-screen mh-light mh-webs"><span class="mh-island"></span>
+          <div class="mh-url"><svg viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10.5" width="12" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>regeancy.framer.website</span></div>
+          <div class="mh-wv"><img src="img/hero/hw_regency.jpg" alt="" loading="lazy"></div>
+        </div></div>
+        <div class="mh-phone nxt" data-t="reel" data-l="96.7K" data-c="2,580"><div class="mh-screen"><span class="mh-island"></span>
+          <div class="mh-top"><span>Reels</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="4"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div>
+          <div class="mh-reel">
+            <video src="hero_prime.mp4" poster="hero_prime.jpg" muted loop playsinline preload="none" tabindex="-1"></video><div class="mh-shade"></div>
+            <div class="mh-burst"><span style="--x:-8px">&#10084;</span><span style="--x:10px;animation-delay:.8s">&#10084;</span><span style="--x:-14px;animation-delay:1.6s">&#10084;</span><span style="--x:6px;animation-delay:2.4s">&#10084;</span></div>
+            <div class="mh-side">
+              <div class="mh-liked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>96.7K</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>2,580</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>7,402</div>
+              <div><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+              <img class="mh-au" src="img/prime_head.webp" alt="" loading="lazy">
+            </div>
+            <div class="mh-meta"><div class="mh-who"><img src="img/prime_head.webp" alt="" loading="lazy">maya.and.prime<i>Follow</i></div><p class="mh-cap">The boss has reviewed your brief.</p><div class="mh-music">&#9835; Original audio</div></div>
+          </div>
+        </div></div>
+        <div class="mh-phone nxt" data-t="reel" data-l="71.4K" data-c="2,103"><div class="mh-screen"><span class="mh-island"></span>
+          <div class="mh-top"><span>Reels</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="4"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div>
+          <div class="mh-reel">
+            <video src="vid/protein.mp4" poster="img/vp_protein.jpg" muted loop playsinline preload="none" tabindex="-1"></video><div class="mh-shade"></div>
+            <div class="mh-burst"><span style="--x:-8px">&#10084;</span><span style="--x:10px;animation-delay:.8s">&#10084;</span><span style="--x:-14px;animation-delay:1.6s">&#10084;</span><span style="--x:6px;animation-delay:2.4s">&#10084;</span></div>
+            <div class="mh-side">
+              <div class="mh-liked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>71.4K</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>2,103</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>6,015</div>
+              <div><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+              <img class="mh-au" src="img/maya_face.jpg" alt="" loading="lazy">
+            </div>
+            <div class="mh-meta"><div class="mh-who"><img src="img/maya_face.jpg" alt="" loading="lazy">maya.and.prime<i>Follow</i></div><p class="mh-cap">AI UGC ad for a protein powder.</p><div class="mh-music">&#9835; Original audio</div></div>
+          </div>
+        </div></div>
+        <div class="mh-phone nxt" data-t="post" data-l="24.3K" data-c="958"><div class="mh-screen mh-light"><span class="mh-island"></span>
+          <div class="mh-pbar"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><b>Posts</b><span></span></div>
+          <div class="mh-phead"><img src="img/hero/av_vera_toffee.jpg" alt="" loading="lazy"><div><b>vera.and.toffee</b><small>Sponsored</small></div><svg viewBox="0 0 24 24" fill="#141414"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+          <img class="mh-pimg" src="img/hero/hp_solawave.jpg" alt="" loading="lazy">
+          <div class="mh-pact"><svg viewBox="0 0 24 24" fill="#FF3B5C" stroke="#FF3B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></div>
+          <p class="mh-plk">Liked by <b>maya.and.prime</b> and others</p>
+          <p class="mh-pcap"><b>vera.and.toffee</b> Ad images made by Maya &amp; Prime.</p>
+          <p class="mh-pmore">View all 958 comments</p>
+          <div class="mh-pnav"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg><img src="img/maya_face.jpg" alt="" loading="lazy"></div>
         </div></div>
        </div>
-       <div class="mh-dots" id="mhdots"><i class="on"></i><i></i></div>
-       <div class="mh-fl mh-f1"><div class="mh-chip"><svg viewBox="0 0 24 24"><path fill="#FF3B5C" d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span id="mhcl">48.2K</span> likes</div></div>
-       <div class="mh-fl mh-f2"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg></div></div>
-       <div class="mh-fl mh-f3"><div class="mh-cm"><img src="img/prime_head.webp" alt=""><div><b>prime</b>Approved. Next.</div></div></div>
-       <div class="mh-fl mh-f6"><div class="mh-bub"><svg viewBox="0 0 24 24"><path fill="#FF3B5C" d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></div></div>
-       <div class="mh-fl mh-f7"><div class="mh-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span id="mhcc">1,204</span> comments</div></div>
-       <div class="mh-fl mh-f8"><div class="mh-bub"><svg viewBox="0 0 24 24"><path fill="#FF3B5C" d="M12 2.5a1.5 1.5 0 0 1 1.5 1.5v.6A6.5 6.5 0 0 1 18.5 11v5l1.8 2.3a.8.8 0 0 1-.6 1.2H4.3a.8.8 0 0 1-.6-1.2L5.5 16v-5a6.5 6.5 0 0 1 5-6.4V4A1.5 1.5 0 0 1 12 2.5z"/><path fill="#FF3B5C" d="M9.6 20.8h4.8a2.4 2.4 0 0 1-4.8 0z"/></svg><i class="mh-dot"></i></div></div>
-       <div class="mh-fl mh-f9"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div></div>
+       <div class="mh-dots" id="mhdots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+       <div class="mh-fl mh-f1 mh-eng"><div class="mh-chip"><svg viewBox="0 0 24 24"><path fill="#FF3B5C" d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span id="mhcl">48.2K</span> likes</div></div>
+       <div class="mh-fl mh-f2 mh-eng"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg></div></div>
+       <div class="mh-fl mh-f3 mh-eng"><div class="mh-cm"><img src="img/prime_head.webp" alt=""><div><b>prime</b>Approved. Next.</div></div></div>
+       <div class="mh-fl mh-f6 mh-eng"><div class="mh-bub"><svg viewBox="0 0 24 24"><path fill="#FF3B5C" d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 4 4.5 7.4 4.5c2 0 3.6 1.2 4.6 2.8 1-1.6 2.6-2.8 4.6-2.8 3.4 0 5.7 3.4 4.6 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></div></div>
+       <div class="mh-fl mh-f7 mh-eng"><div class="mh-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span id="mhcc">1,204</span> comments</div></div>
+       <div class="mh-fl mh-f8 mh-eng"><div class="mh-bub"><svg viewBox="0 0 24 24"><path fill="#FF3B5C" d="M12 2.5a1.5 1.5 0 0 1 1.5 1.5v.6A6.5 6.5 0 0 1 18.5 11v5l1.8 2.3a.8.8 0 0 1-.6 1.2H4.3a.8.8 0 0 1-.6-1.2L5.5 16v-5a6.5 6.5 0 0 1 5-6.4V4A1.5 1.5 0 0 1 12 2.5z"/><path fill="#FF3B5C" d="M9.6 20.8h4.8a2.4 2.4 0 0 1-4.8 0z"/></svg><i class="mh-dot"></i></div></div>
+       <div class="mh-fl mh-f9 mh-eng"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div></div>
+       <div class="mh-fl mh-f1 mh-web"><div class="mh-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Sales up</div></div>
+       <div class="mh-fl mh-f2 mh-web"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div></div>
+       <div class="mh-fl mh-f3 mh-web"><div class="mh-cm"><span class="mh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2.2l2.1 10.5h10.4l2.1-7.5H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span><div><b>New order</b>Just now</div></div></div>
+       <div class="mh-fl mh-f6 mh-web"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2.2l2.1 10.5h10.4l2.1-7.5H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></div></div>
+       <div class="mh-fl mh-f7 mh-web"><div class="mh-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>More sign-ups</div></div>
+       <div class="mh-fl mh-f8 mh-web"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></div></div>
+       <div class="mh-fl mh-f9 mh-web"><div class="mh-bub"><svg viewBox="0 0 24 24" fill="none" stroke="#B82A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2.2l2.1 10.5h10.4l2.1-7.5H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></div></div>
       </div>
     </div>
   </div>
@@ -208,5 +283,5 @@
 </dialog>
 
 <script src="site.js?v=9"></script>
-<script src="hero2.js?v=4"></script>
+<script src="hero2.js?v=5"></script>
 </body></html>
