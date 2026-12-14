@@ -4,7 +4,7 @@ const P=[...deck.querySelectorAll('.mh-phone')],dots=[...document.querySelectorA
 let idx=0,timer;
 let vh0=0,vw0=0;
 function fitPhone(){/* phones: the whole hero, scalloped edge included, fits the space the browser leaves */
- if(innerWidth!==vw0){vw0=innerWidth;vh0=innerHeight;}else vh0=Math.min(vh0,innerHeight);
+ if(innerWidth!==vw0){vw0=innerWidth;vh0=innerHeight;}else if(innerHeight>vh0&&scrollY<=2)vh0=innerHeight;/* Safari shows a taller bar while loading: grow back once it shrinks, only at the top so nothing jumps mid-scroll */
  const H=document.documentElement,box=document.querySelector('#top .mh'),inn=document.querySelector('.mh-in'),txt=document.querySelector('.mh-txt');if(!box||!inn||!txt)return;
  H.classList.toggle('mh-s',vh0<760);
  const top=box.getBoundingClientRect().top+scrollY,mhh=Math.max(420,vh0-top-10);R.setProperty('--mhh',mhh+'px');
@@ -14,22 +14,23 @@ function fit(){if(innerWidth<=700){fitPhone();return;}document.documentElement.c
  const st=document.querySelector('.mh-stage'),tb=document.getElementById('tabs');if(!st||!tb)return;
  for(let i=0;i<3;i++){const a=st.getBoundingClientRect(),t=tb.getBoundingClientRect();if(!t.height)return;
   const over=t.bottom+scrollY+10-innerHeight,k=Math.max(.35,Math.min(1,(a.height-over)/620));R.setProperty('--k',k.toFixed(3));}}
-fit();addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+fit();addEventListener('load',()=>{fit();setTimeout(fit,400);setTimeout(fit,1200);});addEventListener('resize',fit);addEventListener('pageshow',fit);addEventListener('scroll',()=>{if(scrollY<=2&&innerWidth<=700&&innerHeight>vh0)fit();},{passive:true});if(document.fonts)document.fonts.ready.then(fit);
 const N=P.length,stage=document.querySelector('.mh-stage'),cl=document.getElementById('mhcl'),cc=document.getElementById('mhcc');
 function vid(i){return P[i].querySelector('video');}
 function warm(i){const v=vid(i);if(v&&v.preload!=='auto'){v.preload='auto';try{v.load();}catch(e){}}}
 function play(i){const v=vid(i);if(!v)return;warm(i);try{v.currentTime=0;const p=v.play();if(p)p.catch(()=>{});}catch(e){}}
+function place(){P.forEach((p,i)=>{let d=((i-idx)%N+N)%N;if(d>N/2)d-=N;const v=String(Math.max(-2,Math.min(2,d)));if(p.dataset.p!==v)p.dataset.p=v;});}/* desktop: previous and next phones sit either side */
 function go(dir){const n=(idx+dir+N)%N,cur=P[idx],nx=P[n],old=idx;
  nx.style.transition='none';nx.className='mh-phone '+(dir>0?'nxt':'prv');void nx.offsetWidth;nx.style.transition='';
  cur.className='mh-phone '+(dir>0?'prv':'nxt');nx.className='mh-phone cur';
  play(n);setTimeout(()=>{const v=vid(old);if(v&&old!==idx)v.pause();},1200);
- idx=n;dots.forEach((d,k)=>d.classList.toggle('on',k===idx));
+ idx=n;dots.forEach((d,k)=>d.classList.toggle('on',k===idx));place();
  const t=nx.dataset.t;stage.dataset.t=t;
  document.querySelectorAll('.mh-fl').forEach((f,i)=>{f.classList.remove('pop');void f.offsetWidth;setTimeout(()=>{f.classList.add('pop');setTimeout(()=>f.classList.remove('pop'),750);},120+(i%7)*70);});
  if(nx.dataset.l)setTimeout(()=>{cl.textContent=nx.dataset.l;cc.textContent=nx.dataset.c;},350);
  warm((n+1)%N);
  clearTimeout(timer);timer=setTimeout(()=>go(1),t==='post'?3500:6500);}/* posts rest 2.5s once they have slid in (about 1s) */
-play(0);timer=setTimeout(()=>go(1),6500);warm(1);
+place();play(0);timer=setTimeout(()=>go(1),6500);warm(1);
 let x0=null;stage.addEventListener('dragstart',e=>e.preventDefault());stage.addEventListener('pointerdown',e=>{x0=e.clientX;});stage.addEventListener('pointercancel',()=>{x0=null;});
 addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1);});
 })();

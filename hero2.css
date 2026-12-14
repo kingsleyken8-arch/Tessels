@@ -160,3 +160,20 @@
  .mh-in{padding-top:118px}
  .mh-s .mh-in{padding-top:104px}
 }
+/* heading: "We Create." in Playfair Display italic over a light purple bar (desktop and phones) */
+.mh h1 span em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.02em;padding:0 .06em;background:linear-gradient(#D7C6FA,#D7C6FA) no-repeat 0 86%/100% .26em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* desktops only (wide screen and a mouse): previous and next phones, smaller, slanting out, with a gap */
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){
+ .mh-stage{translate:-48px 0}
+ .mh-deck{perspective:1600px}
+ .mh-phone[data-p]{transform-origin:50% 50%}
+ .mh-phone[data-p="0"]{transform:none!important;opacity:1!important;filter:none!important;z-index:3!important}
+ .mh-phone[data-p="1"]{transform:translateX(90%) scale(.62) rotateY(24deg)!important;opacity:1!important;filter:brightness(.94) saturate(.92)!important;z-index:2!important}
+ .mh-phone[data-p="-1"]{transform:translateX(-90%) scale(.62) rotateY(-24deg)!important;opacity:1!important;filter:brightness(.94) saturate(.92)!important;z-index:2!important}
+ .mh-phone[data-p="2"]{transform:translateX(150%) scale(.5) rotateY(32deg)!important;opacity:0!important;z-index:1!important}
+ .mh-phone[data-p="-2"]{transform:translateX(-150%) scale(.5) rotateY(-32deg)!important;opacity:0!important;z-index:1!important}
+ .mh-phone[data-p="1"],.mh-phone[data-p="-1"]{box-shadow:0 26px 44px rgba(142,30,69,.16),0 0 0 2px #2a2a2a inset}
+}
+/* small laptops and tablets in landscape: keep each heading line whole */
+@media (min-width:901px) and (max-width:1199px){.mh h1{font-size:min(clamp(64px,10.5vh,96px),6.2vw)}}
+@media (min-width:901px) and (max-width:999px){.mh h1{font-size:min(clamp(64px,10.5vh,96px),5.4vw)}}
