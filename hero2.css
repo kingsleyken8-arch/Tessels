@@ -56,7 +56,7 @@
 .mh-chip svg{width:20px;height:20px}
 .mh-bub{position:relative;width:52px;height:52px;border-radius:50%;background:#FFFBF8;display:grid;place-items:center;box-shadow:0 12px 26px rgba(142,30,69,.16)}
 .mh-bub svg{width:26px;height:26px}
-.mh-dot{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%;background:#FF3B5C;border:2px solid #FFFBF8}
+.mh-dot{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%;background:#B82A56;border:2px solid #FFFBF8}
 .mh-cm{width:max-content;max-width:210px;background:#FFFBF8;border-radius:16px 16px 16px 4px;padding:10px 13px;font:400 13px/1.35 "DM Sans",sans-serif;color:#141414;box-shadow:0 12px 26px rgba(142,30,69,.16);display:flex;gap:9px;align-items:flex-start}
 .mh-cm img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
 .mh-cm b{display:block;font-size:12px}
@@ -69,7 +69,8 @@
 
 @media (max-width:700px){
  #top .mh{border-radius:24px 24px 0 0}
- .mh-in{grid-template-columns:1fr;padding:34px 24px 60px;gap:32px;text-align:center}
+ #top .mh{min-height:90vh;min-height:90svh;display:flex;flex-direction:column}
+ .mh-in{flex:1;align-content:center;grid-template-columns:1fr;padding:64px 24px 72px;gap:36px;text-align:center}
  .mh-new{display:none}
  .mh h1{font-size:48px;margin:0 0 18px}
  .mh-lead{font-size:15px;line-height:1.55;margin:0 auto 24px;max-width:32ch}
@@ -93,7 +94,7 @@
 @media (max-width:700px) and (max-height:740px){
  .mh h1{font-size:40px;margin-bottom:14px}
  .mh-lead{font-size:14px;margin-bottom:18px}
- .mh-in{padding-top:20px;padding-bottom:50px;gap:18px}
+ .mh-in{padding-top:44px;padding-bottom:64px;gap:26px}
  .mh-btn{padding:12px 18px}
  #top .hbot{padding-top:14px}
 }

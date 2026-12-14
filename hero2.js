@@ -2,7 +2,8 @@
 const deck=document.getElementById('mhdeck');if(!deck)return;
 const P=[...deck.querySelectorAll('.mh-phone')],dots=[...document.querySelectorAll('#mhdots i')],R=document.documentElement.style;
 const C=[['48.2K','1,204'],['96.7K','2,580']];let idx=0,timer;
-function fit(){const st=document.querySelector('.mh-stage'),tb=document.getElementById('tabs');if(!st||!tb)return;
+function fit(){if(innerWidth<=700){R.setProperty('--k',Math.max(.5,Math.min(.72,innerWidth*.5/300)).toFixed(3));return;}
+ const st=document.querySelector('.mh-stage'),tb=document.getElementById('tabs');if(!st||!tb)return;
  for(let i=0;i<3;i++){const a=st.getBoundingClientRect(),t=tb.getBoundingClientRect();if(!t.height)return;
   const over=t.bottom+scrollY+10-innerHeight,k=Math.max(.35,Math.min(1,(a.height-over)/620));R.setProperty('--k',k.toFixed(3));}}
 fit();addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
