@@ -101,7 +101,7 @@
 
 @media (max-width:700px){
  #top .mh{min-height:var(--mhh,0px);display:flex;flex-direction:column}
- .mh-in{flex:1;align-content:center;grid-template-columns:1fr;padding:56px 24px 60px;gap:30px;text-align:center}
+ .mh-in{flex:1;align-content:center;grid-template-columns:1fr;padding:56px 24px 18px;gap:22px;text-align:center}
  .mh-new{display:none}
  .mh h1{font-size:48px;margin:0 0 18px}
  .mh-lead{font-size:15px;line-height:1.55;margin:0 auto 24px;max-width:32ch}
@@ -125,7 +125,7 @@
 @media (max-width:700px){
  .mh-s .mh h1{font-size:40px;margin-bottom:12px}
  .mh-s .mh-lead{font-size:14px;line-height:1.5;margin-bottom:16px;max-width:36ch}
- .mh-s .mh-in{padding-top:40px;padding-bottom:52px;gap:22px}
+ .mh-s .mh-in{padding-top:40px;padding-bottom:16px;gap:16px}
  .mh-s .mh-btn{padding:12px 18px}
  .mh-s #top .hbot{padding-top:14px}
 }
