@@ -1,7 +1,7 @@
 /* New home hero: pastel card, text left, two reel phones that swap. Replaces the old .htop block. */
-#top .mh{position:relative;border-radius:24px 24px 0 0;overflow:hidden;color:#141414;text-align:left;
+#top .mh{position:relative;border-radius:24px;overflow:hidden;color:#141414;text-align:left;
  background:radial-gradient(60% 70% at 80% 35%,#F8E4F4 0%,rgba(248,228,244,0) 70%),radial-gradient(50% 60% at 10% 90%,#F9E8DE 0%,rgba(249,232,222,0) 70%),#FDE3F2}
-#top .mh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;z-index:7;pointer-events:none;background:radial-gradient(28px 22px at 28px 100%,var(--paper,#FAF4EF) 96%,transparent 100%) 0 0/56px 44px repeat-x}
+#top .mh::after{content:none}
 .mh-in{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:72px;padding:clamp(96px,15vh,140px) 96px clamp(52px,8vh,84px) 112px}
 .mh h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(64px,10.5vh,96px);line-height:.92;letter-spacing:-.03em;margin:0 0 clamp(22px,3.8vh,34px);color:#141414;text-transform:none;text-wrap:initial}
 .mh h1 span{display:block;color:#B82A56!important}
@@ -100,7 +100,6 @@
 
 
 @media (max-width:700px){
- #top .mh{border-radius:24px 24px 0 0}
  #top .mh{min-height:var(--mhh,0px);display:flex;flex-direction:column}
  .mh-in{flex:1;align-content:center;grid-template-columns:1fr;padding:56px 24px 60px;gap:30px;text-align:center}
  .mh-new{display:none}
