@@ -19,20 +19,23 @@ const N=P.length,stage=document.querySelector('.mh-stage'),cl=document.getElemen
 function vid(i){return P[i].querySelector('video');}
 function warm(i){const v=vid(i);if(v&&v.preload!=='auto'){v.preload='auto';try{v.load();}catch(e){}}}
 function play(i){const v=vid(i);if(!v)return;warm(i);try{v.currentTime=0;const p=v.play();if(p)p.catch(()=>{});}catch(e){}}
+let fA,fB;const FL=[...document.querySelectorAll('.mh-fl')];
+function cards(t,nx){clearTimeout(fA);clearTimeout(fB);FL.forEach(f=>{f.firstElementChild.style.transitionDelay='0s';});stage.classList.add('mh-out');
+ fA=setTimeout(()=>{stage.dataset.t=t;if(nx.dataset.l){cl.textContent=nx.dataset.l;cc.textContent=nx.dataset.c;}},260);
+ fB=setTimeout(()=>{let k=0;FL.forEach(f=>{if(getComputedStyle(f).visibility!=='hidden'&&getComputedStyle(f).display!=='none')f.firstElementChild.style.transitionDelay=(k++*90)+'ms';});stage.classList.remove('mh-out');},680);}
 function place(){P.forEach((p,i)=>{let d=((i-idx)%N+N)%N;if(d>N/2)d-=N;const v=String(Math.max(-2,Math.min(2,d)));if(p.dataset.p!==v)p.dataset.p=v;});}/* desktop: previous and next phones sit either side */
 function go(dir){const n=(idx+dir+N)%N,cur=P[idx],nx=P[n],old=idx;
  nx.style.transition='none';nx.className='mh-phone '+(dir>0?'nxt':'prv');void nx.offsetWidth;nx.style.transition='';
  cur.className='mh-phone '+(dir>0?'prv':'nxt');nx.className='mh-phone cur';
  play(n);setTimeout(()=>{const v=vid(old);if(v&&old!==idx)v.pause();},1200);
  idx=n;dots.forEach((d,k)=>d.classList.toggle('on',k===idx));place();
- const t=nx.dataset.t;stage.dataset.t=t;
- document.querySelectorAll('.mh-fl').forEach((f,i)=>{f.classList.remove('pop');void f.offsetWidth;setTimeout(()=>{f.classList.add('pop');setTimeout(()=>f.classList.remove('pop'),750);},120+(i%7)*70);});
- if(nx.dataset.l)setTimeout(()=>{cl.textContent=nx.dataset.l;cc.textContent=nx.dataset.c;},350);
+ const t=nx.dataset.t;cards(t,nx);
  warm((n+1)%N);
  clearTimeout(timer);timer=setTimeout(()=>go(1),t==='post'?3500:6500);}/* posts rest 2.5s once they have slid in (about 1s) */
 place();play(0);timer=setTimeout(()=>go(1),6500);warm(1);
-let x0=null;stage.addEventListener('dragstart',e=>e.preventDefault());stage.addEventListener('pointerdown',e=>{x0=e.clientX;});stage.addEventListener('pointercancel',()=>{x0=null;});
-addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1);});
+deck.addEventListener('click',e=>{if(moved)return;const ph=e.target.closest('.mh-phone');if(!ph)return;if(ph.dataset.p==='1')go(1);else if(ph.dataset.p==='-1')go(-1);});
+let x0=null;stage.addEventListener('dragstart',e=>e.preventDefault());let moved=false;stage.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;});stage.addEventListener('pointercancel',()=>{x0=null;});
+addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;moved=Math.abs(dx)>6;if(Math.abs(dx)>40)go(dx<0?1:-1);});
 })();
 /* Phones: hide the menu while the filter bar is stuck to the top of the Work section */
 (function(){

@@ -177,3 +177,12 @@
 /* small laptops and tablets in landscape: keep each heading line whole */
 @media (min-width:901px) and (max-width:1199px){.mh h1{font-size:min(clamp(64px,10.5vh,96px),6.2vw)}}
 @media (min-width:901px) and (max-width:999px){.mh h1{font-size:min(clamp(64px,10.5vh,96px),5.4vw)}}
+/* floating cards close as a slide leaves and open one by one when the next one lands */
+.mh-fl>*{transition:opacity .32s ease,transform .5s cubic-bezier(.3,1.45,.5,1)}
+.mh-stage.mh-out .mh-fl>*{opacity:0;transform:scale(.55) translateY(10px);transition:opacity .18s ease,transform .22s ease}
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){
+ /* side phones step back so the main one leads, and they can be clicked */
+ .mh-phone[data-p="1"],.mh-phone[data-p="-1"]{opacity:.5!important;pointer-events:auto!important;cursor:pointer;transition:transform 1.1s cubic-bezier(.22,1,.36,1),opacity .4s ease,filter .4s ease}
+ .mh-phone[data-p="1"]:hover,.mh-phone[data-p="-1"]:hover{opacity:.85!important;filter:none!important}
+}
+@media (prefers-reduced-motion:reduce){.mh-fl>*{transition:opacity .2s ease}.mh-stage.mh-out .mh-fl>*{transform:none}}
