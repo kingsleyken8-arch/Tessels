@@ -193,7 +193,7 @@
 /* phones: arrows on the reel for the first 3 seconds, so visitors know there is more either side */
 .mh-arr{display:none}
 @media (max-width:700px){
- .mh-arr{display:grid;place-items:center;position:absolute;z-index:7;top:50%;width:34px;height:34px;margin-top:-17px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,20,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(20,20,20,.12);opacity:0;pointer-events:none;transition:opacity .45s ease;-webkit-tap-highlight-color:transparent}
+ .mh-arr{display:grid;place-items:center;position:absolute;z-index:7;top:50%;width:34px;height:34px;margin-top:-17px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,20,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:none;opacity:0;pointer-events:none;transition:opacity .45s ease;-webkit-tap-highlight-color:transparent}
  .mh-arr svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
  .mh-arr{--ag:clamp(44px,calc((100vw - 300px * var(--k,1)) / 2 - 58px),76px)}
  .mh-arr-l{right:calc(100% + var(--ag))}.mh-arr-r{left:calc(100% + var(--ag))}
