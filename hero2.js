@@ -32,6 +32,10 @@ function go(dir){const n=(idx+dir+N)%N,cur=P[idx],nx=P[n],old=idx;
  const t=nx.dataset.t;cards(t,nx);
  warm((n+1)%N);
  clearTimeout(timer);timer=setTimeout(()=>go(1),t==='post'?3500:6500);}/* posts rest 2.5s once they have slid in (about 1s) */
+/* phones: show the arrows for 3 seconds when the page opens */
+const AL=stage.querySelector('.mh-arr-l'),AR=stage.querySelector('.mh-arr-r');let hA,hB;
+function hint(){if(!AL||innerWidth>700)return;clearTimeout(hA);clearTimeout(hB);stage.classList.remove('mh-hint');hA=setTimeout(()=>stage.classList.add('mh-hint'),500);hB=setTimeout(()=>stage.classList.remove('mh-hint'),3500);}
+if(AL){AL.addEventListener('click',()=>go(-1));AR.addEventListener('click',()=>go(1));hint();addEventListener('pageshow',e=>{if(e.persisted)hint();});}
 place();play(0);timer=setTimeout(()=>go(1),6500);warm(1);
 deck.addEventListener('click',e=>{if(moved)return;const ph=e.target.closest('.mh-phone');if(!ph)return;if(ph.dataset.p==='1')go(1);else if(ph.dataset.p==='-1')go(-1);});
 /* trackpad: a sideways two-finger swipe moves one slide per gesture */
