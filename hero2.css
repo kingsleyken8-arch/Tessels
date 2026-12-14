@@ -186,3 +186,7 @@
  .mh-phone[data-p="1"]:hover,.mh-phone[data-p="-1"]:hover{opacity:.85!important;filter:none!important}
 }
 @media (prefers-reduced-motion:reduce){.mh-fl>*{transition:opacity .2s ease}.mh-stage.mh-out .mh-fl>*{transform:none}}
+/* phones: "We Create." in the same font and size as "You Imagine.", in italics with tighter letters */
+@media (max-width:700px){.mh h1 span em{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.055em}}
+/* desktops: the swipe area covers the side phones, for trackpad and mouse */
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){.mh-stage::before{inset:-20px calc(-225px * var(--k,1))}}

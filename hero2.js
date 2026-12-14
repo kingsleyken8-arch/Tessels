@@ -34,6 +34,10 @@ function go(dir){const n=(idx+dir+N)%N,cur=P[idx],nx=P[n],old=idx;
  clearTimeout(timer);timer=setTimeout(()=>go(1),t==='post'?3500:6500);}/* posts rest 2.5s once they have slid in (about 1s) */
 place();play(0);timer=setTimeout(()=>go(1),6500);warm(1);
 deck.addEventListener('click',e=>{if(moved)return;const ph=e.target.closest('.mh-phone');if(!ph)return;if(ph.dataset.p==='1')go(1);else if(ph.dataset.p==='-1')go(-1);});
+/* trackpad: a sideways two-finger swipe moves one slide per gesture */
+let wAcc=0,wLast=0,wLock=0;stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const now=performance.now();
+ if(now<wLock){wLock=Math.max(wLock,now+220);wLast=now;return;}if(now-wLast>300)wAcc=0;wLast=now;wAcc+=e.deltaX;
+ if(Math.abs(wAcc)>45){go(wAcc>0?1:-1);wAcc=0;wLock=now+650;}},{passive:false});
 let x0=null;stage.addEventListener('dragstart',e=>e.preventDefault());let moved=false;stage.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;});stage.addEventListener('pointercancel',()=>{x0=null;});
 addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;moved=Math.abs(dx)>6;if(Math.abs(dx)>40)go(dx<0?1:-1);});
 })();
