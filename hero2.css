@@ -103,7 +103,7 @@
  #top .mh{min-height:var(--mhh,0px);display:flex;flex-direction:column}
  .mh-in{flex:1;align-content:center;grid-template-columns:1fr;padding:56px 24px 18px;gap:22px;text-align:center}
  .mh-new{display:none}
- .mh h1{font-size:min(48px,calc((100vw - 80px)*.1515));margin:0 0 18px}
+ .mh h1{font-size:min(48px,calc((100vw - 80px)*.168));margin:0 0 18px}
  .mh-lead{font-size:15px;line-height:1.55;margin:0 auto 24px;max-width:32ch}
  .mh-btns{justify-content:center}
  .mh-btn{padding:15px 20px;font-size:12.5px}
@@ -123,7 +123,7 @@
  #top .hbot{padding-top:20px}
 }
 @media (max-width:700px){
- .mh-s .mh h1{font-size:min(40px,calc((100vw - 80px)*.1515));margin-bottom:12px}
+ .mh-s .mh h1{font-size:min(40px,calc((100vw - 80px)*.168));margin-bottom:12px}
  .mh-s .mh-lead{font-size:14px;line-height:1.5;margin-bottom:16px;max-width:36ch}
  .mh-s .mh-in{padding-top:40px;padding-bottom:16px;gap:16px}
  .mh-s .mh-btn{padding:12px 18px}
