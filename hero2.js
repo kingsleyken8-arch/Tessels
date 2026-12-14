@@ -28,7 +28,7 @@ function go(dir){const n=(idx+dir+N)%N,cur=P[idx],nx=P[n],old=idx;
  document.querySelectorAll('.mh-fl').forEach((f,i)=>{f.classList.remove('pop');void f.offsetWidth;setTimeout(()=>{f.classList.add('pop');setTimeout(()=>f.classList.remove('pop'),750);},120+(i%7)*70);});
  if(nx.dataset.l)setTimeout(()=>{cl.textContent=nx.dataset.l;cc.textContent=nx.dataset.c;},350);
  warm((n+1)%N);
- clearTimeout(timer);timer=setTimeout(()=>go(1),6500);}
+ clearTimeout(timer);timer=setTimeout(()=>go(1),t==='post'?3500:6500);}/* posts rest 2.5s once they have slid in (about 1s) */
 play(0);timer=setTimeout(()=>go(1),6500);warm(1);
 let x0=null;stage.addEventListener('dragstart',e=>e.preventDefault());stage.addEventListener('pointerdown',e=>{x0=e.clientX;});stage.addEventListener('pointercancel',()=>{x0=null;});
 addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1);});

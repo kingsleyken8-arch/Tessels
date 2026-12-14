@@ -148,3 +148,6 @@
 .mh-fl,.mh-dots{pointer-events:none}
 .mh-stage::before{content:"";position:absolute;inset:-12px -70px}
 .mh-stage{text-align:left}
+.mh-wv:has(.mh-wh){display:flex;flex-direction:column}
+.mh-wv img.mh-wh{flex:none;position:relative;z-index:2;transform:none!important;transition:none!important}
+.mh-wsc{flex:1;overflow:hidden;position:relative}
