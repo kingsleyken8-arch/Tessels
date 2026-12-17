@@ -10,10 +10,21 @@ function fitPhone(){/* phones: the whole hero, scalloped edge included, fits the
  const top=box.getBoundingClientRect().top+scrollY,mhh=Math.max(420,vh0-top-10);R.setProperty('--mhh',mhh+'px');
  const cs=getComputedStyle(inn),rest=txt.offsetHeight+parseFloat(cs.rowGap||cs.gap||0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
  R.setProperty('--k',Math.max(.32,Math.min(.72,innerWidth*.5/300,(mhh-rest)/620)).toFixed(3));}
+const DSK=matchMedia('(min-width:1200px) and (hover:hover) and (pointer:fine)'),SE=.515;/* SE: how far a side phone reaches past the main one, as a share of its width */
+function room(st){/* tablets: the widest main phone that leaves room for both side phones between the text and the edge of the pink box */
+ const box=document.querySelector('#top .mh'),txt=document.querySelector('.mh-txt');if(!box||!txt)return 1;
+ const rg=document.createRange();rg.selectNodeContents(txt);let L=0;for(const r of rg.getClientRects())if(r.width&&r.right>L)L=r.right;
+ const b=box.getBoundingClientRect(),S=b.right-14-(L+22);let W=st.offsetWidth;
+ for(let i=0;i<4;i++)W=Math.min(st.offsetWidth,S/(1+2*SE));
+ return {k:W/300,lo:L+22,hi:b.right-14};}
 function fit(){if(innerWidth<=700){fitPhone();return;}document.documentElement.classList.remove('mh-s');R.removeProperty('--mhh');
  const st=document.querySelector('.mh-stage'),tb=document.getElementById('tabs');if(!st||!tb)return;
- for(let i=0;i<3;i++){const a=st.getBoundingClientRect(),t=tb.getBoundingClientRect();if(!t.height)return;
-  const over=t.bottom+scrollY+10-innerHeight,k=Math.max(.35,Math.min(1,(a.height-over)/620));R.setProperty('--k',k.toFixed(3));}}
+ const T=!DSK.matches;R.setProperty('--mhx','0px');
+ for(let i=0;i<(T?6:3);i++){const a=st.getBoundingClientRect(),t=tb.getBoundingClientRect();if(!t.height)return;
+  const over=t.bottom+scrollY+10-innerHeight;let k=Math.max(.35,Math.min(1,(a.height-over)/620));
+  if(T)k=Math.max(.3,Math.min(k,room(st).k));
+  R.setProperty('--k',k.toFixed(3));}
+ if(T){const r=room(st),a=st.getBoundingClientRect(),g=SE*a.width,c=(a.left+a.right)/2,want=Math.min(Math.max(c,r.lo+g+a.width/2),r.hi-g-a.width/2);R.setProperty('--mhx',Math.round(want-c)+'px');}}
 fit();addEventListener('load',()=>{fit();setTimeout(fit,400);setTimeout(fit,1200);});addEventListener('resize',fit);addEventListener('pageshow',fit);addEventListener('scroll',()=>{if(scrollY<=2&&innerWidth<=700&&innerHeight>vh0)fit();},{passive:true});if(document.fonts)document.fonts.ready.then(fit);
 const N=P.length,stage=document.querySelector('.mh-stage'),cl=document.getElementById('mhcl'),cc=document.getElementById('mhcc');
 function vid(i){return P[i].querySelector('video');}
