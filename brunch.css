@@ -317,3 +317,8 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
 
 /* phones and tablets: 16px text in form fields, so iPhone Safari does not zoom in when a field is tapped */
 @media (pointer:coarse),(max-width:900px){.form input,.form select,.form textarea,.form .ctyb{font-size:16px!important}}
+
+/* contact: email and socials sit in the left column, above the partnership link */
+.fsoc.fsl{margin-top:clamp(22px,3vw,30px);padding-top:0;border-top:0}
+.fsl .soc{margin-top:12px}
+.fsl+.pnudge{margin-top:clamp(26px,3vw,34px)}
