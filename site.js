@@ -203,7 +203,7 @@ const P=[
 ];
 /* hidden in this version: the "This Website" card */
 {const i=P.findIndex(p=>p.id==="this-website");if(i>-1)P.splice(i,1)}
-const CATS=["All","AI Videos","Ad Images","Website","Brand Identity"],AIFIRST=["vitamins","match-point"];
+const CATS=["All","AI Videos","Ad Images","Website","Brand Identity"],AIFIRST=["vitamins","protein","yuma","match-point"];
 const SHORT={"Website":"Website","AI Videos":"AI video","Brand Identity":"Brand identity","Ad Images":"Ad image","Prompts":"Prompt"};
 const PANEL={"Website":["--mp","--cream"],"AI Videos":["--violet","--cream"],"Brand Identity":["--sun","--wine"],"Ad Images":["--blue","--cream"],"Prompts":["--tang","--cream"]};
 const byId=id=>P.find(x=>x.id===id);
