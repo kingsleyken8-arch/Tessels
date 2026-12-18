@@ -203,7 +203,7 @@ const P=[
 ];
 /* hidden in this version: the "This Website" card */
 {const i=P.findIndex(p=>p.id==="this-website");if(i>-1)P.splice(i,1)}
-const CATS=["All","Website","AI Videos","Ad Images","Brand Identity"];
+const CATS=["All","AI Videos","Ad Images","Website","Brand Identity"],AIFIRST=["vitamins","match-point"];
 const SHORT={"Website":"Website","AI Videos":"AI video","Brand Identity":"Brand identity","Ad Images":"Ad image","Prompts":"Prompt"};
 const PANEL={"Website":["--mp","--cream"],"AI Videos":["--violet","--cream"],"Brand Identity":["--sun","--wine"],"Ad Images":["--blue","--cream"],"Prompts":["--tang","--cream"]};
 const byId=id=>P.find(x=>x.id===id);
@@ -246,6 +246,8 @@ const filter=c=>{cat=c;let n=0;const short=c==="All",base=phoneQ.matches?0:2,lef
  /* after the picks: two ad images, then a website, over and over, so each Load more is mostly ads with some websites */
  /* desktop: website cards sit in rows of their own, so every row lines up. The other works fill the rows between,
     ads first, and each Load more adds three rows: works, websites, works */
+ /* AI Videos tab: these come first, the rest keep their usual order */
+ if(c==="AI Videos")AIFIRST.forEach((id,i)=>{const fr=grid.querySelector('.frame[data-id="'+id+'"]'),cd=fr&&fr.closest(".card");if(cd)cd.style.order=i-AIFIRST.length});
  if(short&&!phoneQ.matches){const C=Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(" ").length),cards=[...grid.querySelectorAll(".card")],used=new Set();
   const idOf=e=>(e.querySelector(".frame")||{}).dataset?.id,of=k=>cards.filter(e=>e.dataset.c===k&&!used.has(e)),grab=a=>{a.forEach(e=>used.add(e));return a};
   const N=[],W=[];PICK.forEach(([k,v,ids])=>{const a=ids?ids.map(i=>cards.find(e=>idOf(e)===i)).filter(Boolean):of(k).slice(0,v);(k==="Website"?W:N).push(...grab(a))});
