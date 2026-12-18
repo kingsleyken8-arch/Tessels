@@ -314,3 +314,6 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
 .fmail svg{flex:none}
 .fmail:hover{color:var(--wine)}
 .fsoc .or2{margin-top:26px}
+
+/* phones and tablets: 16px text in form fields, so iPhone Safari does not zoom in when a field is tapped */
+@media (pointer:coarse),(max-width:900px){.form input,.form select,.form textarea,.form .ctyb{font-size:16px!important}}
