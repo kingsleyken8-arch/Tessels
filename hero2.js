@@ -42,7 +42,7 @@ function go(dir){const n=(idx+dir+N)%N,cur=P[idx],nx=P[n],old=idx;
  idx=n;dots.forEach((d,k)=>d.classList.toggle('on',k===idx));place();
  const t=nx.dataset.t;cards(t,nx);
  warm((n+1)%N);
- clearTimeout(timer);timer=setTimeout(()=>go(1),t==='post'?3500:6500);}/* posts rest 2.5s once they have slid in (about 1s) */
+ clearTimeout(timer);timer=setTimeout(()=>go(1),t==='post'?3500:(+nx.dataset.dur||6500));}/* posts rest 2.5s once they have slid in (about 1s) */
 /* phones: show the arrows for 3 seconds when the page opens */
 const AL=stage.querySelector('.mh-arr-l'),AR=stage.querySelector('.mh-arr-r');let hA,hB;
 function hint(){if(!AL||innerWidth>700)return;clearTimeout(hA);clearTimeout(hB);stage.classList.remove('mh-hint');hA=setTimeout(()=>stage.classList.add('mh-hint'),500);hB=setTimeout(()=>stage.classList.remove('mh-hint'),3500);}
