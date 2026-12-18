@@ -297,3 +297,14 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
 @media(max-width:900px){.apply.first{padding-top:72px}}
 .ptx h1 .h07{display:none}
 @media(min-width:340px) and (max-width:500px){.ptx h1{position:relative}.ptx h1 .h07{display:block;position:absolute;z-index:2;--a:6deg;--p:.4s;--d:-3s;right:0;bottom:calc(100% - 36px);width:min(124px,calc(100% - 228px));height:auto}}
+
+/* contact: country picker matches the other fields */
+.form .f.cty{font:500 13px/1.4 var(--sans)}
+.form .ctyb{border:1px solid rgba(184,42,86,.4);border-radius:12px;font:400 15px/1.4 var(--sans);background-color:var(--card);color:#B82A56}
+.form .ctyb.empty #ctyv{color:#B82A56}
+.form .ctyp{border:1px solid rgba(184,42,86,.4);border-radius:16px;background:var(--card);box-shadow:0 14px 34px rgba(91,0,41,.12)}
+.form .ctyp li{font:400 15px/1.4 var(--sans);color:#141414;border-radius:10px}
+.form .ctyp li.on{background:var(--lp)}
+.form .ctyp li[aria-selected=true]{font-weight:600}
+.form .ctyp input[type=text]:focus-visible{outline:none;border-color:#B82A56!important}
+.form .ctyn{font:400 14px/1.4 var(--sans)}

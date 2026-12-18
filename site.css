@@ -737,3 +737,19 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .bsafe svg{flex:none;width:13px;height:13px}
 @media(max-width:700px){.bsafe{font-size:12px;gap:5px}.bsafe svg{width:12px;height:12px}}
 .bbuy .bsafe{margin:0}
+
+/* contact form: country picker with flags (one sprite, 16 flags a row, 24 x 18 each) */
+.f.cty{display:grid;gap:6px;font-weight:800;font-size:15px;position:relative}
+.ctyb{display:flex;align-items:center;gap:12px;text-align:left;font:500 16px Gabarito,Arial,sans-serif;color:var(--wine);border:2px solid var(--wine);border-radius:var(--r);padding:0 46px 0 20px;min-height:54px;width:100%;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%235B0029' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 20px center}
+.ctyb #ctyv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctyb.empty #ctyv{color:rgba(91,0,41,.55)}
+.flg{flex:none;display:block;width:24px;height:18px;border-radius:4px;background:url(img/flags.webp) 0 0/384px no-repeat;box-shadow:0 0 0 1px rgba(91,0,41,.14)}
+.flg[hidden]{display:none}
+.ctyp{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 8px);background:#fff;border:2px solid var(--wine);border-radius:24px;padding:10px;box-shadow:0 18px 40px rgba(91,0,41,.16);font-weight:500}
+.ctyp[hidden]{display:none}
+.ctyp input[type=text]{min-height:46px;border-radius:16px;padding:0 16px;font-size:16px}
+.ctyp ul{list-style:none;margin:8px 0 0;padding:0;max-height:288px;overflow-y:auto;overscroll-behavior:contain}
+.ctyp li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;cursor:pointer;font-size:16px;line-height:1.25}
+.ctyp li.on{background:#FDE3EE}
+.ctyp li[aria-selected=true]{font-weight:800}
+.ctyn{margin:10px 12px 6px;font-size:15px}
