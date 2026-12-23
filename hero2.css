@@ -104,7 +104,7 @@
  .mh-in{flex:1;align-content:center;grid-template-columns:1fr;padding:56px 24px 18px;gap:22px;text-align:center}
  .mh-new{display:none}
  .mh h1{font-size:min(48px,calc((100vw - 80px)*.168));margin:0 0 18px}
- .mh-lead{font-size:16px;line-height:1.55;margin:0 -10px 24px;max-width:none}
+ .mh-lead{font-size:15.5px;line-height:1.55;margin:0 -10px 24px;max-width:none}
  .mh-btns{justify-content:center}
  .mh-btn{padding:15px 20px;font-size:12.5px}
  .mh-f3,.mh-f6,.mh-f7{display:none}
@@ -124,7 +124,7 @@
 }
 @media (max-width:700px){
  .mh-s .mh h1{font-size:min(40px,calc((100vw - 80px)*.168));margin-bottom:12px}
- .mh-s .mh-lead{font-size:16px;line-height:1.5;margin-bottom:16px;max-width:none}
+ .mh-s .mh-lead{font-size:15.5px;line-height:1.5;margin-bottom:16px;max-width:none}
  .mh-s .mh-in{padding-top:40px;padding-bottom:16px;gap:16px}
  .mh-s .mh-btn{padding:12px 18px}
  .mh-s #top .hbot{padding-top:14px}
