@@ -374,3 +374,6 @@ span.tmi{background:var(--sun)}
 .form .tzo{margin-left:auto;flex:none;padding-left:10px;font:400 13px/1 var(--sans);color:rgba(91,0,41,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
 .form .ctyb .tzo:empty{display:none}
 .form .ctyp li[aria-selected=true] .tzo{font-weight:400}
+/* contact: smaller Prime bow sticker */
+.cst.c2{width:min(160px,46%)}
+@media (max-width:900px){.cst.c4{width:60px;flex-basis:60px}}
