@@ -94,12 +94,9 @@ measure();setTimeout(()=>to(S.i,1),still?0:350);
 /* every enquiry goes to the contact page, with the service ticked and the note filled in */
 /* bots fill forms in a blink: anything sent within 3 seconds of the page opening is dropped */
 const T0=Date.now(),TOOFAST=()=>Date.now()-T0<3000;
-const W3K="dae7eba3-d3d3-4dbf-8aba-a98c3e9653f9",sendW3=async(d,who)=>{const o=new FormData();o.append("access_key",W3K);o.append("subject",d._subject);o.append("from_name",who+" via Maya and Prime");o.append("replyto",d._replyto);for(const k in d)if(k[0]!=="_")o.append(k,d[k]);
- const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:o});
- const j=await r.json().catch(()=>({}));if(!r.ok||j.success!==true)throw new Error("not sent")},
-sendForm=async(d,who)=>{try{const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:d._kind,who,subject:d._subject,replyTo:d._replyto,t:Date.now()-T0,hp:"",fields:Object.keys(d).filter(k=>k[0]!=="_"&&k!=="Form").map(k=>[k,d[k]])})});
+const sendForm=async(d,who)=>{try{const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:d._kind,who,subject:d._subject,replyTo:d._replyto,t:Date.now()-T0,hp:"",fields:Object.keys(d).filter(k=>k[0]!=="_"&&k!=="Form").map(k=>[k,d[k]])})});
  const j=await r.json().catch(()=>({}));if(r.ok&&j.ok===true)return}catch(_){}
- await sendW3(d,who)};
+ throw new Error("not sent")};
 const WANT={"Brand Identity":["Ready for a brand people remember?","Tell us about your business. We will create the logo, colours and look that make it instantly yours.","Build your brand"],"Prompts":["Want a prompt made for your brand?","Tell us what you sell and we will write and test a custom prompt around it.","Request a custom prompt"],_:["Like what you see? Let us make yours.","Tell us about your business and what you have in mind. We will take it from there.","Start your project"]};
 const cHref=(s,n)=>"contact.html?"+new URLSearchParams(n?{svc:s,note:n}:{svc:s}).toString();
 
