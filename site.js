@@ -451,7 +451,7 @@ const usd=x=>"$"+Number(x).toLocaleString("en-US");
 const isContent=()=>$("sv1").checked||$("sv3").checked,MSG0=$("ms").placeholder;
 const plSync=()=>{const c=isContent();$("ms").placeholder=c?"Tell us about your brand: your colours, your logo and any examples you like.":MSG0};
 $("chips").addEventListener("change",plSync);
-if(PLAN){$("cplan").hidden=false;$("cplv").textContent=PLAN.text+".";$("cplc").href="ai-solutions.html"+location.search+"#content-plan";
+if(PLAN){$("cplan").hidden=false;$("cplv").textContent=PLAN.text+".";$("cplc").href="index.html"+location.search+"#content-plan";
  if(PLAN.v)$("sv1").checked=true;if(PLAN.i)$("sv3").checked=true;$("bdl").hidden=true;if(PLAN.fast){$("tl").value="Immediately";$("tlft").hidden=false}say()}
 plSync();
 const f=$("f"),msg=$("msg"),MAIL="hello.mayaandprime@gmail.com";const hc=human(f,"contact");
