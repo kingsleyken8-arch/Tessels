@@ -369,3 +369,8 @@ span.tmi{background:var(--sun)}
 
 /* How it works: scallops match the white About band above */
 .proc::before{background:radial-gradient(28px 22px at 28px 0,#fff 96%,transparent 100%) 0 0/56px 44px repeat-x}
+
+/* contact: time zone at the right end of the country field and list */
+.form .tzo{margin-left:auto;flex:none;padding-left:10px;font:400 13px/1 var(--sans);color:rgba(91,0,41,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
+.form .ctyb .tzo:empty{display:none}
+.form .ctyp li[aria-selected=true] .tzo{font-weight:400}

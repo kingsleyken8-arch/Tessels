@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&display=swap">
 <link rel="stylesheet" href="site.css?v=20261218a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
-<link rel="stylesheet" href="brunch.css?v=34">
+<link rel="stylesheet" href="brunch.css?v=45">
 </head>
 <body>
 <canvas id="spark" aria-hidden="true"></canvas>
@@ -51,7 +51,7 @@
           <label class="f" for="nm">Your name<input type="text" id="nm" name="name" autocomplete="name"></label>
           <label class="f" for="em">Email<input type="email" id="em" name="email" autocomplete="email"></label>
           <div class="f cty" id="cty"><span id="ctyl">Country</span>
-            <button type="button" class="ctyb" id="ctyb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ctyl ctyv"><i class="flg" id="ctyf" hidden></i><span id="ctyv">Pick your country</span></button>
+            <button type="button" class="ctyb" id="ctyb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ctyl ctyv"><i class="flg" id="ctyf" hidden></i><span id="ctyv">Pick your country</span><span class="tzo" id="ctyz"></span></button>
             <input type="hidden" name="country" id="ctyh">
             <div class="ctyp" id="ctyp" hidden><input type="text" id="ctys" placeholder="Search countries" autocomplete="off" spellcheck="false" aria-label="Search countries" aria-controls="ctyo" aria-autocomplete="list"><ul id="ctyo" role="listbox" aria-labelledby="ctyl"></ul><p class="ctyn" id="ctyn" hidden>No country by that name.</p></div>
           </div>
@@ -109,6 +109,6 @@
   <div class="marq fmarq" aria-hidden="true"><div class="mt" id="m3"></div></div>
 </footer>
 
-<script src="site.js?v=19"></script>
+<script src="site.js?v=20"></script>
 </body>
 </html>
