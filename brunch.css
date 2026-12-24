@@ -365,3 +365,6 @@ span.tmi{background:var(--sun)}
  .tm:hover{transform:none;box-shadow:none}
  .tm blockquote{font-size:15.5px;line-height:1.55}
 }
+
+/* How it works: scallops match the white About band above */
+.proc::before{background:radial-gradient(28px 22px at 28px 0,#fff 96%,transparent 100%) 0 0/56px 44px repeat-x}
