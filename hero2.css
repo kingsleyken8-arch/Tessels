@@ -247,4 +247,4 @@
  .mh-btns{justify-content:center}
  .mh-stage{translate:none}
 }
-@media (max-width:700px){.mh-lead,.mh-s .mh-lead{font-size:15px}}
+@media (max-width:700px){.mh-lead,.mh-s .mh-lead{font-size:14px}}
