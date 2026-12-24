@@ -347,3 +347,11 @@
 #content-plan.one .mcm-t{display:none}
 #content-plan.one .mco-t{display:inline}
 @media (max-width:560px){.mcmode{display:flex}.mcmode label{flex:1}.mcmode span{text-align:center;padding:11px 10px;font-size:14px}}
+/* calculator: bigger phone buttons, no double-tap zoom */
+.mcb,.mcseg label,.mcmode label,#mcgo{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@media (max-width:560px){
+ .mcstep{padding:4px;gap:6px}
+ .mcb{width:42px;height:42px}
+ .mcb svg{width:16px;height:16px}
+ .mcstep output{min-width:34px;font-size:21px}
+}
