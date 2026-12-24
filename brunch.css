@@ -330,3 +330,20 @@ footer .fmarq .mt span:nth-child(8n+8){background:#FCE8A8!important;color:#14141
 /* contact intro line, smaller */
 .form .lead2{font-size:16px;line-height:1.55}
 @media(max-width:600px){.form .lead2{font-size:15px}}
+
+/* testimonials (home, under How it works) */
+.tms{background:var(--paper)}
+.tms h2 span{color:var(--wine)}
+.tmg{columns:3 320px;column-gap:22px}
+.tm{break-inside:avoid;margin:0 0 22px;background:var(--card);border:1px solid rgba(184,42,86,.16);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:22px}
+.tm blockquote{margin:0;font:400 17px/1.6 var(--sans);color:var(--ink)}
+.tm figcaption{display:flex;gap:12px;align-items:center}
+.tmi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lp);color:var(--wine);font:600 14px/1 var(--sans);letter-spacing:.03em}
+.tm b{display:block;font:600 16px/1.3 var(--sans);color:var(--ink)}
+.tm small{display:block;font:400 14px/1.3 var(--sans);color:var(--wine)}
+@media (max-width:700px){
+ .tmg{columns:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px;scrollbar-width:none}
+ .tmg::-webkit-scrollbar{display:none}
+ .tm{flex:0 0 84%;margin:0;scroll-snap-align:center;padding:24px;justify-content:space-between}
+ .tm blockquote{font-size:15.5px;line-height:1.55}
+}
