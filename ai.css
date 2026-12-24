@@ -247,3 +247,21 @@
 }
 @media (min-width:701px){.form .aopt{font:400 17px/1.4 var(--sans)}}
 .form .aopt{font-weight:400}
+/* pricing: three cards */
+.pk4.pk3{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.pk3 .pk{padding:32px 28px 28px}
+.pk3 .pk h3{font-size:clamp(24px,2vw,28px)}
+.pk3 .pkd{font-size:17px;line-height:1.45;margin:0 0 8px;font-weight:500}
+.pk3 .pkd2{font-size:15px;line-height:1.5;margin:0 0 20px;opacity:.85}
+.pkl{display:block;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin:0 0 12px}
+.pk3 .pk ul{grid-template-columns:minmax(0,1fr);padding-top:0;border-top:0;margin-bottom:18px}
+.pkx{font-size:14px;line-height:1.45;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--lp)}
+.pk3 .pk.feat{transform:translateY(-10px);box-shadow:0 24px 50px rgba(184,42,86,.28)}
+.pk.feat .pkd2,.pk.feat .pkbest,.pk.feat .pkl{color:#fff!important}
+.pk.feat .pkx{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:1000px){.pk4.pk3{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}.pk3 .pk.feat{transform:none}}
+.pkq{margin:-2px 0 12px;font-size:13px;opacity:.8}
+.pk3 .pk.feat .pkd{margin-bottom:20px}
+.pk3 .pkd{margin-bottom:20px}
+.pk3 .pkbest{margin-bottom:24px}
+.pk3 .pkq{max-width:30ch;line-height:1.4}
