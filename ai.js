@@ -46,18 +46,18 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
  document.querySelectorAll(".sxi").forEach(x=>{if(x!==it){x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")}});
  const now=wide?true:!open;it.classList.toggle("on",now);b.setAttribute("aria-expanded",String(now))}));
 
-/* monthly content calculator: counts and prices per month */
-(()=>{const RATE={v15:180,v30:300,min:600,img:50},MAX={mcv:20,mci:30,mcm:10},MIN={mcm:1},go=$("mcgo");if(!go)return;
+/* content calculator: monthly plan or one-off order */
+(()=>{const RATES={m:{v15:180,v30:300,min:600,img:50},o:{v15:250,v30:400,min:800,img:75}},MAX={mcv:20,mci:30,mcm:10},MIN={mcm:1},go=$("mcgo");if(!go)return;
  const n=id=>+$(id).value,money=x=>"$"+x.toLocaleString("en-US"),pl=(c,a,b)=>c+" "+(c===1?a:b);
- const f2=()=>document.querySelector('input[name="mclen"]:checked');
- const upd=()=>{const v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*vr,pi=i*RATE.img,t=pv+pi,tot=v+i,wk=Math.round(tot/4);
-  $("mcprice").textContent=money(t);$("mcsum").textContent=pl(tot,"post","posts")+" a month"+(tot>=4?", about "+wk+" a week.":".");
+ const f2=()=>document.querySelector('input[name="mclen"]:checked'),md=()=>document.querySelector('input[name="mcmode"]:checked').value;
+ const upd=()=>{const mo=md(),RATE=RATES[mo],one=mo==="o",v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*vr,pi=i*RATE.img,t=pv+pi,tot=v+i,wk=Math.round(tot/4);
+  $("mcprice").textContent=money(t);$("mcsum").textContent=one?pl(tot,"piece","pieces")+" of content, paid once.":pl(tot,"post","posts")+" a month"+(tot>=4?", about "+wk+" a week.":".");$("mcper").textContent=one?"one-off":"/month";$("mcinc").textContent=one?"Creative direction":"Content plan and creative direction";$("mctg").textContent=one?"Your order":"Your plan";$("mcgot").textContent=one?"Get this one-off order":"Get this content plan";$("mcnt").textContent=one?"One-off price.":"Estimated monthly price.";$("mcmh").textContent=one?"A single order, with no monthly commitment. One-off pieces cost more than a monthly plan.":"Regular content every month at our best rates.";document.getElementById("content-plan").classList.toggle("one",one);
   $("mcbv").textContent=pl(v,"video","videos")+(v?" ("+lab+")":"");$("mcmr").hidden=!(len==="c"&&v);$("mcbvp").textContent=money(pv);
   $("mcbi").textContent=pl(i,"image","images");$("mcbip").textContent=money(pi);
   document.querySelectorAll(".mcb").forEach(b=>{const id=b.dataset.t,d=+b.dataset.d,c=n(id);b.disabled=id==="mcm"?(d<0?c<=MIN.mcm:c>=MAX.mcm):d<0?(c===0||(c+(id==="mcv"?n("mci"):n("mcv"))===1)):c>=MAX[id]});
-  go.dataset.pkg="Monthly Content: "+[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ")+" a month, estimated at "+money(t)+" a month";$("mcvl").classList.toggle("off",!v)};
+  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");go.dataset.pkg=one?"One-off content: "+what+", estimated at "+money(t):"Monthly Content: "+what+" a month, estimated at "+money(t)+" a month";$("mcvl").classList.toggle("off",!v)};
  document.querySelectorAll(".mcb").forEach(b=>b.addEventListener("click",()=>{const o=$(b.dataset.t);o.value=o.textContent=String(Math.max(MIN[b.dataset.t]||0,Math.min(MAX[b.dataset.t],n(b.dataset.t)+(+b.dataset.d))));upd()}));
- document.querySelectorAll('input[name="mclen"]').forEach(r=>r.addEventListener("change",upd));upd()})();
+ document.querySelectorAll('input[name="mclen"],input[name="mcmode"]').forEach(r=>r.addEventListener("change",upd));upd()})();
 
 /* sending */
 let busy=false;const msg=$("amsg"),send=$("asend");
