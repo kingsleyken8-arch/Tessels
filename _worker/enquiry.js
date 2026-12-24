@@ -1,4 +1,4 @@
-// Receives the contact and partnership forms and emails them to Maya as a black table.
+// Receives the contact and AI Solutions forms and emails them to Maya as a black table.
 // The site's browser code posts JSON to /api/enquiry; this file checks it, saves it in the enquiries table (store.js)
 // and sends it with Cloudflare Email Service.
 import { saveEnquiry } from "./store.js";
@@ -8,7 +8,7 @@ const FROM = "enquiries@mayaandprime.com";
 const SITES = ["https://mayaandprime.com", "https://www.mayaandprime.com", "https://hi.mayaprime.workers.dev"];
 const KINDS = {
   services: { title: "New services enquiry", page: "Contact page", action: "contact" },
-  partnership: { title: "New brand partnership", page: "Partnerships page", action: "partnership" },
+  ai: { title: "New AI Solutions enquiry", page: "AI Solutions page", action: "aisolutions" },
 };
 const MAX_FIELD = 5000;
 const MAX_BODY = 40000;

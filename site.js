@@ -392,14 +392,14 @@ $("steps").innerHTML=STEPS.map((s,i)=>'<article class="step"><div class="top" st
 if($("f")){
 
 /* the contact form */
-const SV=["Website","AI Videos","Brand Identity","Ad Images","AI Solutions"];
-const SC=[["--lp"],["--violet",1],["--lilac"],["--mint"],["--butter"]];
+const SV=["Website","AI Videos","Brand Identity","Ad Images"];
+const SC=[["--lp"],["--violet",1],["--lilac"],["--mint"]];
 $("chips").innerHTML=SV.map((s,i)=>'<label class="chip" style="--c:var('+SC[i][0]+')'+(SC[i][1]?";--ct:var(--cream)":"")+'"><input type="checkbox" id="sv'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
 const qp=new URLSearchParams(location.search);
 qp.getAll("svc").forEach(s=>{const i=SV.indexOf(s);if(i>-1)$("sv"+i).checked=true});
 if(qp.get("note"))$("ms").value=qp.get("note");
 /* Prime has an opinion about whatever gets ticked */
-const SAY=["A website. Somewhere to be admired.","Videos. I assume I am in them.","A brand identity. I do love a makeover.","Ad images. I am very hard to scroll past.","AI Solutions. Something else answers the messages. Finally."];
+const SAY=["A website. Somewhere to be admired.","Videos. I assume I am in them.","A brand identity. I do love a makeover.","Ad images. I am very hard to scroll past."];
 const pline=$("pline"),psay=$("psay"),say=()=>{const on=SV.map((s,i)=>i).filter(i=>$("sv"+i).checked),n=on.length;
  const t=!n?"Tick something. I will wait. Briefly.":n==1?SAY[on[0]]:n==2?"Two things. Ambitious. I respect it.":n<SV.length?"Somebody came prepared.":"Everything. We are going to get along.";
  if(pline.textContent!==t){pline.textContent=t;psay.classList.remove("in");void psay.offsetWidth;psay.classList.add("in")}};
