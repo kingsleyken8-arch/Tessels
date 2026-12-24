@@ -401,3 +401,16 @@
 .mcftt small{display:block;font-size:13px;line-height:1.4;opacity:.85;margin-top:3px}
 #content-plan.fast .mcft{background:rgba(255,255,255,.18);border-color:var(--sun)}
 .mcbr li[hidden]{display:none}
+/* calculator: weekly plan in the order box */
+.mcwk{margin:0 0 20px;padding:16px;border-radius:14px;background:rgba(0,0,0,.12)}
+.mcwk[hidden]{display:none}
+.mcwkt{display:block;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.mcwk ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mcwk li{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 10px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mcwk li b{font:600 13px/1.2 var(--sans)}
+.mcwk li span{font-size:13px;line-height:1.35;opacity:.92}
+.mcwk li.mcwk0 span{opacity:.6}
+.mcwkn{display:block;font-size:12px;line-height:1.4;opacity:.75;margin-top:10px}
+@media (max-width:900px) and (min-width:561px){.mcwk ol{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.mcwk ol{grid-template-columns:repeat(2,1fr)}}
+.mcwk li span{white-space:pre-line}
