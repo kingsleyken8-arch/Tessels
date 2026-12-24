@@ -30,19 +30,19 @@ function html(kind, rows, firstName, stamp) {
   const cells = rows
     .map(
       ([q, a], i) =>
-        `<tr><td style="width:34%;padding:12px 24px;background:#281c22;color:#f5a3c0;font-weight:bold;vertical-align:top;font-size:14px;line-height:1.45;${i ? "border-top:1px solid #3a2830;" : ""}">${esc(q)}</td>` +
-        `<td style="padding:12px 24px;color:#f2ecef;vertical-align:top;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;${i ? "border-top:1px solid #3a2830;" : ""}">${esc(a)}</td></tr>`,
+        `<tr><td style="width:34%;padding:12px 24px;background:#1a1a1a;color:#a3a3a3;font-weight:bold;vertical-align:top;font-size:14px;line-height:1.45;${i ? "border-top:1px solid #2a2a2a;" : ""}">${esc(q)}</td>` +
+        `<td style="padding:12px 24px;color:#ededed;vertical-align:top;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;${i ? "border-top:1px solid #2a2a2a;" : ""}">${esc(a)}</td></tr>`,
     )
     .join("");
-  return `<!doctype html><html><head><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head><body style="margin:0;padding:0;background:#141013;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#141013;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
+  return `<!doctype html><html><head><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head><body style="margin:0;padding:0;background:#0a0a0a;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0a0a0a;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#1f171b;border:1px solid #3a2830;border-radius:10px;border-collapse:separate;overflow:hidden;">
-<tr><td colspan="2" style="background:#B82A56;padding:18px 24px;border-radius:10px 10px 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#141414;border:1px solid #2a2a2a;border-radius:10px;border-collapse:separate;overflow:hidden;">
+<tr><td colspan="2" style="background:#1f1f1f;padding:18px 24px;border-radius:10px 10px 0 0;">
 <div style="color:#ffffff;font-size:17px;font-weight:bold;">${esc(k.title)}</div>
-<div style="color:#f6d3df;font-size:13px;margin-top:4px;">${esc(k.page)} &middot; ${esc(stamp)}</div></td></tr>
+<div style="color:#a3a3a3;font-size:13px;margin-top:4px;">${esc(k.page)} &middot; ${esc(stamp)}</div></td></tr>
 ${cells}
-<tr><td colspan="2" style="padding:14px 24px;font-size:12px;color:#a8949d;background:#191216;border-top:1px solid #3a2830;border-radius:0 0 10px 10px;">Press Reply to answer ${esc(firstName)} directly.</td></tr>
+<tr><td colspan="2" style="padding:14px 24px;font-size:12px;color:#8c8c8c;background:#0f0f0f;border-top:1px solid #2a2a2a;border-radius:0 0 10px 10px;">Press Reply to answer ${esc(firstName)} directly.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
