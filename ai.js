@@ -35,12 +35,17 @@ f.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&
 show(0);
 
 /* buttons on the page that name a package pre-fill the form */
-const MAP={"AI consulting":"Understanding how AI can help my business.","AI Business Audit":"Understanding how AI can help my business.","Done-for-you AI Setup":"Automating repetitive tasks.","Monthly Content":"Improving my marketing and content."};
+const MAP={"AI consulting":"Understanding how AI can help my business.","AI Business Audit":"Understanding how AI can help my business.","Done-for-you AI Setup":"Automating repetitive tasks.","Monthly Content":"Improving my marketing and content.","AI automation":"Managing customer enquiries better.","Custom AI solution":"Building a custom AI-powered solution."};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="#enquire"]');if(!a)return;e.preventDefault();
  const p=a.dataset.pkg;if(p){pkg=p;const t=$("apick");t.hidden=false;t.textContent="You picked: "+p+". We have noted it, so there is no need to repeat it.";
   const o=MAP[p]&&f.querySelector('input[name="help"][value="'+MAP[p]+'"]');if(o)o.checked=true}
  $("enquire").scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#enquire");
  setTimeout(()=>{const el=steps[cur].querySelector("input,textarea,select");if(el)el.focus({preventScroll:true})},700)});
+
+/* services: tabs on wide screens, accordion on phones */
+document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{const it=b.parentElement,wide=matchMedia("(min-width:901px)").matches,open=it.classList.contains("on");
+ document.querySelectorAll(".sxi").forEach(x=>{if(x!==it){x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")}});
+ const now=wide?true:!open;it.classList.toggle("on",now);b.setAttribute("aria-expanded",String(now))}));
 
 /* sending */
 let busy=false;const msg=$("amsg"),send=$("asend");
