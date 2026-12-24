@@ -59,26 +59,40 @@ function hotness(rows) {
   return "";
 }
 
+// The email is black. The Gmail app on iPhone flips email colours in dark mode, which would turn it white,
+// so backgrounds are also painted as images (never flipped) and text sits in two thin layers that flip it back to light.
+// The layers only switch on inside Gmail ("u + .body"); every other mail app shows the plain colours.
+const bg = (c) => `background-color:${c};background-image:linear-gradient(${c},${c});`;
+const keep = (s) => `<div class="gmail-screen"><div class="gmail-difference">${s}</div></div>`;
+const rule = `<tr><td colspan="2" height="1" style="height:1px;font-size:0;line-height:0;${bg("#222222")}">&nbsp;</td></tr>`;
+
 function html(kind, rows, firstName, stamp, hot) {
   const k = KINDS[kind];
   const cells = rows
     .map(
       ([q, a], i) =>
-        `<tr><td style="width:34%;padding:12px 24px;background:#111111;color:#a3a3a3;font-weight:bold;vertical-align:top;font-size:14px;line-height:1.45;${i ? "border-top:1px solid #222222;" : ""}">${esc(q)}</td>` +
-        `<td style="padding:12px 24px;color:#ededed;vertical-align:top;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;${i ? "border-top:1px solid #222222;" : ""}">${esc(a)}</td></tr>`,
+        (i ? rule : "") +
+        `<tr><td style="width:34%;padding:12px 24px;${bg("#111111")}color:#a3a3a3;font-weight:bold;vertical-align:top;font-size:14px;line-height:1.45;">${keep(esc(q))}</td>` +
+        `<td style="padding:12px 24px;${bg("#000000")}color:#ededed;vertical-align:top;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;">${keep(esc(a))}</td></tr>`,
     )
     .join("");
-  return `<!doctype html><html><head><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head><body style="margin:0;padding:0;background:#000000;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000000;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
-<tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#000000;border:1px solid #222222;border-radius:10px;border-collapse:separate;overflow:hidden;">
-<tr><td colspan="2" style="background:#141414;padding:18px 24px;border-radius:10px 10px 0 0;">
-<div style="color:#ffffff;font-size:17px;font-weight:bold;">${esc(k.title)}</div>
-<div style="color:#a3a3a3;font-size:13px;margin-top:4px;">${esc(k.page)} &middot; ${esc(stamp)}</div></td></tr>
-${hot ? `<tr><td colspan="2" style="background:#1c1200;border-top:1px solid #222222;border-left:4px solid #ff9f1a;padding:12px 20px;font-size:14px;line-height:1.45;"><span style="color:#ffb547;font-weight:bold;letter-spacing:.06em;">HOT LEAD</span><span style="color:#ededed;"> &middot; ${esc(hot)}. Reply first.</span></td></tr>` : ""}
-${cells}
-<tr><td colspan="2" style="padding:14px 24px;font-size:12px;color:#8c8c8c;background:#0c0c0c;border-top:1px solid #222222;border-radius:0 0 10px 10px;">Press Reply to answer ${esc(firstName)} directly.</td></tr>
-</table></td></tr></table></body></html>`;
+  return `<!doctype html><html><head><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">
+<style>
+u + .body .gmail-screen { background:#000; mix-blend-mode:screen; }
+u + .body .gmail-difference { background:#000; mix-blend-mode:difference; }
+</style></head><body class="body" style="margin:0;padding:0;${bg("#000000")}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="${bg("#000000")}padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
+<tr><td align="center" style="${bg("#000000")}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;border-collapse:separate;border-radius:10px;${bg("#222222")}padding:1px;">
+<tr><td style="border-radius:9px;overflow:hidden;${bg("#000000")}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;${bg("#000000")}">
+<tr><td colspan="2" style="${bg("#141414")}padding:18px 24px;border-radius:9px 9px 0 0;">
+${keep(`<div style="color:#ffffff;font-size:17px;font-weight:bold;">${esc(k.title)}</div>`)}
+${keep(`<div style="color:#a3a3a3;font-size:13px;margin-top:4px;">${esc(k.page)} &middot; ${esc(stamp)}</div>`)}</td></tr>
+${hot ? rule + `<tr><td colspan="2" style="${bg("#1c1200")}border-left:4px solid #ff9f1a;padding:12px 20px;font-size:14px;line-height:1.45;">${keep(`<span style="color:#ffb547;font-weight:bold;letter-spacing:.06em;">HOT LEAD</span><span style="color:#ededed;"> &middot; ${esc(hot)}. Reply first.</span>`)}</td></tr>` : ""}
+${rule}${cells}${rule}
+<tr><td colspan="2" style="padding:14px 24px;font-size:12px;color:#8c8c8c;${bg("#0c0c0c")}border-radius:0 0 9px 9px;">${keep(`Press Reply to answer ${esc(firstName)} directly.`)}</td></tr>
+</table></td></tr></table></td></tr></table></body></html>`;
 }
 
 function text(kind, rows, firstName, stamp, hot) {
