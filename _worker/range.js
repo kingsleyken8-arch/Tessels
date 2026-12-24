@@ -52,8 +52,11 @@ function slice(body, start, end, ctx) {
   return readable;
 }
 
+import { handleEnquiry } from "./enquiry.js";
+
 export default {
   async fetch(request, env, ctx) {
+    if (new URL(request.url).pathname === "/api/enquiry") return handleEnquiry(request, env);
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 200 || (request.method !== "GET" && request.method !== "HEAD")) return res;
 

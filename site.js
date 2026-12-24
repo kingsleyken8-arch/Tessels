@@ -94,9 +94,12 @@ measure();setTimeout(()=>to(S.i,1),still?0:350);
 /* every enquiry goes to the contact page, with the service ticked and the note filled in */
 /* bots fill forms in a blink: anything sent within 3 seconds of the page opening is dropped */
 const T0=Date.now(),TOOFAST=()=>Date.now()-T0<3000;
-const W3K="dae7eba3-d3d3-4dbf-8aba-a98c3e9653f9",sendForm=async(d,who)=>{const o=new FormData();o.append("access_key",W3K);o.append("subject",d._subject);o.append("from_name",who+" via Maya and Prime");o.append("replyto",d._replyto);for(const k in d)if(k[0]!=="_")o.append(k,d[k]);
+const W3K="dae7eba3-d3d3-4dbf-8aba-a98c3e9653f9",sendW3=async(d,who)=>{const o=new FormData();o.append("access_key",W3K);o.append("subject",d._subject);o.append("from_name",who+" via Maya and Prime");o.append("replyto",d._replyto);for(const k in d)if(k[0]!=="_")o.append(k,d[k]);
  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:o});
- const j=await r.json().catch(()=>({}));if(!r.ok||j.success!==true)throw new Error("not sent")};
+ const j=await r.json().catch(()=>({}));if(!r.ok||j.success!==true)throw new Error("not sent")},
+sendForm=async(d,who)=>{try{const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:d._kind,who,subject:d._subject,replyTo:d._replyto,t:Date.now()-T0,hp:"",fields:Object.keys(d).filter(k=>k[0]!=="_"&&k!=="Form").map(k=>[k,d[k]])})});
+ const j=await r.json().catch(()=>({}));if(r.ok&&j.ok===true)return}catch(_){}
+ await sendW3(d,who)};
 const WANT={"Brand Identity":["Ready for a brand people remember?","Tell us about your business. We will create the logo, colours and look that make it instantly yours.","Build your brand"],"Prompts":["Want a prompt made for your brand?","Tell us what you sell and we will write and test a custom prompt around it.","Request a custom prompt"],_:["Like what you see? Let us make yours.","Tell us about your business and what you have in mind. We will take it from there.","Start your project"]};
 const cHref=(s,n)=>"contact.html?"+new URLSearchParams(n?{svc:s,note:n}:{svc:s}).toString();
 
@@ -445,7 +448,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className="err";msg.textContent="We need your name and a real email address to reply.";return}
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const fd=new FormData(f);if(fd.get("bot-field")||TOOFAST())throw new Error("bot");
-  const d={_subject:"[Services] New project from "+nm+": "+picked.join(", "),"Form":"Services enquiry (contact page)",_template:"table",_captcha:"false",_replyto:em,Name:nm,Email:em,Country:ch.value||"Not said","Device time zone":tzDev||"Not known",Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
+  const d={_subject:"[Services] New project from "+nm+": "+picked.join(", "),"Form":"Services enquiry (contact page)",_kind:"services",_replyto:em,Name:nm,Email:em,Country:ch.value||"Not said","Device time zone":tzDev||"Not known",Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
   await sendForm(d,nm);f.reset();ctySet(null);say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
   const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";msg.prepend(g);burst(msg);}
  catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nCountry: "+(ch.value||"Not said")+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
@@ -474,7 +477,7 @@ pf.addEventListener("submit",async e=>{e.preventDefault();pmsg.className="fmsg";
  if(bad.length){pmsg.className="fmsg err";pmsg.textContent=bad.length===1?"One field needs a look before this can send.":bad.length+" fields need a look before this can send.";$(bad[0]).focus();return}
  if($("phoney").value||TOOFAST())return;
  const v=id=>$(id).value.trim(),kinds=PK.filter((s,i)=>$("pk"+i).checked),nm=v("pnm"),em=v("pem"),co=v("pco");
- const d={_subject:"[Partnership] Brand deal from "+co,"Form":"Brand partnership (partnerships page)",_template:"table",_captcha:"false",_replyto:em,"Full name":nm,"Work email":em,"Company or brand":co,"Website or social":v("pweb")||"Not given",Industry:v("pind")||"Not said","Type of collaboration":kinds.join(", ")||"Not said","Campaign details":v("pms")||"(none)","Proposed budget":v("pbd")||"Not said","Campaign timeline":v("ptl")||"Not said"};
+ const d={_subject:"[Partnership] Brand deal from "+co,"Form":"Brand partnership (partnerships page)",_kind:"partnership",_replyto:em,"Full name":nm,"Work email":em,"Company or brand":co,"Website or social":v("pweb")||"Not given",Industry:v("pind")||"Not said","Type of collaboration":kinds.join(", ")||"Not said","Campaign details":v("pms")||"(none)","Proposed budget":v("pbd")||"Not said","Campaign timeline":v("ptl")||"Not said"};
  const b=pf.querySelector(".send");b.disabled=true;pmsg.textContent="Sending.";
  try{await sendForm(d,nm+", "+co);
   pf.reset();pmsg.className="fmsg ok";pmsg.textContent="Thank you, "+nm+". Your partnership enquiry for "+co+" is with us. Maya will reply to "+em+" by email.";
