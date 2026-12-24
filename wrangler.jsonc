@@ -13,12 +13,15 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "enquiries", "database_id": "a66aeae0-1984-4298-855b-ef9e9afe1097" }
   ],
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "mayaandprime.com,www.mayaandprime.com,hi.mayaprime.workers.dev"
+  },
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/vid/*", "/hero_maya.mp4", "/hero_prime.mp4", "/new/hero_maya.mp4", "/new/hero_prime.mp4"]
+    "run_worker_first": ["/api/*", "/ig", "/ig/", "/tt", "/tt/", "/x", "/x/", "/fb", "/fb/", "/yt", "/yt/", "/vid/*", "/hero_maya.mp4", "/hero_prime.mp4", "/new/hero_maya.mp4", "/new/hero_prime.mp4"]
   }
 }

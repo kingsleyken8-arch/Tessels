@@ -53,11 +53,22 @@ function slice(body, start, end, ctx) {
 }
 
 import { handleEnquiry } from "./enquiry.js";
+import { countClick } from "./store.js";
+
+// Short links for the social bios, e.g. mayaandprime.com/ig. Each visit is counted, then sent to the homepage.
+const SHORT = { "/ig": "instagram", "/tt": "tiktok", "/x": "x", "/fb": "facebook", "/yt": "youtube" };
+// Link previews and crawlers are not people, so they are not counted.
+const ROBOT = /bot|crawl|spider|preview|facebookexternalhit|embed|fetch|curl|wget|python|headless/i;
 
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path === "/api/enquiry") return handleEnquiry(request, env);
+    const short = SHORT[path.toLowerCase().replace(/\/$/, "")];
+    if (short) {
+      if (!ROBOT.test(request.headers.get("User-Agent") || "")) ctx.waitUntil(countClick(env, short).catch((e) => console.log("click count failed", e?.message)));
+      return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
+    }
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 200 || (request.method !== "GET" && request.method !== "HEAD")) return res;
 

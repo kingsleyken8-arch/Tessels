@@ -93,8 +93,15 @@ measure();setTimeout(()=>to(S.i,1),still?0:350);
 /* every enquiry goes to the contact page, with the service ticked and the note filled in */
 /* bots fill forms in a blink: anything sent within 3 seconds of the page opening is dropped */
 const T0=Date.now(),TOOFAST=()=>Date.now()-T0<3000;
-const sendForm=async(d,who)=>{try{const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:d._kind,who,subject:d._subject,replyTo:d._replyto,t:Date.now()-T0,hp:"",fields:Object.keys(d).filter(k=>k[0]!=="_"&&k!=="Form").map(k=>[k,d[k]])})});
- const j=await r.json().catch(()=>({}));if(r.ok&&j.ok===true)return}catch(_){}
+/* Cloudflare's bot check (Turnstile). People see nothing; a small box shows only if Cloudflare is unsure. */
+const TSK="0x4AAAAAAG_1miRkkX6DdrAN";
+const human=(form,action)=>{const box=document.createElement("div");box.className="tsbox";form.querySelector(".sendrow").before(box);
+ let id=null,tok="";const wait=[];const done=t=>{tok=t;wait.splice(0).forEach(f=>f(t))};
+ const go=()=>{id=turnstile.render(box,{sitekey:TSK,action,appearance:"interaction-only",callback:done,"expired-callback":()=>{tok=""}})};
+ if(window.turnstile)go();else{(window.__ts=window.__ts||[]).push(go);if(!document.getElementById("tsjs")){window.tsReady=()=>window.__ts.splice(0).forEach(f=>f());const s=document.createElement("script");s.id="tsjs";s.async=true;s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady";document.head.appendChild(s)}}
+ return{token:()=>tok?Promise.resolve(tok):new Promise((ok,no)=>{wait.push(ok);setTimeout(()=>no(new Error("check")),20000)}),reset:()=>{tok="";if(id!==null)try{turnstile.reset(id)}catch(_){}}}};
+const sendForm=async(d,who,h)=>{try{const ts=await h.token();const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:d._kind,who,ts,subject:d._subject,replyTo:d._replyto,t:Date.now()-T0,hp:"",fields:Object.keys(d).filter(k=>k[0]!=="_"&&k!=="Form").map(k=>[k,d[k]])})});
+ const j=await r.json().catch(()=>({}));if(r.ok&&j.ok===true)return}catch(_){}finally{h.reset()}
  throw new Error("not sent")};
 const WANT={"Brand Identity":["Ready for a brand people remember?","Tell us about your business. We will create the logo, colours and look that make it instantly yours.","Build your brand"],"Prompts":["Want a prompt made for your brand?","Tell us what you sell and we will write and test a custom prompt around it.","Request a custom prompt"],_:["Like what you see? Let us make yours.","Tell us about your business and what you have in mind. We will take it from there.","Start your project"]};
 const cHref=(s,n)=>"contact.html?"+new URLSearchParams(n?{svc:s,note:n}:{svc:s}).toString();
@@ -394,7 +401,7 @@ const pline=$("pline"),psay=$("psay"),say=()=>{const on=SV.map((s,i)=>i).filter(
 const burst=el=>{if(still)return;const r=el.getBoundingClientRect();for(let i=0;i<7;i++)add(r.left+r.width*Math.random(),r.top+r.height*Math.random())};
 $("chips").addEventListener("change",e=>{const c=e.target,s=c.nextElementSibling;say();if(c.checked){s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop");burst(s)}});
 say();
-const f=$("f"),msg=$("msg"),MAIL="hello.mayaandprime@gmail.com";
+const f=$("f"),msg=$("msg"),MAIL="hello.mayaandprime@gmail.com";const hc=human(f,"contact");
 f.addEventListener("submit",async e=>{e.preventDefault();
  const picked=SV.filter((s,i)=>$("sv"+i).checked),nm=$("nm").value.trim(),em=$("em").value.trim();msg.className="";
  if(!picked.length){msg.className="err";msg.textContent="Tick at least one service. Prime refuses to guess.";return}
@@ -402,7 +409,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const fd=new FormData(f);if(fd.get("bot-field")||TOOFAST())throw new Error("bot");
   const d={_subject:"[Services] New project from "+nm+": "+picked.join(", "),"Form":"Services enquiry (contact page)",_kind:"services",_replyto:em,Name:nm,Email:em,Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
-  await sendForm(d,nm);f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
+  await sendForm(d,nm,hc);f.reset();say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
   const g=new Image();g.src="../img/hs_05_gift_box.webp";g.alt="";msg.prepend(g);burst(msg);}
  catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
   msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
@@ -420,7 +427,7 @@ const PKC=[["--lp"],["--sun"],["--mint"],["--lilac"],["--peach"],["--wine",1]];
 $("pchips").innerHTML=PK.map((s,i)=>'<label class="chip" style="--c:var('+PKC[i][0]+')'+(PKC[i][1]?";--ct:var(--cream)":"")+'"><input type="checkbox" id="pk'+i+'" value="'+s+'"><span>'+s+'</span></label>').join("");
 const pburst=el=>{if(still)return;const r=el.getBoundingClientRect();for(let i=0;i<7;i++)add(r.left+r.width*Math.random(),r.top+r.height*Math.random())};
 $("pchips").addEventListener("change",e=>{const s=e.target.nextElementSibling;if(e.target.checked){s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop");pburst(s)}});
-const pf=$("pf"),pmsg=$("pmsg"),PMAIL="hello.mayaandprime@gmail.com",EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const hpf=human($("pf"),"partnership");const pf=$("pf"),pmsg=$("pmsg"),PMAIL="hello.mayaandprime@gmail.com",EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const LINK=v=>/^@[\w.]{2,}$/.test(v)||/^(https?:\/\/)?[^\s/@]+\.[^\s/@]{2,}(\/\S*)?$/i.test(v);
 const CHECK={pnm:v=>v?"":"Please enter your full name.",pem:v=>!v?"Please enter your work email.":EM.test(v)?"":"That email address does not look right.",pco:v=>v?"":"Please enter your company or brand name.",pweb:v=>!v||LINK(v)?"":"Add a website (yourbrand.com) or a social handle (@yourbrand)."};
 const mark=id=>{const el=$(id),t=CHECK[id](el.value.trim());$("e-"+id).textContent=t;if(t)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid");return!t};
@@ -432,7 +439,7 @@ pf.addEventListener("submit",async e=>{e.preventDefault();pmsg.className="fmsg";
  const v=id=>$(id).value.trim(),kinds=PK.filter((s,i)=>$("pk"+i).checked),nm=v("pnm"),em=v("pem"),co=v("pco");
  const d={_subject:"[Partnership] Brand deal from "+co,"Form":"Brand partnership (partnerships page)",_kind:"partnership",_replyto:em,"Full name":nm,"Work email":em,"Company or brand":co,"Website or social":v("pweb")||"Not given",Industry:v("pind")||"Not said","Type of collaboration":kinds.join(", ")||"Not said","Campaign details":v("pms")||"(none)","Proposed budget":v("pbd")||"Not said","Campaign timeline":v("ptl")||"Not said"};
  const b=pf.querySelector(".send");b.disabled=true;pmsg.textContent="Sending.";
- try{await sendForm(d,nm+", "+co);
+ try{await sendForm(d,nm+", "+co,hpf);
   pf.reset();pmsg.className="fmsg ok";pmsg.textContent="Thank you, "+nm+". Your partnership enquiry for "+co+" is with us. Maya will reply to "+em+" by email.";
   const g=new Image();g.src="../img/hs_05_gift_box.webp";g.alt="";pmsg.prepend(g);pburst(pmsg)}
  catch(_){const body=Object.keys(d).filter(k=>k[0]!=="_").map(k=>k+": "+d[k]).join("\n");

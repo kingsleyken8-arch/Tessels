@@ -1,4 +1,4 @@
-// Receives the contact and partnership forms and emails them to Maya as a pink table.
+// Receives the contact and partnership forms and emails them to Maya as a black table.
 // The site's browser code posts JSON to /api/enquiry; this file checks it, saves it in the enquiries table (store.js)
 // and sends it with Cloudflare Email Service.
 import { saveEnquiry } from "./store.js";
@@ -7,8 +7,8 @@ const TO = "hello.mayaandprime@gmail.com";
 const FROM = "enquiries@mayaandprime.com";
 const SITES = ["https://mayaandprime.com", "https://www.mayaandprime.com", "https://hi.mayaprime.workers.dev"];
 const KINDS = {
-  services: { title: "New services enquiry", page: "Contact page" },
-  partnership: { title: "New brand partnership", page: "Partnerships page" },
+  services: { title: "New services enquiry", page: "Contact page", action: "contact" },
+  partnership: { title: "New brand partnership", page: "Partnerships page", action: "partnership" },
 };
 const MAX_FIELD = 5000;
 const MAX_BODY = 40000;
@@ -25,7 +25,41 @@ function when(d) {
   return `${g("day")} ${g("month")} ${g("year")}, ${g("hour")}:${g("minute")} GMT`;
 }
 
-function html(kind, rows, firstName, stamp) {
+// Cloudflare Turnstile: the browser gets a one-time pass from Cloudflare, and it is checked here before anything is saved or sent.
+// No pass, a used pass, a pass made for another form or another website: the enquiry is refused.
+async function isHuman(env, token, action, ip) {
+  const hosts = new Set(String(env.TURNSTILE_HOSTNAMES || "").split(",").map((h) => h.trim()).filter(Boolean));
+  if (!env.TURNSTILE_SECRET || !hosts.size || typeof token !== "string" || !token || token.length > 2048) return false;
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: AbortSignal.timeout(10000),
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, ...(ip ? { remoteip: ip } : {}) }),
+    });
+    if (!r.ok) return false;
+    const v = await r.json();
+    // Cloudflare's test keys send no form name back; that is allowed only on a local test copy, never on the live site.
+    const test = env.TURNSTILE_ALLOW_TEST === "1" && v.metadata?.result_with_testing_key === true;
+    return v.success === true && (v.action === action || test) && hosts.has(v.hostname);
+  } catch {
+    return false;
+  }
+}
+
+// Hot lead: a budget of $10,000 or more, or $3,000 or more with a start this week.
+const SOON = /^(immediately|within a week|as soon as possible)$/i;
+function hotness(rows) {
+  const m = new Map(rows);
+  const budget = m.get("Budget") || m.get("Proposed budget") || "";
+  const start = m.get("When to start") || m.get("Campaign timeline") || "";
+  const low = /^under/i.test(budget) ? 0 : Number((/\$([\d,]+)/.exec(budget) || [, "0"])[1].replace(/,/g, ""));
+  if (low >= 10000) return `Budget ${budget}`;
+  if (low >= 3000 && SOON.test(start.trim())) return `Budget ${budget}, start ${start.toLowerCase()}`;
+  return "";
+}
+
+function html(kind, rows, firstName, stamp, hot) {
   const k = KINDS[kind];
   const cells = rows
     .map(
@@ -41,14 +75,15 @@ function html(kind, rows, firstName, stamp) {
 <tr><td colspan="2" style="background:#141414;padding:18px 24px;border-radius:10px 10px 0 0;">
 <div style="color:#ffffff;font-size:17px;font-weight:bold;">${esc(k.title)}</div>
 <div style="color:#a3a3a3;font-size:13px;margin-top:4px;">${esc(k.page)} &middot; ${esc(stamp)}</div></td></tr>
+${hot ? `<tr><td colspan="2" style="background:#1c1200;border-top:1px solid #222222;border-left:4px solid #ff9f1a;padding:12px 20px;font-size:14px;line-height:1.45;"><span style="color:#ffb547;font-weight:bold;letter-spacing:.06em;">HOT LEAD</span><span style="color:#ededed;"> &middot; ${esc(hot)}. Reply first.</span></td></tr>` : ""}
 ${cells}
 <tr><td colspan="2" style="padding:14px 24px;font-size:12px;color:#8c8c8c;background:#0c0c0c;border-top:1px solid #222222;border-radius:0 0 10px 10px;">Press Reply to answer ${esc(firstName)} directly.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
-function text(kind, rows, firstName, stamp) {
+function text(kind, rows, firstName, stamp, hot) {
   const k = KINDS[kind];
-  return `${k.title}\n${k.page} · ${stamp}\n\n` + rows.map(([q, a]) => `${q}: ${a}`).join("\n") + `\n\nPress Reply to answer ${firstName} directly.`;
+  return `${k.title}\n${k.page} · ${stamp}\n` + (hot ? `HOT LEAD · ${hot}. Reply first.\n` : "") + `\n` + rows.map(([q, a]) => `${q}: ${a}`).join("\n") + `\n\nPress Reply to answer ${firstName} directly.`;
 }
 
 export async function handleEnquiry(request, env) {
@@ -67,6 +102,7 @@ export async function handleEnquiry(request, env) {
 
   const kind = d.kind;
   if (!KINDS[kind]) return reply(400, false, { error: "kind" });
+  if (!(await isHuman(env, d.ts, KINDS[kind].action, request.headers.get("CF-Connecting-IP")))) return reply(403, false, { error: "human" });
   const replyTo = line(d.replyTo, 254);
   if (!isEmail(replyTo)) return reply(400, false, { error: "email" });
   if (!Array.isArray(d.fields) || !d.fields.length || d.fields.length > 20) return reply(400, false, { error: "fields" });
@@ -78,11 +114,12 @@ export async function handleEnquiry(request, env) {
 
   const who = line(d.who, 80) || "Someone";
   const firstName = who.split(/[ ,]/)[0] || who;
-  const subject = line(d.subject, 180) || `${KINDS[kind].title} from ${who}`;
+  const hot = hotness(rows);
+  const subject = (hot ? "[HOT] " : "") + (line(d.subject, 180) || `${KINDS[kind].title} from ${who}`);
   const stamp = when(new Date());
 
   let saved = false;
-  try { saved = await saveEnquiry(env, kind, replyTo, rows); } catch (e) { console.log("enquiry save failed", e?.message); }
+  try { saved = await saveEnquiry(env, kind, replyTo, rows, hot ? "hot" : "normal"); } catch (e) { console.log("enquiry save failed", e?.message); }
 
   try {
     const r = await env.EMAIL.send({
@@ -90,8 +127,8 @@ export async function handleEnquiry(request, env) {
       to: TO,
       replyTo: { email: replyTo, name: who },
       subject,
-      html: html(kind, rows, firstName, stamp),
-      text: text(kind, rows, firstName, stamp),
+      html: html(kind, rows, firstName, stamp, hot),
+      text: text(kind, rows, firstName, stamp, hot),
     });
     return reply(200, true, { id: r?.messageId, saved });
   } catch (e) {
