@@ -235,3 +235,5 @@
 .mh-phone.cur .mh-strip{animation:mhSlide4 8s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes mhSlide4{0%,22%{transform:translateX(0)}28%,47%{transform:translateX(-100%)}53%,72%{transform:translateX(-200%)}78%,100%{transform:translateX(-300%)}}
 @media (prefers-reduced-motion:reduce){.mh-phone.cur .mh-strip{animation:none}}
+/* upright tablets: narrow text column, keep each half of the heading on one line */
+@media (min-width:701px) and (max-width:900px){.mh h1{font-size:calc(7.4vw - 22px)}}
