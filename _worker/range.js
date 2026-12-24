@@ -53,10 +53,14 @@ function slice(body, start, end, ctx) {
 }
 
 import { handleEnquiry } from "./enquiry.js";
+import { handleEnquiriesPage } from "./store.js";
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname === "/api/enquiry") return handleEnquiry(request, env);
+    const path = new URL(request.url).pathname;
+    if (path === "/api/enquiry") return handleEnquiry(request, env);
+    if (path === "/enquiries" || path === "/enquiries/") return handleEnquiriesPage(request, env, false);
+    if (path === "/enquiries.csv") return handleEnquiriesPage(request, env, true);
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 200 || (request.method !== "GET" && request.method !== "HEAD")) return res;
 

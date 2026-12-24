@@ -1,5 +1,7 @@
 // Receives the contact and partnership forms and emails them to Maya as a pink table.
-// The site's browser code posts JSON to /api/enquiry; this file checks it and sends it with Cloudflare Email Service.
+// The site's browser code posts JSON to /api/enquiry; this file checks it, saves it in the enquiries table (store.js)
+// and sends it with Cloudflare Email Service.
+import { saveEnquiry } from "./store.js";
 
 const TO = "hello.mayaandprime@gmail.com";
 const FROM = "enquiries@mayaandprime.com";
@@ -79,6 +81,9 @@ export async function handleEnquiry(request, env) {
   const subject = line(d.subject, 180) || `${KINDS[kind].title} from ${who}`;
   const stamp = when(new Date());
 
+  let saved = false;
+  try { saved = await saveEnquiry(env, kind, replyTo, rows); } catch (e) { console.log("enquiry save failed", e?.message); }
+
   try {
     const r = await env.EMAIL.send({
       from: { email: FROM, name: `${who} via Maya and Prime` },
@@ -88,9 +93,10 @@ export async function handleEnquiry(request, env) {
       html: html(kind, rows, firstName, stamp),
       text: text(kind, rows, firstName, stamp),
     });
-    return reply(200, true, { id: r?.messageId });
+    return reply(200, true, { id: r?.messageId, saved });
   } catch (e) {
     console.log("enquiry email failed", e?.code, e?.message);
-    return reply(502, false, { error: "send" });
+    // The enquiry is still safe in the table, so the visitor is told it arrived.
+    return saved ? reply(200, true, { saved, emailed: false }) : reply(502, false, { error: "send" });
   }
 }
