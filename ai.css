@@ -114,3 +114,27 @@
 @media(max-width:800px){.svcg{grid-template-columns:minmax(0,1fr)}.prom5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.aip7,.pk4,.prom5{grid-template-columns:minmax(0,1fr)}.aip7 .ocard:last-child{grid-column:auto}.svc ul{grid-template-columns:minmax(0,1fr)}.anav .send,.anav .aback{flex:1}}
 .pccard .amicro{font-size:14px;line-height:1.5;margin:14px 0 0;opacity:.8}
+/* coloured sections run edge to edge on this page */
+#top.aimain{padding-left:0!important;padding-right:0!important}
+.aisvc::before{display:none}
+/* services as full-width rows: coloured panel left, details right */
+.svcg{grid-template-columns:minmax(0,1fr)!important;gap:20px}
+.svc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);padding:0;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.svh{position:relative;background:var(--c);padding:28px 28px 0;display:flex;flex-direction:column;align-items:flex-start;min-height:240px}
+.svh small{background:var(--card);margin-bottom:16px}
+.svh h3{font-size:clamp(24px,2.3vw,32px);line-height:1.08;margin:0;max-width:14ch}
+.svh img{align-self:flex-end;margin-top:auto;max-height:150px;width:auto;transform:translateY(8px);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.svc:hover{transform:translateY(-4px)}
+.svc:hover .svh img{transform:translateY(4px) rotate(-5deg) scale(1.05)}
+.svb{padding:30px 32px 28px;display:flex;flex-direction:column;justify-content:center}
+.svb>p:first-child{font-size:18px;line-height:1.5;margin-bottom:16px}
+.svb ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svb .fix{margin-top:4px}
+@media(max-width:800px){.svc{grid-template-columns:minmax(0,1fr)}.svh{min-height:0;flex-direction:row;align-items:center;gap:14px;padding:22px 22px 0;flex-wrap:wrap}.svh small{width:100%;margin-bottom:4px;flex:none;width:max-content}.svh h3{flex:1;min-width:0;padding-bottom:20px}.svh img{max-height:110px;margin-top:0}.svb{padding:22px}}
+@media(max-width:640px){.svb ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){
+ .svh{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 10px;padding:20px 20px 0}
+ .svh small{grid-column:1/-1;justify-self:start;width:auto;margin-bottom:12px}
+ .svh h3{max-width:none;padding-bottom:20px;font-size:24px}
+ .svh img{max-height:96px;align-self:end;transform:translateY(6px)}
+}
