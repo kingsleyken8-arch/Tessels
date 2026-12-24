@@ -361,6 +361,7 @@ span.tmi{background:var(--sun)}
  .tmg::-webkit-scrollbar{display:none}
  .tmrow,.tmtrack{display:contents}
  .tm.cl{display:none}
+ .tmg .tm{order:3}.tmg .tm.m1{order:1}.tmg .tm.m2{order:2}
  .tm{flex:0 0 84%;width:auto;scroll-snap-align:center;padding:26px 22px 22px}
  .tm:hover{transform:none;box-shadow:none}
  .tm blockquote{font-size:15.5px;line-height:1.55}
