@@ -22,6 +22,6 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/api/*", "/ig", "/ig/", "/tt", "/tt/", "/x", "/x/", "/fb", "/fb/", "/yt", "/yt/", "/vid/*", "/hero_maya.mp4", "/hero_prime.mp4", "/new/hero_maya.mp4", "/new/hero_prime.mp4"]
+    "run_worker_first": ["/", "/api/*", "/vid/*", "/hero_maya.mp4", "/hero_prime.mp4", "/new/hero_maya.mp4", "/new/hero_prime.mp4"]
   }
 }

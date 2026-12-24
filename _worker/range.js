@@ -53,10 +53,8 @@ function slice(body, start, end, ctx) {
 }
 
 import { handleEnquiry } from "./enquiry.js";
-import { countClick } from "./store.js";
+import { countVisit } from "./store.js";
 
-// Short links for the social bios, e.g. mayaandprime.com/ig. Each visit is counted, then sent to the homepage.
-const SHORT = { "/ig": "instagram", "/tt": "tiktok", "/x": "x", "/fb": "facebook", "/yt": "youtube" };
 // Link previews and crawlers are not people, so they are not counted.
 const ROBOT = /bot|crawl|spider|preview|facebookexternalhit|embed|fetch|curl|wget|python|headless/i;
 
@@ -85,16 +83,10 @@ export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path === "/api/enquiry") return handleEnquiry(request, env);
-    const short = SHORT[path.toLowerCase().replace(/\/$/, "")];
     const human = !ROBOT.test(request.headers.get("User-Agent") || "") && !request.headers.get("Sec-Purpose");
-    if (short) {
-      if (human) ctx.waitUntil(countClick(env, short).catch((e) => console.log("click count failed", e?.message)));
-      // The short cookie stops the homepage from counting the same visit a second time.
-      return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store", "Set-Cookie": "mp_short=1; Max-Age=30; Path=/; Secure; SameSite=Lax" } });
-    }
-    if (path === "/" && request.method === "GET" && human && !/(^|;\s*)mp_short=1/.test(request.headers.get("Cookie") || "")) {
+    if (path === "/" && request.method === "GET" && human) {
       const from = source(request);
-      if (from) ctx.waitUntil(countClick(env, from).catch((e) => console.log("visit count failed", e?.message)));
+      if (from) ctx.waitUntil(countVisit(env, from).catch((e) => console.log("visit count failed", e?.message)));
     }
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 200 || (request.method !== "GET" && request.method !== "HEAD")) return res;

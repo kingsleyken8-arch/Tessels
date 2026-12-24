@@ -40,16 +40,16 @@ export const contactArgs = (kind, email, name, company, interest, budget, priori
 };
 
 // One row per source per day: how many homepage visits came from Instagram, TikTok, X, Facebook, YouTube, Google, other sites or direct.
-const CLICKS = `CREATE TABLE IF NOT EXISTS link_clicks (
-  day TEXT NOT NULL, link TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY (day, link)
+const VISITS = `CREATE TABLE IF NOT EXISTS visits (
+  day TEXT NOT NULL, source TEXT NOT NULL, visits INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, source)
 )`;
 let ready = false;
 async function prepare(db) {
   if (ready) return;
   await db.prepare(SCHEMA).run();
   await db.prepare("CREATE INDEX IF NOT EXISTS enquiries_created ON enquiries(created_at)").run();
-  await db.prepare(CLICKS).run();
+  await db.prepare(VISITS).run();
   await db.prepare(CONTACTS).run();
   ready = true;
 }
@@ -78,10 +78,10 @@ export async function saveEnquiry(env, kind, replyTo, rows, priority) {
   return true;
 }
 
-export async function countClick(env, link) {
+export async function countVisit(env, source) {
   if (!env.DB) return;
   await prepare(env.DB);
   await env.DB.prepare(
-    "INSERT INTO link_clicks (day, link, clicks) VALUES (?1, ?2, 1) ON CONFLICT (day, link) DO UPDATE SET clicks = clicks + 1",
-  ).bind(new Date().toISOString().slice(0, 10), link).run();
+    "INSERT INTO visits (day, source, visits) VALUES (?1, ?2, 1) ON CONFLICT (day, source) DO UPDATE SET visits = visits + 1",
+  ).bind(new Date().toISOString().slice(0, 10), source).run();
 }
