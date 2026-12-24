@@ -46,16 +46,16 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
  document.querySelectorAll(".sxi").forEach(x=>{if(x!==it){x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")}});
  const now=wide?true:!open;it.classList.toggle("on",now);b.setAttribute("aria-expanded",String(now))}));
 
-/* monthly content calculator: prices per item, 4 weeks a month */
-(()=>{const RATE={v15:180,v30:300,min:600,img:50},MAX={mcv:5,mci:7,mcm:10},MIN={mcm:1},W=4,go=$("mcgo");if(!go)return;
+/* monthly content calculator: counts and prices per month */
+(()=>{const RATE={v15:180,v30:300,min:600,img:50},MAX={mcv:20,mci:30,mcm:10},MIN={mcm:1},go=$("mcgo");if(!go)return;
  const n=id=>+$(id).value,money=x=>"$"+x.toLocaleString("en-US"),pl=(c,a,b)=>c+" "+(c===1?a:b);
- const upd=()=>{const v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*W*vr,pi=i*W*RATE.img,t=pv+pi,wk=v+i;
-  $("mcprice").textContent=money(t);$("mcsum").textContent=pl(wk,"post","posts")+" a week, about "+wk*W+" a month.";
-  $("mcbv").textContent=pl(v*W,"video","videos")+(v?" ("+lab+")":"");$("mcmr").hidden=!(len==="c"&&v);$("mcbvp").textContent=money(pv);
-  $("mcbi").textContent=pl(i*W,"image","images");$("mcbip").textContent=money(pi);
-  document.querySelectorAll(".mcb").forEach(b=>{const id=b.dataset.t,d=+b.dataset.d,c=n(id);b.disabled=id==="mcm"?(d<0?c<=MIN.mcm:c>=MAX.mcm):d<0?(c===0||(c+(id==="mcv"?n("mci"):n("mcv"))===1)):c>=MAX[id]});
-  go.dataset.pkg="Monthly Content: "+[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ")+" a week, about "+money(t)+" a month";$("mcvl").classList.toggle("off",!v)};
  const f2=()=>document.querySelector('input[name="mclen"]:checked');
+ const upd=()=>{const v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*vr,pi=i*RATE.img,t=pv+pi,tot=v+i,wk=Math.round(tot/4);
+  $("mcprice").textContent=money(t);$("mcsum").textContent=pl(tot,"post","posts")+" a month"+(tot>=4?", about "+wk+" a week.":".");
+  $("mcbv").textContent=pl(v,"video","videos")+(v?" ("+lab+")":"");$("mcmr").hidden=!(len==="c"&&v);$("mcbvp").textContent=money(pv);
+  $("mcbi").textContent=pl(i,"image","images");$("mcbip").textContent=money(pi);
+  document.querySelectorAll(".mcb").forEach(b=>{const id=b.dataset.t,d=+b.dataset.d,c=n(id);b.disabled=id==="mcm"?(d<0?c<=MIN.mcm:c>=MAX.mcm):d<0?(c===0||(c+(id==="mcv"?n("mci"):n("mcv"))===1)):c>=MAX[id]});
+  go.dataset.pkg="Monthly Content: "+[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ")+" a month, estimated at "+money(t)+" a month";$("mcvl").classList.toggle("off",!v)};
  document.querySelectorAll(".mcb").forEach(b=>b.addEventListener("click",()=>{const o=$(b.dataset.t);o.value=o.textContent=String(Math.max(MIN[b.dataset.t]||0,Math.min(MAX[b.dataset.t],n(b.dataset.t)+(+b.dataset.d))));upd()}));
  document.querySelectorAll('input[name="mclen"]').forEach(r=>r.addEventListener("change",upd));upd()})();
 
