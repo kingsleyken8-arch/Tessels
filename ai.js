@@ -52,20 +52,20 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
  const now=wide?true:!open;it.classList.toggle("on",now);b.setAttribute("aria-expanded",String(now))}));
 
 /* content calculator: monthly plan or one-off order */
-(()=>{const RATES={m:{v15:180,v30:300,min:600,img:50},o:{v15:250,v30:400,min:800,img:80}},MAX={mcv:20,mci:30,mcm:10},MIN={mcm:1},go=$("mcgo");if(!go)return;
+(()=>{const FT=0.5,RATES={m:{v15:180,v30:300,min:600,img:50},o:{v15:250,v30:400,min:800,img:80}},MAX={mcv:20,mci:30,mcm:10},MIN={mcm:1},go=$("mcgo");if(!go)return;
  const n=id=>+$(id).value,money=x=>"$"+x.toLocaleString("en-US"),pl=(c,a,b)=>c+" "+(c===1?a:b);
  const f2=()=>document.querySelector('input[name="mclen"]:checked'),md=()=>document.querySelector('input[name="mcmode"]:checked').value;
- const upd=()=>{const mo=md(),RATE=RATES[mo],one=mo==="o",v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*vr,pi=i*RATE.img,t=pv+pi,tot=v+i,wk=Math.round(tot/4);
+ const upd=()=>{const mo=md(),RATE=RATES[mo],one=mo==="o",v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*vr,pi=i*RATE.img,fast=$("mcfast").checked,fx=fast?Math.round((pv+pi)*FT):0,t=pv+pi+fx,tot=v+i,wk=Math.round(tot/4);
   $("mcprice").textContent=money(t);$("mcsum").textContent=one?pl(tot,"piece","pieces")+" of content, paid once.":pl(tot,"post","posts")+" a month"+(tot>=4?", about "+wk+" a week.":".");$("mcper").textContent=one?"one-off":"/month";$("mcinc").textContent=one?"Creative direction":"Content plan and creative direction";$("mctg").textContent=one?"Your order":"Your plan";$("mcgot").textContent=one?"Get this one-off order":"Get this content plan";$("mcnt").textContent=one?"One-off price.":"Estimated monthly price.";$("mcmh").textContent=one?"A single order, with no monthly commitment. One-off pieces cost more than a monthly plan.":"Regular content every month at our best rates.";document.getElementById("content-plan").classList.toggle("one",one);
   $("mcbv").textContent=pl(v,"video","videos")+(v?" ("+lab+")":"");$("mcmr").hidden=!(len==="c"&&v);$("mcbvp").textContent=money(pv);
-  $("mcbi").textContent=pl(i,"image","images");$("mcbip").textContent=money(pi);
+  $("mcbi").textContent=pl(i,"image","images");$("mcbip").textContent=money(pi);$("mcbfr").hidden=!fast;$("mcbfp").textContent=money(fx);$("content-plan").classList.toggle("fast",fast);
   document.querySelectorAll(".mcb").forEach(b=>{const id=b.dataset.t,d=+b.dataset.d,c=n(id);b.disabled=id==="mcm"?(d<0?c<=MIN.mcm:c>=MAX.mcm):d<0?(c===0||(c+(id==="mcv"?n("mci"):n("mcv"))===1)):c>=MAX[id]});
-  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");go.dataset.pkg=one?"One-off content: "+what+", estimated at "+money(t):"Monthly Content: "+what+" a month, estimated at "+money(t)+" a month";if(window.mpSyncPkg)mpSyncPkg(go.dataset.pkg);$("mcvl").classList.toggle("off",!v);document.querySelectorAll(".mcq button").forEach(c=>{const on=n(c.dataset.t)===+c.dataset.v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})};
+  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");const ft=fast?" with fast track":"";go.dataset.pkg=one?"One-off content"+ft+": "+what+", estimated at "+money(t):"Monthly Content"+ft+": "+what+" a month, estimated at "+money(t)+" a month";if(window.mpSyncPkg)mpSyncPkg(go.dataset.pkg);$("mcvl").classList.toggle("off",!v);document.querySelectorAll(".mcq button").forEach(c=>{const on=n(c.dataset.t)===+c.dataset.v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})};
  const setv=(id,x)=>{const lo=MIN[id]||0;x=Math.max(lo,Math.min(MAX[id],Math.round(+x||0)));const other=id==="mcv"?"mci":id==="mci"?"mcv":null;if(other&&x===0&&n(other)===0)x=1;$(id).value=String(x);upd()};
  document.querySelectorAll(".mcb").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,n(b.dataset.t)+(+b.dataset.d))));
  document.querySelectorAll(".mcq button").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,+b.dataset.v)));
  document.querySelectorAll(".mcnum").forEach(i=>{i.addEventListener("input",()=>{if(i.value!=="")setv(i.id,i.value)});i.addEventListener("blur",()=>setv(i.id,i.value));i.addEventListener("focus",()=>i.select());i.addEventListener("keydown",e=>{if(e.key==="Enter")i.blur()})});
- document.querySelectorAll('input[name="mclen"],input[name="mcmode"]').forEach(r=>r.addEventListener("change",upd));upd()})();
+ document.querySelectorAll('input[name="mclen"],input[name="mcmode"],#mcfast').forEach(r=>r.addEventListener("change",upd));upd()})();
 
 /* sending */
 let busy=false;const msg=$("amsg"),send=$("asend");
@@ -74,9 +74,9 @@ f.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;
  busy=true;send.disabled=true;send.textContent="Sending...";msg.className="fmsg";msg.textContent="";
  const nm=v("anm"),bn=v("abn"),em=v("aem"),or=(id,d)=>v(id)||d;
  let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_){}
- const fields=[["Full name",nm],["Business name",bn],["Email",em],["Website or social",or("aweb","Not given")],["What the business does",v("ado")],["Business stage",or("ast","Not said")],["Help with",helps().join("\n")],["Using AI now",or("aai","Not said")],["Tools and platforms",or("atl","Not given")],["Budget",or("abd","Not said")],["When to start",or("atm","Not said")],["Anything else",or("amo","Not given")],["Package picked",pkg||"None"],["Device time zone",tz||"Not known"]];
+ const fields=[["Full name",nm],["Business name",bn],["Email",em],["Website or social",or("aweb","Not given")],["What the business does",v("ado")],["Business stage",or("ast","Not said")],["Help with",helps().join("\n")],["Using AI now",or("aai","Not said")],["Tools and platforms",or("atl","Not given")],["Budget",or("abd","Not said")],["When to start",or("atm","Not said")],["Anything else",or("amo","Not given")],["Package picked",pkg||"None"],["Fast track",/with fast track/.test(pkg)?"YES, wants fast track":"No"],["Device time zone",tz||"Not known"]];
  let ok=false;
- try{const ts=await token();const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"ai",who:nm+", "+bn,ts,subject:"[AI Solutions] AI enquiry from "+nm+", "+bn,replyTo:em,t:Date.now()-T0,hp:$("ahoney").value,fields})});
+ try{const ts=await token();const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"ai",who:nm+", "+bn,ts,subject:(/with fast track/.test(pkg)?"[FAST TRACK] ":"")+"[AI Solutions] AI enquiry from "+nm+", "+bn,replyTo:em,t:Date.now()-T0,hp:$("ahoney").value,fields})});
   const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok===true}catch(_){}finally{resetTs()}
  if(ok){$("abody").innerHTML='<div class="adone"><img src="img/st_09_in_full_bloom.webp" alt="" width="200" height="180"><h3>Your enquiry is on its way.</h3><p>Thank you for telling us about your business. We will review your requirements and get back to you by email with the next steps.</p><a class="btn" href="./"><span>Back to Maya &amp; Prime</span></a></div>';$("abody").scrollIntoView({behavior:"smooth",block:"center"});return}
  busy=false;send.disabled=false;send.textContent="Submit my enquiry";msg.className="fmsg err";

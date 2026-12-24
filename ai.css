@@ -388,3 +388,16 @@
 /* "you picked" line: change link */
 .apchg{display:inline-block;margin-left:4px;font-weight:600;color:var(--wine);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .apchg:hover{text-decoration-thickness:2px}
+/* calculator: fast track switch in the order box */
+.mcft{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+.mcft:hover{background:rgba(255,255,255,.15)}
+.mcft input{position:absolute;opacity:0;pointer-events:none}
+.mcftsw{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.3);transition:background .2s;margin-top:1px}
+.mcftsw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.mcft input:checked+.mcftsw{background:var(--sun)}
+.mcft input:checked+.mcftsw::after{transform:translateX(18px);background:var(--wine)}
+.mcft input:focus-visible+.mcftsw{outline:2px solid #fff;outline-offset:2px}
+.mcftt b{display:block;font:600 15px/1.2 var(--sans)}
+.mcftt small{display:block;font-size:13px;line-height:1.4;opacity:.85;margin-top:3px}
+#content-plan.fast .mcft{background:rgba(255,255,255,.18);border-color:var(--sun)}
+.mcbr li[hidden]{display:none}
