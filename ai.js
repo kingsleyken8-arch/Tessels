@@ -47,7 +47,7 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
  const now=wide?true:!open;it.classList.toggle("on",now);b.setAttribute("aria-expanded",String(now))}));
 
 /* monthly content calculator: prices per item, 4 weeks a month */
-(()=>{const RATE={v15:180,v30:300,min:600,img:60},MAX={mcv:5,mci:7,mcm:10},MIN={mcm:1},W=4,go=$("mcgo");if(!go)return;
+(()=>{const RATE={v15:180,v30:300,min:600,img:50},MAX={mcv:5,mci:7,mcm:10},MIN={mcm:1},W=4,go=$("mcgo");if(!go)return;
  const n=id=>+$(id).value,money=x=>"$"+x.toLocaleString("en-US"),pl=(c,a,b)=>c+" "+(c===1?a:b);
  const upd=()=>{const v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*W*vr,pi=i*W*RATE.img,t=pv+pi,wk=v+i;
   $("mcprice").textContent=money(t);$("mcsum").textContent=pl(wk,"post","posts")+" a week, about "+wk*W+" a month.";
