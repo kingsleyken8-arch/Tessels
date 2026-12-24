@@ -1,4 +1,4 @@
-/* AI Solutions page: the eight-step enquiry form. Sends to /api/enquiry as kind "ai". */
+/* AI Solutions page: the six-step enquiry form. Sends to /api/enquiry as kind "ai". */
 (function(){
 const f=document.getElementById("af");if(!f)return;
 const $=id=>document.getElementById(id),T0=Date.now(),MAIL="hello.mayaandprime@gmail.com",EM=/^[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+$/;
@@ -21,7 +21,6 @@ const check=i=>{let bad=null;const need=(id,msg)=>{if(!v(id)){err(id,msg);bad=ba
   if(!v("aem")){err("aem","Please enter your email address.");bad=bad||$("aem")}else if(!EM.test(v("aem"))){err("aem","Please check your email address. It should look like name@example.com.");bad=bad||$("aem")}else err("aem","")}
  if(i===1)need("ado","Please tell us briefly what your business does.");
  if(i===2){if(!helps().length){$("e-ahelp").textContent="Please choose at least one option. If you are not sure, choose the last one.";bad=f.querySelector('input[name="help"]')}else $("e-ahelp").textContent=""}
- if(i===3)need("ach","Please tell us what is happening in your business right now.");
  if(bad)bad.focus();return !bad};
 f.addEventListener("input",e=>{const id=e.target.id;if(id&&$("e-"+id)&&$("e-"+id).textContent)err(id,"");if(e.target.name==="help")$("e-ahelp").textContent=""});
 
@@ -54,7 +53,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;
  busy=true;send.disabled=true;send.textContent="Sending...";msg.className="fmsg";msg.textContent="";
  const nm=v("anm"),bn=v("abn"),em=v("aem"),or=(id,d)=>v(id)||d;
  let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_){}
- const fields=[["Full name",nm],["Business name",bn],["Email",em],["Website or social",or("aweb","Not given")],["What the business does",v("ado")],["Business stage",or("ast","Not said")],["Help with",helps().join("\n")],["Biggest challenge",v("ach")],["Using AI now",or("aai","Not said")],["Tools and platforms",or("atl","Not given")],["Goals",or("agl","Not given")],["Budget",or("abd","Not said")],["When to start",or("atm","Not said")],["Anything else",or("amo","Not given")],["Package picked",pkg||"None"],["Device time zone",tz||"Not known"]];
+ const fields=[["Full name",nm],["Business name",bn],["Email",em],["Website or social",or("aweb","Not given")],["What the business does",v("ado")],["Business stage",or("ast","Not said")],["Help with",helps().join("\n")],["Using AI now",or("aai","Not said")],["Tools and platforms",or("atl","Not given")],["Budget",or("abd","Not said")],["When to start",or("atm","Not said")],["Anything else",or("amo","Not given")],["Package picked",pkg||"None"],["Device time zone",tz||"Not known"]];
  let ok=false;
  try{const ts=await token();const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"ai",who:nm+", "+bn,ts,subject:"[AI Solutions] AI enquiry from "+nm+", "+bn,replyTo:em,t:Date.now()-T0,hp:$("ahoney").value,fields})});
   const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok===true}catch(_){}finally{resetTs()}

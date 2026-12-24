@@ -238,3 +238,12 @@
 .sxbody .btn:hover{background:var(--ink)!important}
 .sxbody .btn:hover::after{transform:translateX(4px) rotate(45deg)}
 @media (max-width:640px){.sxl{grid-template-columns:minmax(0,1fr)}.sxbody .btn{width:100%;justify-content:center}}
+/* form step 3: larger text on wider screens */
+@media (min-width:701px){
+ .ahelp legend{font-size:16px;margin-bottom:14px}
+ .aopts{gap:10px}
+ .aopt{font-size:17px;line-height:1.4;padding:15px 18px;gap:14px}
+ .aopt input{width:20px;height:20px;margin-top:2px}
+}
+@media (min-width:701px){.form .aopt{font:400 17px/1.4 var(--sans)}}
+.form .aopt{font-weight:400}
