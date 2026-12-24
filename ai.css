@@ -450,3 +450,12 @@
 .sxgrid .sxl{display:block;columns:2;column-gap:20px}
 .sxgrid .sxl li{display:flex;break-inside:avoid;margin:0 0 10px}
 @media (max-width:820px){.sxgrid .sxl{columns:1}}
+/* video length quick picks */
+.mclq label{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mclq input{position:absolute;opacity:0;pointer-events:none}
+.mclq span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(184,42,86,.25);background:#fff;color:var(--ink);font:500 14px/1 var(--sans);white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}
+.mclq label:hover span{border-color:var(--wine)}
+.mclq input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff}
+.mclq input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
+#mcvl .mclq{max-width:360px}
+@media (max-width:820px){.mclq span{height:40px;font-size:15px;padding:0 13px}#mcvl .mclq{max-width:none}}
