@@ -753,3 +753,15 @@ footer ul a:hover,footer p a:hover,.copy a:hover{color:var(--sun)}
 .ctyp li.on{background:#FDE3EE}
 .ctyp li[aria-selected=true]{font-weight:800}
 .ctyn{margin:10px 12px 6px;font-size:15px}
+/* contact: content plan carried over from the AI Solutions calculator */
+.cplan{margin:0 0 22px;padding:16px 20px;border-radius:18px;background:var(--lp);border:1px solid rgba(184,42,86,.18);color:var(--ink)}
+.cplan[hidden]{display:none}
+.cplt{display:block;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:8px}
+.cplan p{margin:0 0 8px;font-size:15px;line-height:1.5}
+.cplan a{color:var(--wine);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.tlft{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--wine)}
+.tlft[hidden]{display:none}
+label.f[hidden]{display:none}
+#f .grid2{align-items:start}
+#f .fw{margin-top:16px}
+#f .psay{display:none!important}

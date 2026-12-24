@@ -60,12 +60,16 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
   $("mcbv").textContent=pl(v,"video","videos")+(v?" ("+lab+")":"");$("mcmr").hidden=!(len==="c"&&v);$("mcbvp").textContent=money(pv);
   $("mcbi").textContent=pl(i,"image","images");$("mcbip").textContent=money(pi);$("mcbfr").hidden=!fast;$("mcbfp").textContent=money(fx);$("content-plan").classList.toggle("fast",fast);
   document.querySelectorAll(".mcb").forEach(b=>{const id=b.dataset.t,d=+b.dataset.d,c=n(id);b.disabled=id==="mcm"?(d<0?c<=MIN.mcm:c>=MAX.mcm):d<0?(c===0||(c+(id==="mcv"?n("mci"):n("mcv"))===1)):c>=MAX[id]});
-  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");const ft=fast?" with fast track":"";go.dataset.pkg=one?"One-off content"+ft+": "+what+", estimated at "+money(t):"Monthly Content"+ft+": "+what+" a month, estimated at "+money(t)+" a month";if(window.mpSyncPkg)mpSyncPkg(go.dataset.pkg);$("mcvl").classList.toggle("off",!v);document.querySelectorAll(".mcq button").forEach(c=>{const on=n(c.dataset.t)===+c.dataset.v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})};
+  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");const ft=fast?" with fast track":"";go.dataset.pkg=one?"One-off content"+ft+": "+what+", estimated at "+money(t):"Monthly Content"+ft+": "+what+" a month, estimated at "+money(t)+" a month";go.href="contact.html?"+new URLSearchParams({v,i,len,m,mode:mo,fast:fast?1:0,price:t,plan:go.dataset.pkg}).toString()+"#f";$("mcvl").classList.toggle("off",!v);document.querySelectorAll(".mcq button").forEach(c=>{const on=n(c.dataset.t)===+c.dataset.v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})};
  const setv=(id,x)=>{const lo=MIN[id]||0;x=Math.max(lo,Math.min(MAX[id],Math.round(+x||0)));const other=id==="mcv"?"mci":id==="mci"?"mcv":null;if(other&&x===0&&n(other)===0)x=1;$(id).value=String(x);upd()};
  document.querySelectorAll(".mcb").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,n(b.dataset.t)+(+b.dataset.d))));
  document.querySelectorAll(".mcq button").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,+b.dataset.v)));
  document.querySelectorAll(".mcnum").forEach(i=>{i.addEventListener("input",()=>{if(i.value!=="")setv(i.id,i.value)});i.addEventListener("blur",()=>setv(i.id,i.value));i.addEventListener("focus",()=>i.select());i.addEventListener("keydown",e=>{if(e.key==="Enter")i.blur()})});
- document.querySelectorAll('input[name="mclen"],input[name="mcmode"],#mcfast').forEach(r=>r.addEventListener("change",upd));upd()})();
+ document.querySelectorAll('input[name="mclen"],input[name="mcmode"],#mcfast').forEach(r=>r.addEventListener("change",upd));
+ /* coming back from the contact page with a plan: restore it */
+ {const q=new URLSearchParams(location.search);if(q.has("v")){const cl=(id,x)=>{$(id).value=String(Math.max(MIN[id]||0,Math.min(MAX[id],Math.round(+x||0))))};cl("mcv",q.get("v"));cl("mci",q.get("i"));cl("mcm",q.get("m")||1);if(n("mcv")+n("mci")===0)$("mci").value="1";
+  const L=document.querySelector('input[name="mclen"][value="'+(q.get("len")||"15")+'"]'),M=document.querySelector('input[name="mcmode"][value="'+(q.get("mode")==="o"?"o":"m")+'"]');if(L)L.checked=true;if(M)M.checked=true;$("mcfast").checked=q.get("fast")==="1"}}
+ upd()})();
 
 /* sending */
 let busy=false;const msg=$("amsg"),send=$("asend");

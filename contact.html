@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&display=swap">
-<link rel="stylesheet" href="site.css?v=20261218a">
+<link rel="stylesheet" href="site.css?v=20261224a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap">
 <link rel="stylesheet" href="brunch.css?v=49">
 </head>
@@ -45,20 +45,22 @@
         <img class="cst c2" src="img/hs_12_big_bow.webp" alt="" width="480" height="581" loading="lazy" aria-hidden="true">
       </div>
       <div>
-        <fieldset><legend>What do you need? Tick at least one.</legend><div class="chips" id="chips"></div>
+        <div class="cplan" id="cplan" hidden><span class="cplt">Your content plan</span><p id="cplv"></p><a id="cplc" href="ai-solutions.html#content-plan">Change your plan</a></div><fieldset><legend>What do you need? Tick at least one.</legend><div class="chips" id="chips"></div>
           <div class="psay" id="psay"><img src="img/prime_head.webp" alt="" width="144" height="144"><p><b>Prime says</b><span id="pline">Tick something. I will wait. Briefly.</span></p></div></fieldset>
         <div class="grid2">
           <label class="f" for="nm">Your name<input type="text" id="nm" name="name" autocomplete="name"></label>
           <label class="f" for="em">Email<input type="email" id="em" name="email" autocomplete="email"></label>
           <div class="f cty" id="cty"><span id="ctyl">Country</span>
-            <button type="button" class="ctyb" id="ctyb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ctyl ctyv"><i class="flg" id="ctyf" hidden></i><span id="ctyv">Pick your country</span><span class="tzo" id="ctyz"></span></button>
+            <button type="button" class="ctyb" id="ctyb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ctyl ctyv"><i class="flg" id="ctyf" hidden></i><span id="ctyv">Country/Timezone</span><span class="tzo" id="ctyz"></span></button>
             <input type="hidden" name="country" id="ctyh">
             <div class="ctyp" id="ctyp" hidden><input type="text" id="ctys" placeholder="Search countries" autocomplete="off" spellcheck="false" aria-label="Search countries" aria-controls="ctyo" aria-autocomplete="list"><ul id="ctyo" role="listbox" aria-labelledby="ctyl"></ul><p class="ctyn" id="ctyn" hidden>No country by that name.</p></div>
           </div>
-          <label class="f" for="bd">Budget<select id="bd" name="budget"><option>Under $1,000</option><option selected>$1,000 to $3,000</option><option>$3,000 to $10,000</option><option>$10,000 to $20,000</option><option>$20,000 to $50,000</option><option>$50,000 and above</option><option>Not sure yet</option></select></label>
-          <label class="f" for="tl">When would you like to get started?<select id="tl" name="timeline"><option>Immediately</option><option>Within a week</option><option>Within 2–4 weeks</option><option>Within 1–3 months</option><option>Just exploring</option></select></label>
+          
+          
           <label class="f" for="src">Where did you find us?<select id="src" name="found_us"><option value="">Select...</option><option>Instagram</option><option>TikTok</option><option>X (Twitter)</option><option>YouTube</option><option>Facebook</option><option>Google</option><option>A friend told me</option></select></label>
         </div>
+        <label class="f fw" id="bdl" for="bd">Budget<select id="bd" name="budget"><option>Under $1,000</option><option selected>$1,000 to $3,000</option><option>$3,000 to $10,000</option><option>$10,000 to $20,000</option><option>$20,000 to $50,000</option><option>$50,000 and above</option><option>Not sure yet</option></select></label>
+        <label class="f fw" for="tl">When would you like to get started?<select id="tl" name="timeline"><option>Immediately</option><option>Within a week</option><option>Within 2–4 weeks</option><option>Within 1–3 months</option><option>Just exploring</option></select><small class="tlft" id="tlft" hidden>You chose fast track, so we will start as soon as possible.</small></label>
         <label class="f" for="ms" style="margin-top:16px">Tell us about the project<textarea id="ms" name="message" placeholder="What is it, and who is it for?"></textarea></label>
         <div class="sendrow"><button class="send" type="submit">Send it to Prime</button><img class="cst c4" src="img/hs_12_big_bow.webp" alt="" width="480" height="581" loading="lazy" aria-hidden="true"></div>
         <div id="msg" role="status" aria-live="polite"></div>
@@ -109,7 +111,7 @@
   <div class="marq fmarq" aria-hidden="true"><div class="mt" id="m3"></div></div>
 </footer>
 
-<script src="site.js?v=27"></script>
+<script src="site.js?v=28"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "64e1c5c426f642309698738f5d3e5bc9"}'></script>
 </body>
 </html>
