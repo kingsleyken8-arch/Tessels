@@ -378,9 +378,8 @@ span.tmi{background:var(--sun)}
 .cst.c2{width:min(160px,46%)}
 @media (max-width:900px){.cst.c4{width:60px;flex-basis:60px}}
 /* service boxes: hover shows they can be clicked */
-.chip span{transition:background .2s,color .2s,border-color .2s,transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .2s}
+.chip span{transition:background .2s,color .2s,border-color .2s}
 @media (hover:hover) and (pointer:fine){
- .chip:hover span{background:var(--lp)!important;border-color:var(--wine);color:var(--wine)!important;transform:translateY(-2px);box-shadow:0 6px 14px rgba(184,42,86,.16)}
+ .chip:hover span{background:var(--lp)!important;border-color:var(--wine);color:var(--wine)!important}
  .chip:hover input:checked+span{background:#9E2249!important;border-color:#9E2249;color:#fff!important}
 }
-.chip:active span{transform:scale(.96)}
