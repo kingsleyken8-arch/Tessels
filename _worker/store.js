@@ -85,39 +85,42 @@ function page(rows, total) {
   const body = rows.map((r) => `<tr data-k="${esc(r.kind)}">
 <td class="d" data-l="Date">${esc(fmt(r.created_at))}</td>
 <td data-l="Form"><span class="tag ${r.kind === "partnership" ? "p" : "s"}">${esc(KIND[r.kind] || r.kind)}</span></td>
-<td data-l="Name"><b>${esc(r.name)}</b>${r.company ? `<small>${esc(r.company)}</small>` : ""}</td>
+<td data-l="Name"><span><b>${esc(r.name)}</b>${r.company ? `<small>${esc(r.company)}</small>` : ""}</span></td>
 <td data-l="Email"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></td>
 <td data-l="Interested in">${esc(r.interest)}</td>
 <td data-l="Budget">${esc(r.budget)}</td>
 <td data-l="Country">${esc(r.country)}</td>
 <td class="m" data-l="Message">${esc(r.message)}</td></tr>`).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Enquiries · Maya and Prime</title>
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#B82A56"><title>Enquiries · Maya and Prime</title>
 <style>
-:root{--wine:#B82A56;--deep:#7a1f3d;--lp:#fde3f2;--cream:#fffaf7;--ink:#1d1418;--line:#f3d5e1}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+:root{color-scheme:dark;--wine:#B82A56;--pink:#f5a3c0;--bg:#141013;--card:#1f171b;--head:#281c22;--line:#3a2830;--ink:#f2ecef;--soft:#a8949d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
 header{background:var(--wine);color:#fff;padding:26px clamp(18px,4vw,48px)}
-header h1{margin:0;font:700 26px/1.1 Georgia,serif}header p{margin:6px 0 0;color:#fbe3ec;font-size:14px}
+header h1{margin:0;font:700 26px/1.1 Georgia,serif}header p{margin:6px 0 0;color:#f6d3df;font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px clamp(18px,4vw,48px)}
-.tabs{display:flex;gap:6px}.tabs button{border:1px solid var(--line);background:#fff;color:var(--deep);padding:9px 16px;border-radius:999px;font:600 13px Arial;cursor:pointer}
+.tabs{display:flex;gap:6px}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--pink);padding:9px 16px;border-radius:999px;font:600 13px Arial;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:#5a3a48;background:#2a1e24}
 .tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff}
-input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:14px Arial;background:#fff}
-.dl{margin-left:auto;background:var(--lp);color:var(--deep);border:1px solid #f0b9cf;border-radius:999px;padding:10px 18px;font:700 13px Arial;text-decoration:none}
-.dl:hover{background:#fbd0e4}
+input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:14px Arial;background:var(--card);color:var(--ink)}
+input[type=search]::placeholder{color:#8a7680}input[type=search]:focus{outline:none;border-color:var(--wine)}
+.dl{margin-left:auto;background:#3a1a27;color:var(--pink);border:1px solid #6b2a44;border-radius:999px;padding:10px 18px;font:700 13px Arial;text-decoration:none;transition:background .2s}
+.dl:hover{background:#4a2032}
 .wrap{padding:0 clamp(18px,4vw,48px) 48px}
-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th{background:#fff2f7;color:var(--deep);text-align:left;font:700 12px Arial;letter-spacing:.04em;text-transform:uppercase;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid #f8e6ee;vertical-align:top}tr:last-child td{border-bottom:0}
-tbody tr:hover td{background:#fff7fa}
-td.d{white-space:nowrap;color:#6b5760;font-size:13px}td small{display:block;color:#6b5760;font-size:13px}
-td a{color:var(--wine)}td.m{max-width:340px;color:#3b2d33;white-space:pre-wrap}
-.tag{display:inline-block;padding:3px 10px;border-radius:999px;font:700 12px Arial}.tag.s{background:#e6f6ef;color:#1d6b4a}.tag.p{background:#efe6fb;color:#5b2d91}
-.none{padding:40px;text-align:center;color:#6b5760;background:#fff;border:1px dashed var(--line);border-radius:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th{background:var(--head);color:var(--pink);text-align:left;font:700 12px Arial;letter-spacing:.04em;text-transform:uppercase;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#251a20}
+td.d{white-space:nowrap;color:var(--soft);font-size:13px}td small{display:block;color:var(--soft);font-size:13px}
+td a{color:var(--pink)}td.m{max-width:340px;color:#e3d8dd;white-space:pre-wrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font:700 12px Arial}.tag.s{background:#163a2c;color:#8fe0bb}.tag.p{background:#2e2145;color:#cdb4f5}
+.none{padding:40px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:14px}
 @media (max-width:760px){
  table,thead,tbody,tr,td{display:block}thead{display:none}table{border:0;background:none}
- tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 0}
- td{border:0;padding:6px 16px;display:grid;grid-template-columns:110px 1fr;gap:10px}td::before{content:attr(data-l);color:var(--deep);font:700 12px Arial;padding-top:2px}
- td.m{max-width:none}.dl{margin-left:0}
+ tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 0}
+ td{border:0;padding:6px 16px;display:grid;grid-template-columns:110px 1fr;gap:10px}td::before{content:attr(data-l);color:var(--pink);font:700 12px Arial;padding-top:2px}
+ tbody tr:hover td{background:none}
+ td.m{max-width:none}.dl{margin-left:0}td>.tag{justify-self:start}
 }
 </style></head><body>
 <header><h1>Website enquiries</h1><p>${total} saved · ${svc} services · ${total - svc} partnerships · newest first</p></header>
