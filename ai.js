@@ -34,9 +34,14 @@ f.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&
 show(0);
 
 /* buttons on the page that name a package pre-fill the form */
-const MAP={"AI consulting":"Understanding how AI can help my business.","AI Business Audit":"Understanding how AI can help my business.","Done-for-you AI Setup":"Automating repetitive tasks.","Monthly Content":"Improving my marketing and content.","AI automation":"Managing customer enquiries better.","Custom AI solution":"Building a custom AI-powered solution."};
+let pkgFrom="";
+const setPick=p=>{pkg=p;const t=$("apick");t.hidden=false;t.textContent="";const sp=document.createElement("span");sp.textContent="You picked: "+p+". We have noted it, so there is no need to repeat it.";
+ const ch=document.createElement("a");ch.href=pkgFrom==="calc"?"#content-plan":"#packages";ch.className="apchg";ch.textContent=pkgFrom==="calc"?"Change your plan":"Change package";
+ ch.addEventListener("click",e=>{e.preventDefault();const tg=$(pkgFrom==="calc"?"content-plan":"packages");if(tg)tg.scrollIntoView({behavior:"smooth",block:"start"})});t.append(sp," ",ch)};
+window.mpSyncPkg=p=>{if(pkgFrom==="calc"&&pkg!==p)setPick(p)};
+const MAP={"One-off content":"Improving my marketing and content.","AI consulting":"Understanding how AI can help my business.","AI Business Audit":"Understanding how AI can help my business.","Done-for-you AI Setup":"Automating repetitive tasks.","Monthly Content":"Improving my marketing and content.","AI automation":"Managing customer enquiries better.","Custom AI solution":"Building a custom AI-powered solution."};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="#enquire"]');if(!a)return;e.preventDefault();
- const p=a.dataset.pkg;if(p){pkg=p;const t=$("apick");t.hidden=false;t.textContent="You picked: "+p+". We have noted it, so there is no need to repeat it.";
+ const p=a.dataset.pkg;if(p){pkgFrom=a.id==="mcgo"?"calc":"card";setPick(p);
   const k=Object.keys(MAP).find(x=>p.indexOf(x)===0),o=k&&f.querySelector('input[name="help"][value="'+MAP[k]+'"]');if(o)o.checked=true}
  $("enquire").scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#enquire");
  setTimeout(()=>{const el=steps[cur].querySelector("input,textarea,select");if(el)el.focus({preventScroll:true})},700)});
@@ -55,7 +60,7 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
   $("mcbv").textContent=pl(v,"video","videos")+(v?" ("+lab+")":"");$("mcmr").hidden=!(len==="c"&&v);$("mcbvp").textContent=money(pv);
   $("mcbi").textContent=pl(i,"image","images");$("mcbip").textContent=money(pi);
   document.querySelectorAll(".mcb").forEach(b=>{const id=b.dataset.t,d=+b.dataset.d,c=n(id);b.disabled=id==="mcm"?(d<0?c<=MIN.mcm:c>=MAX.mcm):d<0?(c===0||(c+(id==="mcv"?n("mci"):n("mcv"))===1)):c>=MAX[id]});
-  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");go.dataset.pkg=one?"One-off content: "+what+", estimated at "+money(t):"Monthly Content: "+what+" a month, estimated at "+money(t)+" a month";$("mcvl").classList.toggle("off",!v);document.querySelectorAll(".mcq button").forEach(c=>{const on=n(c.dataset.t)===+c.dataset.v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})};
+  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");go.dataset.pkg=one?"One-off content: "+what+", estimated at "+money(t):"Monthly Content: "+what+" a month, estimated at "+money(t)+" a month";if(window.mpSyncPkg)mpSyncPkg(go.dataset.pkg);$("mcvl").classList.toggle("off",!v);document.querySelectorAll(".mcq button").forEach(c=>{const on=n(c.dataset.t)===+c.dataset.v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})};
  const setv=(id,x)=>{const lo=MIN[id]||0;x=Math.max(lo,Math.min(MAX[id],Math.round(+x||0)));const other=id==="mcv"?"mci":id==="mci"?"mcv":null;if(other&&x===0&&n(other)===0)x=1;$(id).value=String(x);upd()};
  document.querySelectorAll(".mcb").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,n(b.dataset.t)+(+b.dataset.d))));
  document.querySelectorAll(".mcq button").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,+b.dataset.v)));

@@ -385,3 +385,6 @@
  .mcq button{min-width:48px;height:40px;font-size:15px}
  .mcnum{width:44px;font-size:21px}
 }
+/* "you picked" line: change link */
+.apchg{display:inline-block;margin-left:4px;font-weight:600;color:var(--wine);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.apchg:hover{text-decoration-thickness:2px}
