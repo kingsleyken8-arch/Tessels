@@ -229,3 +229,12 @@
  .sxbody h3{display:none}
 }
 .igav img{padding:2.4cqw;box-sizing:border-box}
+/* services UX: list reads as information, button reads as the one action */
+.sxl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0 0 26px;padding:18px 0 0;border-top:1px solid rgba(184,42,86,.14)}
+.sxl li{padding:0;border-radius:0;background:none;font-size:15px;line-height:1.4;align-items:flex-start;gap:10px}
+.sxl svg{width:18px;height:18px;margin-top:1px;padding:3px;box-sizing:border-box;border-radius:50%;background:var(--lp);color:var(--wine)}
+.sxbody .btn{background:var(--wine)!important;color:#fff!important;min-height:52px;padding:0 30px;font-size:13px!important;font-weight:600!important;box-shadow:0 8px 20px rgba(184,42,86,.25)}
+.sxbody .btn::after{content:"";width:8px;height:8px;margin-left:12px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+.sxbody .btn:hover{background:var(--ink)!important}
+.sxbody .btn:hover::after{transform:translateX(4px) rotate(45deg)}
+@media (max-width:640px){.sxl{grid-template-columns:minmax(0,1fr)}.sxbody .btn{width:100%;justify-content:center}}
