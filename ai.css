@@ -138,3 +138,6 @@
  .svh h3{max-width:none;padding-bottom:20px;font-size:24px}
  .svh img{max-height:96px;align-self:end;transform:translateY(6px)}
 }
+/* hero call to action: larger text */
+.ptx .pbtns .btn{font-size:15px!important;min-height:56px;padding:0 38px;font-weight:600!important}
+.ptx .amicro{font-size:16px;opacity:.85;margin-top:16px}
