@@ -248,3 +248,6 @@
  .mh-stage{translate:none}
 }
 @media (max-width:700px){.mh-lead,.mh-s .mh-lead{font-size:14px}}
+/* phones: "brand" starts the third line of the subtext */
+.mh-br{display:none}
+@media (min-width:360px) and (max-width:700px){.mh-br{display:inline}}
