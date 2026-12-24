@@ -18,6 +18,7 @@ function room(st){/* tablets: the widest main phone that leaves room for both si
  for(let i=0;i<4;i++)W=Math.min(st.offsetWidth,S/(1+2*SE));
  return {k:W/300,lo:L+22,hi:b.right-14};}
 function fit(){if(innerWidth<=700){fitPhone();return;}document.documentElement.classList.remove('mh-s');R.removeProperty('--mhh');
+ if(innerWidth<=1199){R.setProperty('--mhx','0px');R.setProperty('--k',Math.min(.82,Math.max(.6,innerHeight*.5/620)).toFixed(3));return;}/* tablets: stacked, phone under the text */
  const st=document.querySelector('.mh-stage'),tb=document.getElementById('tabs');if(!st||!tb)return;
  const T=!DSK.matches;R.setProperty('--mhx','0px');
  for(let i=0;i<(T?6:3);i++){const a=st.getBoundingClientRect(),t=tb.getBoundingClientRect();if(!t.height)return;
