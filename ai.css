@@ -265,3 +265,73 @@
 .pk3 .pkd{margin-bottom:20px}
 .pk3 .pkbest{margin-bottom:24px}
 .pk3 .pkq{max-width:30ch;line-height:1.4}
+/* monthly content calculator */
+.mcband{background:var(--lp)}
+.mcw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.mcin{background:var(--card);border-radius:28px;padding:8px 32px;border:1px solid rgba(184,42,86,.12)}
+.mcrow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;border-top:1px solid rgba(184,42,86,.12)}
+.mcrow:first-child{border-top:0}
+.mclab b{display:block;font:500 clamp(20px,1.8vw,24px)/1.15 var(--serif)}
+.mclab small{display:block;font-size:15px;line-height:1.45;margin-top:4px;opacity:.75}
+.mcstep{flex:none;display:flex;align-items:center;gap:6px;background:var(--lp);border-radius:999px;padding:6px}
+.mcb{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--wine);cursor:pointer;transition:background .2s,transform .15s}
+.mcb:hover{background:var(--wine);color:#fff}
+.mcb:active{transform:scale(.92)}
+.mcb:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.mcb:disabled{opacity:.35;cursor:not-allowed;background:#fff;color:var(--wine)}
+.mcstep output{min-width:44px;text-align:center;font:500 26px/1 var(--serif);color:var(--ink)}
+.mcseg{flex:none;display:flex;background:var(--lp);border-radius:999px;padding:5px}
+.mcseg label{position:relative;cursor:pointer}
+.mcseg input{position:absolute;opacity:0;pointer-events:none}
+.mcseg span{display:block;padding:11px 16px;border-radius:999px;font-size:14px;white-space:nowrap;transition:background .2s,color .2s}
+.mcseg input:checked+span{background:var(--wine);color:#fff}
+.mcseg input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
+.mcout{position:sticky;top:24px;background:var(--wine);color:#fff;border-radius:28px;padding:32px;box-shadow:0 24px 50px rgba(184,42,86,.28)}
+.mctag{display:block;font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.mcpr{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px}
+.mcpr b{font:500 clamp(48px,5vw,64px)/1 var(--serif);letter-spacing:-.03em}
+.mcpr small{font-size:15px;opacity:.85}
+.mcsum{font-size:17px;margin:0 0 20px}
+.mcbr{list-style:none;margin:0 0 24px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.25);display:grid;gap:10px}
+.mcbr li{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.mcbr b{font-weight:600;white-space:nowrap}
+.mcout .btn{width:100%;justify-content:center;background:var(--sun)!important;color:var(--ink)!important;min-height:54px;font-size:14px!important;font-weight:600!important}
+.mcout .btn:hover{background:#fff!important}
+.mcnote{font-size:13px;line-height:1.45;margin:14px 0 0;opacity:.85}
+@media (max-width:900px){.mcw{grid-template-columns:minmax(0,1fr)}.mcout{position:static}}
+@media (max-width:560px){.mcin{padding:4px 20px}.mcrow{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 0}.mcseg{width:100%}.mcseg label{flex:1}.mcseg span{text-align:center;padding:11px 8px}.mcout{padding:26px 22px}}
+#mcvl.off{opacity:.4;pointer-events:none}
+/* pricing cards: more breathing room */
+.pk4.pk3{gap:28px}
+.pk3 .pk{padding:40px 34px 34px}
+.pk3 .pk h3{margin-bottom:4px}
+.pk3 .pkp{margin:18px 0 8px}
+.pk3 .pkq{margin:0 0 22px;line-height:1.5}
+.pk3 .pkd{font-size:17px;line-height:1.55;margin:0 0 28px}
+.pk3 .pkl{margin:0 0 16px}
+.pk3 .pk ul{gap:16px;margin:0 0 28px}
+.pk3 .pk li{font-size:16px;line-height:1.5;gap:12px}
+.pk3 .pkbest{font-size:15px;line-height:1.55;margin:0 0 30px;padding-top:22px;border-top:1px solid rgba(184,42,86,.14)}
+.pk3 .pk.feat .pkbest{border-top-color:rgba(255,255,255,.25)}
+@media(max-width:560px){.pk3 .pk{padding:34px 24px 28px}}
+.pk3 .pk .btn{padding:0 16px;white-space:nowrap;text-align:center}
+.mcrow[hidden]{display:none}
+#mcmr{animation:sxin .35s ease}
+@media (max-width:560px){.mcseg span{padding:11px 6px;font-size:13px}}
+/* calculator: smaller controls on phones */
+@media (max-width:560px){
+ .mcstep{padding:4px;gap:4px}
+ .mcb{width:36px;height:36px}
+ .mcb svg{width:15px;height:15px}
+ .mcstep output{min-width:36px;font-size:21px}
+ .mcseg{padding:4px}
+ .mcseg span{padding:8px 6px;font-size:13px}
+ .mcout .btn{min-height:46px;font-size:13px!important}
+ .mcpr b{font-size:46px}
+}
+@media (max-width:560px){
+ .mcstep{padding:3px;gap:2px}
+ .mcb{width:32px;height:32px}
+ .mcb svg{width:13px;height:13px}
+ .mcstep output{min-width:32px;font-size:19px}
+}
