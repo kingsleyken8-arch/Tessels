@@ -39,7 +39,7 @@ export const contactArgs = (kind, email, name, company, interest, budget, priori
   return [email, name || "", company || "", svc ? 1 : 0, svc ? 0 : 1, svc ? summary : "", svc ? "" : summary, priority === "hot" ? "yes" : "no", at];
 };
 
-// One row per short link per day: how many people came from each social profile.
+// One row per source per day: how many homepage visits came from Instagram, TikTok, X, Facebook, YouTube, Google, other sites or direct.
 const CLICKS = `CREATE TABLE IF NOT EXISTS link_clicks (
   day TEXT NOT NULL, link TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, link)

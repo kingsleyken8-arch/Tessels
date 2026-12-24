@@ -60,14 +60,41 @@ const SHORT = { "/ig": "instagram", "/tt": "tiktok", "/x": "x", "/fb": "facebook
 // Link previews and crawlers are not people, so they are not counted.
 const ROBOT = /bot|crawl|spider|preview|facebookexternalhit|embed|fetch|curl|wget|python|headless/i;
 
+// Homepage visits are counted by where they came from, so the bios can carry the plain mayaandprime.com.
+// Each app opens links in its own built-in browser, which names itself; otherwise the page the visitor came from tells us.
+function source(request) {
+  const ua = request.headers.get("User-Agent") || "";
+  if (/Instagram/i.test(ua)) return "instagram";
+  if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(ua)) return "facebook";
+  if (/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua)) return "tiktok";
+  if (/Twitter/i.test(ua)) return "x";
+  let host = "";
+  try { host = new URL(request.headers.get("Referer") || "").hostname.replace(/^www\./, ""); } catch {}
+  if (!host) return "direct";
+  if (host === "mayaandprime.com" || host.endsWith(".mayaandprime.com") || host.endsWith("workers.dev")) return "";
+  if (/(^|\.)instagram\.com$/.test(host)) return "instagram";
+  if (/(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(host)) return "facebook";
+  if (/(^|\.)tiktok\.com$/.test(host)) return "tiktok";
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return "youtube";
+  if (host === "t.co" || /(^|\.)(x\.com|twitter\.com)$/.test(host)) return "x";
+  if (/(^|\.)google\./.test(host)) return "google";
+  return "other";
+}
+
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path === "/api/enquiry") return handleEnquiry(request, env);
     const short = SHORT[path.toLowerCase().replace(/\/$/, "")];
+    const human = !ROBOT.test(request.headers.get("User-Agent") || "") && !request.headers.get("Sec-Purpose");
     if (short) {
-      if (!ROBOT.test(request.headers.get("User-Agent") || "")) ctx.waitUntil(countClick(env, short).catch((e) => console.log("click count failed", e?.message)));
-      return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
+      if (human) ctx.waitUntil(countClick(env, short).catch((e) => console.log("click count failed", e?.message)));
+      // The short cookie stops the homepage from counting the same visit a second time.
+      return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store", "Set-Cookie": "mp_short=1; Max-Age=30; Path=/; Secure; SameSite=Lax" } });
+    }
+    if (path === "/" && request.method === "GET" && human && !/(^|;\s*)mp_short=1/.test(request.headers.get("Cookie") || "")) {
+      const from = source(request);
+      if (from) ctx.waitUntil(countClick(env, from).catch((e) => console.log("visit count failed", e?.message)));
     }
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 200 || (request.method !== "GET" && request.method !== "HEAD")) return res;
