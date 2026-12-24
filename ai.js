@@ -52,7 +52,7 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
  const now=wide?true:!open;it.classList.toggle("on",now);b.setAttribute("aria-expanded",String(now))}));
 
 /* content calculator: monthly plan or one-off order */
-(()=>{const FT=0.3,RATES={m:{v15:180,v30:300,min:600,img:50},o:{v15:250,v30:400,min:800,img:80}},MAX={mcv:20,mci:30,mcm:10},MIN={mcm:1},go=$("mcgo");if(!go)return;
+(()=>{const FT=0.2,RATES={m:{v15:180,v30:300,min:600,img:50},o:{v15:250,v30:400,min:800,img:80}},MAX={mcv:20,mci:30,mcm:10},MIN={mcm:1},go=$("mcgo");if(!go)return;
  const n=id=>+$(id).value,money=x=>"$"+x.toLocaleString("en-US"),pl=(c,a,b)=>c+" "+(c===1?a:b);
  const f2=()=>document.querySelector('input[name="mclen"]:checked'),md=()=>document.querySelector('input[name="mcmode"]:checked').value;
  const upd=()=>{const mo=md(),RATE=RATES[mo],one=mo==="o",v=n("mcv"),i=n("mci"),len=f2().value,m=n("mcm"),vr=len==="c"?m*RATE.min:len==="30"?RATE.v30:RATE.v15,lab=len==="c"?pl(m,"minute","minutes"):len+" seconds",pv=v*vr,pi=i*RATE.img,fast=$("mcfast").checked,fx=fast?Math.round((pv+pi)*FT):0,t=pv+pi+fx,tot=v+i,wk=Math.round(tot/4);
