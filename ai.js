@@ -55,8 +55,11 @@ document.querySelectorAll(".sxt").forEach(b=>b.addEventListener("click",()=>{con
   $("mcbv").textContent=pl(v,"video","videos")+(v?" ("+lab+")":"");$("mcmr").hidden=!(len==="c"&&v);$("mcbvp").textContent=money(pv);
   $("mcbi").textContent=pl(i,"image","images");$("mcbip").textContent=money(pi);
   document.querySelectorAll(".mcb").forEach(b=>{const id=b.dataset.t,d=+b.dataset.d,c=n(id);b.disabled=id==="mcm"?(d<0?c<=MIN.mcm:c>=MAX.mcm):d<0?(c===0||(c+(id==="mcv"?n("mci"):n("mcv"))===1)):c>=MAX[id]});
-  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");go.dataset.pkg=one?"One-off content: "+what+", estimated at "+money(t):"Monthly Content: "+what+" a month, estimated at "+money(t)+" a month";$("mcvl").classList.toggle("off",!v)};
- document.querySelectorAll(".mcb").forEach(b=>b.addEventListener("click",()=>{const o=$(b.dataset.t);o.value=o.textContent=String(Math.max(MIN[b.dataset.t]||0,Math.min(MAX[b.dataset.t],n(b.dataset.t)+(+b.dataset.d))));upd()}));
+  const what=[v?pl(v,"video","videos")+" ("+lab+")":"",i?pl(i,"image","images"):""].filter(Boolean).join(" and ");go.dataset.pkg=one?"One-off content: "+what+", estimated at "+money(t):"Monthly Content: "+what+" a month, estimated at "+money(t)+" a month";$("mcvl").classList.toggle("off",!v);document.querySelectorAll(".mcq button").forEach(c=>{const on=n(c.dataset.t)===+c.dataset.v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})};
+ const setv=(id,x)=>{const lo=MIN[id]||0;x=Math.max(lo,Math.min(MAX[id],Math.round(+x||0)));const other=id==="mcv"?"mci":id==="mci"?"mcv":null;if(other&&x===0&&n(other)===0)x=1;$(id).value=String(x);upd()};
+ document.querySelectorAll(".mcb").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,n(b.dataset.t)+(+b.dataset.d))));
+ document.querySelectorAll(".mcq button").forEach(b=>b.addEventListener("click",()=>setv(b.dataset.t,+b.dataset.v)));
+ document.querySelectorAll(".mcnum").forEach(i=>{i.addEventListener("input",()=>{if(i.value!=="")setv(i.id,i.value)});i.addEventListener("blur",()=>setv(i.id,i.value));i.addEventListener("focus",()=>i.select());i.addEventListener("keydown",e=>{if(e.key==="Enter")i.blur()})});
  document.querySelectorAll('input[name="mclen"],input[name="mcmode"]').forEach(r=>r.addEventListener("change",upd));upd()})();
 
 /* sending */

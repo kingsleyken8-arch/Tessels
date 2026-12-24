@@ -355,3 +355,33 @@
  .mcb svg{width:16px;height:16px}
  .mcstep output{min-width:34px;font-size:21px}
 }
+/* pricing cards: tighter text on phones */
+@media (max-width:560px){
+ .pk4.pk3{gap:18px}
+ .pk3 .pk{padding:26px 20px 22px}
+ .pk3 .pk h3{font-size:24px;margin-bottom:0}
+ .pk3 .pkp{margin:10px 0 4px}
+ .pk3 .pkq{margin:0 0 14px;font-size:13px;line-height:1.4}
+ .pk3 .pkd{font-size:15.5px;line-height:1.45;margin:0 0 16px}
+ .pk3 .pkl{margin:0 0 10px}
+ .pk3 .pk ul{gap:9px;margin:0 0 18px}
+ .pk3 .pk li{font-size:15px;line-height:1.4;gap:10px}
+ .pk3 .pkbest{font-size:14px;line-height:1.45;margin:0 0 18px;padding-top:14px}
+ .pk3 .pk .btn{min-height:48px}
+}
+/* calculator: quick amounts and tap-to-type numbers */
+.mcctl{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.mcnum{width:52px;border:0;background:transparent;text-align:center;font:500 26px/1 var(--serif);color:var(--ink);padding:4px 0;border-radius:10px;-moz-appearance:textfield;appearance:textfield}
+.mcnum::-webkit-outer-spin-button,.mcnum::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mcnum:focus{outline:2px solid var(--wine);outline-offset:1px;background:#fff}
+.mcq{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mcq button{min-width:40px;height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(184,42,86,.25);background:#fff;color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}
+.mcq button:hover{border-color:var(--wine)}
+.mcq button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.mcq button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+@media (max-width:560px){
+ .mcctl{align-items:flex-start;width:100%}
+ .mcq{justify-content:flex-start;gap:8px}
+ .mcq button{min-width:48px;height:40px;font-size:15px}
+ .mcnum{width:44px;font-size:21px}
+}
