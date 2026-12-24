@@ -237,7 +237,7 @@
 @media (prefers-reduced-motion:reduce){.mh-phone.cur .mh-strip{animation:none}}
 /* heading size: a little smaller on laptops and phones */
 @media (min-width:1200px){.mh h1{font-size:clamp(54px,8.4vh,78px)}}
-@media (max-width:700px){.mh h1{font-size:min(40px,calc((100vw - 80px)*.14))}.mh-s .mh h1{font-size:min(34px,calc((100vw - 80px)*.13))}}
+@media (max-width:700px){.mh h1{font-size:min(44px,calc((100vw - 80px)*.155))}.mh-s .mh h1{font-size:min(38px,calc((100vw - 80px)*.145))}}
 /* tablets: stacked like phones, text on top and the reel phones underneath */
 @media (min-width:701px) and (max-width:1199px){
  .mh-in{grid-template-columns:1fr;gap:44px;padding:128px 56px 60px;text-align:center}
@@ -247,7 +247,7 @@
  .mh-btns{justify-content:center}
  .mh-stage{translate:none}
 }
-@media (max-width:700px){.mh-lead,.mh-s .mh-lead{font-size:14px}}
+@media (max-width:700px){.mh-lead,.mh-s .mh-lead{font-size:15px}}
 /* phones: "brand" starts the third line of the subtext */
 .mh-br{display:none}
-@media (min-width:360px) and (max-width:700px){.mh-br{display:inline}}
+@media (min-width:372px) and (max-width:700px){.mh-br{display:inline}}
