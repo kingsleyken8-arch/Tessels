@@ -101,3 +101,39 @@
 .mclq input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
 #mcvl .mclq{max-width:360px}
 @media (max-width:820px){.mclq span{height:40px;font-size:15px;padding:0 13px}#mcvl .mclq{max-width:none}}
+/* three steps */
+.mcin{padding:26px 32px 26px}
+.mchd{padding:0 0 18px;border-bottom:1px solid rgba(184,42,86,.12)}
+.mcprog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}
+.mcprog i{height:5px;border-radius:999px;background:rgba(184,42,86,.14);transition:background .3s}
+.mcprog i.on{background:var(--wine)}
+.mcsn{margin:0;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.mcsth{margin:8px 0 0;font:500 clamp(24px,2.2vw,30px)/1.15 var(--serif);color:var(--ink);outline:none}
+.mcss{margin:6px 0 0;font-size:15px;line-height:1.45;opacity:.75}
+.mcpane[hidden]{display:none}
+.mcpane .mcrow:first-child{border-top:0}
+.mcarq label span{white-space:nowrap}
+@media (min-width:561px){.mcarq{flex-wrap:nowrap;flex:none}}
+.mcnav{display:flex;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid rgba(184,42,86,.12)}
+.mcnav button{min-height:48px;padding:0 26px;border-radius:999px;font:500 14px/1 var(--sans);cursor:pointer;touch-action:manipulation}
+.mcnext{margin-left:auto;background:var(--wine);color:#fff;border:1px solid var(--wine)}
+.mcnext:hover{background:#8E1E45;border-color:#8E1E45}
+.mcback{background:none;color:var(--ink);border:1px solid rgba(184,42,86,.35)}
+.mcback:hover{border-color:var(--wine);color:var(--wine)}
+.mcnav button:focus-visible,.mcrc button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.mcnav:has(.mcback[hidden]):has(.mcnext[hidden]){display:none}
+/* step 3: review */
+.mcrc{list-style:none;margin:0;padding:8px 0 0}
+.mcrc li{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(184,42,86,.1);font-size:15px}
+.mcrc li span{opacity:.75}
+.mcrc li b{font-weight:500;text-align:right}
+.mcrc button{justify-self:end;background:none;border:0;padding:6px 0;font:500 14px/1 var(--sans);color:var(--wine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mcin .mcgo{display:flex;width:100%;justify-content:center;align-items:center;margin-top:22px;min-height:54px;background:var(--wine)!important;color:#fff!important;font-size:14px!important;font-weight:600!important}
+.mcin .mcgo:hover{background:#8E1E45!important}
+.mcgonote{margin:10px 0 0;text-align:center;font-size:14px;opacity:.7}
+@media (max-width:560px){
+ .mcin{padding:22px 20px}
+ .mcrc li{grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;font-size:14px}
+ .mcnav button{padding:0 20px}
+ .mcarq{flex-wrap:wrap}
+}

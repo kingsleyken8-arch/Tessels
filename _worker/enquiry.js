@@ -76,7 +76,7 @@ function payDraft(rows, firstName, replyTo) {
   const m = new Map(rows), get = (k) => (m.has(k) && !/^(not given|\(none\)|no)$/i.test(m.get(k)) ? m.get(k) : "");
   const ref = get("Project reference");
   const lines = [
-    ["Project reference", ref], ["Plan", get("Plan type")], ["AI videos", get("AI videos")], ["AI images", get("AI images")],
+    ["Project reference", ref], ["Plan", get("Plan type")], ["AI videos", get("AI videos")], ["AI images", get("AI images")], ["Aspect ratio", get("Aspect ratio")],
     ["Fast track", /^yes/i.test(get("Fast track")) ? "Yes" : ""], ["Total", get("Estimated total")],
   ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
   const subject = `Your Maya & Prime project: payment details${ref ? ` (${ref})` : ""}`;

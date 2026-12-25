@@ -1,6 +1,6 @@
 /* Start your project page (start-project.html).
    Opens only from the home page calculator, which sends v (videos), i (images), len (seconds per video),
-   mode (m = monthly, o = one-off) and fast (1 = fast track) in the address. Prices come from pricing.js.
+   mode (m = monthly, o = one-off), fast (1 = fast track) and ar (aspect ratio) in the address. Prices come from pricing.js.
    The enquiry goes to /api/enquiry (kind "project"); the worker replies with the project reference. */
 (function(){
 const $=id=>document.getElementById(id),f=$("sjf");if(!f||!window.MPP)return;
@@ -10,10 +10,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 /* the plan, read from the address and checked against the calculator's limits */
 const q=new URLSearchParams(location.search),cl=(x,hi)=>Math.max(0,Math.min(hi,Math.round(+x||0)));
-const P={v:cl(q.get("v"),20),i:cl(q.get("i"),30),len:MPP.LENS.includes(+q.get("len"))?+q.get("len"):15,mode:q.get("mode")==="o"?"o":"m",fast:q.get("fast")==="1"};
+const P={v:cl(q.get("v"),20),i:cl(q.get("i"),30),len:MPP.LENS.includes(+q.get("len"))?+q.get("len"):15,mode:q.get("mode")==="o"?"o":"m",fast:q.get("fast")==="1",ar:MPP.AR[q.get("ar")]?q.get("ar"):"916"};
 if(P.v+P.i===0){location.replace("index.html#content-plan");return}
 const Q=MPP.quote(P.v,P.i,P.len,P.mode,P.fast),one=P.mode==="o",per=one?" one-off":" a month",lenTxt=MPP.lenLabel(P.len);
-const back=new URLSearchParams({v:P.v,i:P.i,len:P.len,mode:P.mode,fast:P.fast?1:0}).toString();
+const back=new URLSearchParams({v:P.v,i:P.i,len:P.len,mode:P.mode,fast:P.fast?1:0,ar:P.ar}).toString(),arTxt=MPP.AR[P.ar];
 $("sjchg").href="index.html?"+back+"#content-plan";
 
 /* section 3: the estimate, read-only */
@@ -21,6 +21,7 @@ const row=(k,v)=>'<div class="spr"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div
 $("sjest").innerHTML='<p class="spkind">'+(one?"One-off order":"Monthly content plan")+'</p>'+
  (P.v?'<div class="spgrp"><h4>AI Videos</h4>'+row("Quantity",pl(P.v,"video","videos")+(one?"":" a month"))+row("Duration",lenTxt+" each")+row("Price",money(Q.pv))+'</div>':"")+
  (P.i?'<div class="spgrp"><h4>AI Images</h4>'+row("Quantity",pl(P.i,"image","images")+(one?"":" a month"))+row("Price",money(Q.pi))+'</div>':"")+
+ '<div class="spgrp"><h4>Format</h4>'+row("Aspect ratio",arTxt[0].toUpperCase()+arTxt.slice(1))+'</div>'+
  (P.fast?'<div class="spgrp"><h4>Fast track</h4>'+row("We start as soon as possible","+"+Math.round(MPP.FT*100)+"%, "+money(Q.fx))+'</div>':"")+
  '<div class="sptot"><span>Estimated total</span><b>'+money(Q.total)+'<small>'+(one?"one-off":"/month")+'</small></b></div>';
 
@@ -72,6 +73,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;msg.clas
   ["Services",svc.join(", ")],["Plan type",one?"One-off order":"Monthly content plan"],
   ...(P.v?[["AI videos",pl(P.v,"video","videos")+(one?"":" a month")+", "+lenTxt+" each ("+money(Q.pv)+")"]]:[]),
   ...(P.i?[["AI images",pl(P.i,"image","images")+(one?"":" a month")+" ("+money(Q.pi)+")"]]:[]),
+  ["Aspect ratio",arTxt],
   ["Fast track",P.fast?"YES, +"+Math.round(MPP.FT*100)+"% ("+money(Q.fx)+")":"No"],
   ["Estimated total",money(Q.total)+per],
   ["Project description",$("sjd").value.trim()],["References",$("sjr").value.trim()||"(none)"],["Preferred delivery date",dueTxt()]];
