@@ -35,7 +35,7 @@ ON CONFLICT (email) DO UPDATE SET
   last_seen = excluded.last_seen`;
 export const contactArgs = (kind, email, name, company, interest, budget, priority, at) => {
   const summary = [interest, budget].filter(Boolean).join(" · ");
-  const svc = kind !== "ai"; // contact form = Services, AI Solutions form = AI Solutions
+  const svc = kind !== "ai"; // contact form and Start your project = Services, AI Solutions form = AI Solutions
   return [email, name || "", company || "", svc ? 1 : 0, svc ? 0 : 1, svc ? summary : "", svc ? "" : summary, priority === "hot" ? "yes" : "no", at];
 };
 
@@ -62,7 +62,7 @@ export async function saveEnquiry(env, kind, replyTo, rows, priority) {
   const m = new Map(rows);
   const at = new Date().toISOString();
   const name = pick(m, "Name", "Full name"), company = pick(m, "Company or brand", "Business name");
-  const interest = pick(m, "Services", "Type of collaboration", "Help with"), budget = pick(m, "Budget", "Proposed budget");
+  const interest = pick(m, "Services", "Type of collaboration", "Help with"), budget = pick(m, "Budget", "Proposed budget", "Estimated total");
   const enquiry = env.DB.prepare(
     `INSERT INTO enquiries (created_at, kind, name, email, company, country, interest, budget, timeline, found_us, website, industry, message, fields, priority)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)`,
@@ -70,8 +70,8 @@ export async function saveEnquiry(env, kind, replyTo, rows, priority) {
     at, kind,
     name, replyTo, company, pick(m, "Country"),
     interest, budget,
-    pick(m, "When to start", "Campaign timeline"), pick(m, "Found us"), pick(m, "Website or social"),
-    pick(m, "Industry", "Business stage"), pick(m, "Message", "Campaign details", "Biggest challenge"), JSON.stringify(rows), priority || "normal",
+    pick(m, "When to start", "Campaign timeline", "Preferred delivery date"), pick(m, "Found us"), pick(m, "Website or social"),
+    pick(m, "Industry", "Business stage"), pick(m, "Message", "Campaign details", "Biggest challenge", "Project description"), JSON.stringify(rows), priority || "normal",
   );
   const contact = env.DB.prepare(UPSERT_CONTACT).bind(...contactArgs(kind, replyTo, name, company, interest, budget, priority, at));
   await env.DB.batch([enquiry, contact]); // both are saved together, or neither

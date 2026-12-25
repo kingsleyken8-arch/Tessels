@@ -1,4 +1,4 @@
-// Receives the contact and AI Solutions forms and emails them to Maya as a black table.
+// Receives the contact, AI Solutions and Start your project forms and emails them to Maya as a black table.
 // The site's browser code posts JSON to /api/enquiry; this file checks it, saves it in the enquiries table (store.js)
 // and sends it with Cloudflare Email Service.
 import { saveEnquiry } from "./store.js";
@@ -9,6 +9,7 @@ const SITES = ["https://mayaandprime.com", "https://www.mayaandprime.com", "http
 const KINDS = {
   services: { title: "New services enquiry", page: "Contact page", action: "contact" },
   ai: { title: "New AI Solutions enquiry", page: "AI Solutions page", action: "aisolutions" },
+  project: { title: "New project enquiry", page: "Start your project page (from the calculator)", action: "project" },
 };
 const MAX_FIELD = 5000;
 const MAX_BODY = 40000;
@@ -48,11 +49,13 @@ async function isHuman(env, token, action, ip) {
 }
 
 // Hot lead: a budget of $10,000 or more, or $3,000 or more with a start this week.
+// Project enquiries: the estimate counts as the budget, and fast track or a delivery date within 7 days counts as a start this week.
 const SOON = /^(immediately|within a week|as soon as possible)$/i;
-function hotness(rows) {
+function hotness(rows, d = {}) {
   const m = new Map(rows);
-  const budget = m.get("Budget") || m.get("Proposed budget") || "";
-  const start = m.get("When to start") || m.get("Campaign timeline") || "";
+  const budget = m.get("Budget") || m.get("Proposed budget") || m.get("Estimated total") || "";
+  const due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || "") ? (Date.parse(d.due) - Date.now()) / 864e5 : Infinity;
+  const start = d.fast === true ? "Immediately" : due <= 7 ? "Within a week" : m.get("When to start") || m.get("Campaign timeline") || "";
   const low = /^under/i.test(budget) ? 0 : Number((/\$([\d,]+)/.exec(budget) || [, "0"])[1].replace(/,/g, ""));
   if (low >= 10000) return `Budget ${budget}`;
   if (low >= 3000 && SOON.test(start.trim())) return `Budget ${budget}, start ${start.toLowerCase()}`;
@@ -66,7 +69,38 @@ const bg = (c) => `background-color:${c};background-image:linear-gradient(${c},$
 const keep = (s) => `<div class="gmail-screen"><div class="gmail-difference">${s}</div></div>`;
 const rule = `<tr><td colspan="2" height="1" style="height:1px;font-size:0;line-height:0;${bg("#222222")}">&nbsp;</td></tr>`;
 
-function html(kind, rows, firstName, stamp, hot) {
+// Project enquiries: a ready-written payment email to the client, opened by the "Send payment link" button.
+// Maya reviews the brief, presses the button, pastes the payment link where it says so, and presses Send in Gmail.
+const PAY_HERE = "PASTE THE PAYMENT LINK HERE";
+function payDraft(rows, firstName, replyTo) {
+  const m = new Map(rows), get = (k) => (m.has(k) && !/^(not given|\(none\)|no)$/i.test(m.get(k)) ? m.get(k) : "");
+  const ref = get("Project reference");
+  const lines = [
+    ["Project reference", ref], ["Plan", get("Plan type")], ["AI videos", get("AI videos")], ["AI images", get("AI images")],
+    ["Fast track", /^yes/i.test(get("Fast track")) ? "Yes" : ""], ["Total", get("Estimated total")],
+  ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+  const subject = `Your Maya & Prime project: payment details${ref ? ` (${ref})` : ""}`;
+  const body = `Hi ${firstName},
+
+Thank you for your patience. We have reviewed your brief, and we are ready to start your project.
+
+${lines.join("\n")}
+
+Payment link: ${PAY_HERE}
+
+Once your payment is complete, we will begin production and keep you updated by email. If you have any questions, simply reply to this email.
+
+Warm regards,
+Maya
+Maya & Prime`;
+  const q = `su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return {
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&authuser=${encodeURIComponent(TO)}&to=${encodeURIComponent(replyTo)}&${q}`,
+    mailto: `mailto:${encodeURIComponent(replyTo)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+  };
+}
+
+function html(kind, rows, firstName, stamp, hot, pay) {
   const k = KINDS[kind];
   const cells = rows
     .map(
@@ -89,15 +123,16 @@ u + .body .gmail-difference { background:#000; mix-blend-mode:difference; }
 <tr><td colspan="2" style="${bg("#141414")}padding:18px 24px;border-radius:9px 9px 0 0;">
 ${keep(`<div style="color:#ffffff;font-size:17px;font-weight:bold;">${esc(k.title)}</div>`)}
 ${keep(`<div style="color:#a3a3a3;font-size:13px;margin-top:4px;">${esc(k.page)} &middot; ${esc(stamp)}</div>`)}</td></tr>
+${pay ? rule + `<tr><td colspan="2" style="${bg("#000000")}padding:18px 24px;">${keep(`<div style="color:#ededed;font-size:14px;line-height:1.5;margin-bottom:12px;">When you have reviewed the brief, send the payment link. The email to ${esc(firstName)} is already written: paste the link where it says <b>${PAY_HERE}</b>, check the total, then press Send.</div>`)}<a href="${esc(pay.gmail)}" style="display:inline-block;${bg("#ffffff")}color:#000000;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 22px;border-radius:999px;">Send payment link in Gmail</a>&nbsp;&nbsp;<a href="${esc(pay.mailto)}" style="display:inline-block;color:#a3a3a3;font-size:13px;padding:12px 6px;">Use another mail app</a></td></tr>` : ""}
 ${hot ? rule + `<tr><td colspan="2" style="${bg("#1c1200")}border-left:4px solid #ff9f1a;padding:12px 20px;font-size:14px;line-height:1.45;">${keep(`<span style="color:#ffb547;font-weight:bold;letter-spacing:.06em;">HOT LEAD</span><span style="color:#ededed;"> &middot; ${esc(hot)}. Reply first.</span>`)}</td></tr>` : ""}
 ${rule}${cells}${rule}
 <tr><td colspan="2" style="padding:14px 24px;font-size:12px;color:#8c8c8c;${bg("#0c0c0c")}border-radius:0 0 9px 9px;">${keep(`Press Reply to answer ${esc(firstName)} directly.`)}</td></tr>
 </table></td></tr></table></td></tr></table></body></html>`;
 }
 
-function text(kind, rows, firstName, stamp, hot) {
+function text(kind, rows, firstName, stamp, hot, pay) {
   const k = KINDS[kind];
-  return `${k.title}\n${k.page} · ${stamp}\n` + (hot ? `HOT LEAD · ${hot}. Reply first.\n` : "") + `\n` + rows.map(([q, a]) => `${q}: ${a}`).join("\n") + `\n\nPress Reply to answer ${firstName} directly.`;
+  return `${k.title}\n${k.page} · ${stamp}\n` + (hot ? `HOT LEAD · ${hot}. Reply first.\n` : "") + `\n` + rows.map(([q, a]) => `${q}: ${a}`).join("\n") + `\n\nPress Reply to answer ${firstName} directly.` + (pay ? `\n\nSend the payment link (email already written, paste the link in):\n${pay.gmail}` : "");
 }
 
 export async function handleEnquiry(request, env) {
@@ -128,9 +163,17 @@ export async function handleEnquiry(request, env) {
 
   const who = line(d.who, 80) || "Someone";
   const firstName = who.split(/[ ,]/)[0] || who;
-  const hot = hotness(rows);
-  const subject = (hot ? "[HOT] " : "") + (line(d.subject, 180) || `${KINDS[kind].title} from ${who}`);
+  // Project enquiries get a reference number and the date they were sent, at the top of the email and in the saved row.
   const stamp = when(new Date());
+  let ref = "";
+  if (kind === "project") {
+    const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = crypto.getRandomValues(new Uint8Array(4));
+    ref = "MP-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + [...b].map((x) => A[x % A.length]).join("");
+    rows.unshift(["Project reference", ref], ["Submitted", stamp]);
+  }
+  const hot = hotness(rows, d);
+  const pay = kind === "project" ? payDraft(rows, firstName, replyTo) : null;
+  const subject = (hot ? "[HOT] " : "") + (line(d.subject, 180) || `${KINDS[kind].title} from ${who}`) + (ref ? ` [${ref}]` : "");
 
   let saved = false;
   try { saved = await saveEnquiry(env, kind, replyTo, rows, hot ? "hot" : "normal"); } catch (e) { console.log("enquiry save failed", e?.message); }
@@ -141,13 +184,13 @@ export async function handleEnquiry(request, env) {
       to: TO,
       replyTo: { email: replyTo, name: who },
       subject,
-      html: html(kind, rows, firstName, stamp, hot),
-      text: text(kind, rows, firstName, stamp, hot),
+      html: html(kind, rows, firstName, stamp, hot, pay),
+      text: text(kind, rows, firstName, stamp, hot, pay),
     });
-    return reply(200, true, { id: r?.messageId, saved });
+    return reply(200, true, { id: r?.messageId, saved, ...(ref ? { ref } : {}) });
   } catch (e) {
     console.log("enquiry email failed", e?.code, e?.message);
     // The enquiry is still safe in the table, so the visitor is told it arrived.
-    return saved ? reply(200, true, { saved, emailed: false }) : reply(502, false, { error: "send" });
+    return saved ? reply(200, true, { saved, emailed: false, ...(ref ? { ref } : {}) }) : reply(502, false, { error: "send" });
   }
 }

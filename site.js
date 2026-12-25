@@ -446,6 +446,8 @@ co.addEventListener("click",e=>{const l=e.target.closest("li");if(!l)return;ctyS
 document.addEventListener("pointerdown",e=>{if(!cp.hidden&&!$("cty").contains(e.target))ctyClose(false)});
 ctySet(null);
 /* content plan from the AI Solutions calculator */
+/* old links that brought a calculator plan here now open the Start your project page */
+{const o=new URLSearchParams(location.search);if(o.has("plan")&&o.has("v")){const n=new URLSearchParams({v:o.get("v")||0,i:o.get("i")||0,len:o.get("len")==="c"?60*Math.max(1,+o.get("m")||1):o.get("len")||15,mode:o.get("mode")==="o"?"o":"m",fast:o.get("fast")==="1"?1:0});location.replace("start-project.html?"+n.toString())}}
 const Q=new URLSearchParams(location.search),PLAN=Q.get("plan")?{text:Q.get("plan").slice(0,300),price:Math.max(0,+Q.get("price")||0),v:+Q.get("v")||0,i:+Q.get("i")||0,fast:Q.get("fast")==="1",one:Q.get("mode")==="o"}:null;
 const usd=x=>"$"+Number(x).toLocaleString("en-US");
 const isContent=()=>$("sv1").checked||$("sv3").checked,MSG0=$("ms").placeholder;
