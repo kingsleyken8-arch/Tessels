@@ -6,3 +6,9 @@
 #f textarea.short{min-height:84px}
 #f .ferr{display:block;margin-top:6px}
 #f .ferr:empty{display:none}
+/* every field is a block in one grid, half or full width; phones use one column */
+#f .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#f .fgrid>[data-w=full]{grid-column:1/-1}
+#f .fgrid>fieldset{margin:0}
+#f .fgrid>[data-f=services]{margin-bottom:6px}
+@media (max-width:600px){#f .fgrid{grid-template-columns:minmax(0,1fr)}#f .fgrid>*{grid-column:1/-1}}
