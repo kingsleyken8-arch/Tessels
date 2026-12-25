@@ -1,0 +1,8 @@
+/* Contact Us: website link, brief and references fields */
+#f .opt{font-style:normal;font-weight:400;color:rgba(20,20,20,.55);margin-left:4px}
+#f .fhint{display:block;margin:2px 0 6px;font:400 13px/1.45 var(--sans);color:rgba(20,20,20,.62)}
+#f label.fw>span:first-child{display:block}
+#f #ms{min-height:130px}
+#f textarea.short{min-height:84px}
+#f .ferr{display:block;margin-top:6px}
+#f .ferr:empty{display:none}

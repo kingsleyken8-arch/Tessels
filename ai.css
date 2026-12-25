@@ -320,7 +320,7 @@
 @media (max-width:820px){.sxgrid{grid-template-columns:1fr;gap:14px}.sxgrid .sxt,.sxgrid .sxi.on .sxt{padding:18px 18px 14px}.sxgrid .sxvis{margin:0 18px;min-height:0;padding:18px 14px}.sxgrid .sxbody{padding:18px 18px 22px}.sxgrid .sxl{grid-template-columns:minmax(0,1fr)}}
 .aisvc.proc{background:#FDF6F2}
 @media (max-width:820px){.sxgrid .sxvis{padding:14px 12px}.sxgrid .sxv{zoom:.78}}
-.sxgrid .sxi{background:#fff}
+.sxgrid .sxi{background:var(--card)}
 .sxgrid .sxvis{background:color-mix(in srgb,var(--c) 50%,#fff)}
 .sxgrid .sxbody>p{font-size:18px;line-height:1.55;opacity:.88;margin:0 0 18px}
 .sxgrid .sxl{gap:10px 20px}

@@ -445,28 +445,22 @@ co.addEventListener("mousemove",e=>{const l=e.target.closest("li");if(l&&+l.data
 co.addEventListener("click",e=>{const l=e.target.closest("li");if(!l)return;ctySet(+l.dataset.i);ctyClose(true)});
 document.addEventListener("pointerdown",e=>{if(!cp.hidden&&!$("cty").contains(e.target))ctyClose(false)});
 ctySet(null);
-/* content plan from the AI Solutions calculator */
-/* old links that brought a calculator plan here now open the Start your project page */
-{const o=new URLSearchParams(location.search);if(o.has("plan")&&o.has("v")){const n=new URLSearchParams({v:o.get("v")||0,i:o.get("i")||0,len:o.get("len")==="c"?60*Math.max(1,+o.get("m")||1):o.get("len")||15,mode:o.get("mode")==="o"?"o":"m",fast:o.get("fast")==="1"?1:0});location.replace("start-project.html?"+n.toString())}}
-const Q=new URLSearchParams(location.search),PLAN=Q.get("plan")?{text:Q.get("plan").slice(0,300),price:Math.max(0,+Q.get("price")||0),v:+Q.get("v")||0,i:+Q.get("i")||0,fast:Q.get("fast")==="1",one:Q.get("mode")==="o"}:null;
-const usd=x=>"$"+Number(x).toLocaleString("en-US");
-const isContent=()=>$("sv1").checked||$("sv3").checked,MSG0=$("ms").placeholder;
-const plSync=()=>{const c=isContent();$("ms").placeholder=c?"Tell us about your brand: your colours, your logo and any examples you like.":MSG0};
-$("chips").addEventListener("change",plSync);
-if(PLAN){$("cplan").hidden=false;$("cplv").textContent=PLAN.text+".";$("cplc").href="index.html"+location.search+"#content-plan";
- if(PLAN.v)$("sv1").checked=true;if(PLAN.i)$("sv3").checked=true;$("bdl").hidden=true;if(PLAN.fast){$("tl").value="Immediately";$("tlft").hidden=false}say()}
-plSync();
+/* website or social link: optional, but it must look like one */
+const LNK=v=>/^@[\w.]{2,}$/.test(v)||/^(https?:\/\/)?[^\s/@]+\.[^\s/@]{2,}(\/\S*)?$/i.test(v);
+const webOk=()=>{const v=$("web").value.trim(),bad=v&&!LNK(v);$("e-web").textContent=bad?"Add a website (yourbrand.com) or a social handle (@yourbrand).":"";$("web").toggleAttribute("aria-invalid",!!bad);return!bad};
+$("web").addEventListener("blur",webOk);$("web").addEventListener("input",()=>{if($("web").hasAttribute("aria-invalid"))webOk()});
 const f=$("f"),msg=$("msg"),MAIL="hello.mayaandprime@gmail.com";const hc=human(f,"contact");
 f.addEventListener("submit",async e=>{e.preventDefault();
  const picked=SV.filter((s,i)=>$("sv"+i).checked),nm=$("nm").value.trim(),em=$("em").value.trim();msg.className="";
  if(!picked.length){msg.className="err";msg.textContent="Tick at least one service. Prime refuses to guess.";return}
  if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className="err";msg.textContent="We need your name and a real email address to reply.";return}
+ if(!webOk()){msg.className="err";msg.textContent="Check the website or social link.";$("web").focus();return}
  $("svh").value=picked.join(", ");const b=f.querySelector(".send");b.disabled=true;msg.textContent="Sending.";
  try{const fd=new FormData(f);if(fd.get("bot-field")||TOOFAST())throw new Error("bot");
-  const d={_subject:(PLAN&&PLAN.fast?"[FAST TRACK] ":"")+"[Services] New project from "+nm+": "+picked.join(", "),"Form":"Services enquiry (contact page)",_kind:"services",_replyto:em,Name:nm,Email:em,Country:ch.value||"Not said","Device time zone":tzDev||"Not known",Services:picked.join(", "),...(PLAN?{"Content plan":PLAN.text,"Fast track":PLAN.fast?"YES, wants fast track":"No"}:{}),Budget:PLAN?usd(PLAN.price)+(PLAN.one?" one-off (content order)":" a month (content plan)"):$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)"};
+  const d={_subject:"[Services] New project from "+nm+": "+picked.join(", "),"Form":"Services enquiry (contact page)",_kind:"services",_replyto:em,Name:nm,Email:em,Country:ch.value||"Not said","Device time zone":tzDev||"Not known","Website or social":$("web").value.trim()||"Not given",Services:picked.join(", "),Budget:$("bd").value,"When to start":$("tl").value,"Found us":$("src").value||"Not said",Message:$("ms").value.trim()||"(none)",References:$("refs").value.trim()||"(none)"};
   await sendForm(d,nm,hc);f.reset();ctySet(null);say();msg.className="ok";msg.textContent="Thank you, "+nm+". We have your message, and Maya will reply by email.";
   const g=new Image();g.src="img/hs_05_gift_box.webp";g.alt="";msg.prepend(g);burst(msg);}
- catch(_){const body="Services: "+picked.join(", ")+(PLAN?"\nContent plan: "+PLAN.text+(PLAN.fast?" (fast track)":""):"")+"\nName: "+nm+"\nEmail: "+em+"\nCountry: "+(ch.value||"Not said")+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim();
+ catch(_){const body="Services: "+picked.join(", ")+"\nName: "+nm+"\nEmail: "+em+"\nWebsite or social: "+($("web").value.trim()||"Not given")+"\nCountry: "+(ch.value||"Not said")+"\nBudget: "+$("bd").value+"\nTimeline: "+$("tl").value+"\nFound us: "+($("src").value||"Not said")+"\n\n"+$("ms").value.trim()+($("refs").value.trim()?"\n\nReferences:\n"+$("refs").value.trim():"");
   msg.className="err";msg.textContent="The form did not send. Your answers are safe.";
   const a=document.createElement("a");a.className="buy";a.href="mailto:"+MAIL+"?subject="+encodeURIComponent("[Services] New project from "+nm+": "+picked.join(", "))+"&body="+encodeURIComponent(body);a.textContent="Send it by email instead";msg.appendChild(a)}
  b.disabled=false});
