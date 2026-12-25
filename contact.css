@@ -12,3 +12,11 @@
 #f .fgrid>fieldset{margin:0}
 #f .fgrid>[data-f=services]{margin-bottom:6px}
 @media (max-width:600px){#f .fgrid{grid-template-columns:minmax(0,1fr)}#f .fgrid>*{grid-column:1/-1}}
+/* phones: labels as large as the text inside the boxes, and guidance lines easier to read */
+@media (max-width:600px){
+ #f .fgrid{gap:20px}
+ #f .fgrid .f,#f .fgrid .f>span:first-child{font-size:16px;line-height:1.4}
+ #f .fgrid .f .opt{font-size:15px;color:rgba(20,20,20,.68)}
+ #f .fgrid .fhint{font-size:15px;color:rgba(20,20,20,.75)}
+ #f .ferr{font-size:15px}
+}

@@ -332,3 +332,11 @@
 .sxgrid .sxl{display:block;columns:2;column-gap:20px}
 .sxgrid .sxl li{display:flex;break-inside:avoid;margin:0 0 10px}
 @media (max-width:820px){.sxgrid .sxl{columns:1}}
+/* phones: AI Solutions form labels as large as the text inside the boxes */
+@media (max-width:600px){
+ #af .f,#af .f>span:first-child,#af .ahelp>legend{font-size:16px;line-height:1.4}
+ #af .aopt,#af .aopt span{font-size:16px;line-height:1.4}
+ #af .ahelp>legend small{display:block;margin-top:2px;font-size:15px;color:rgba(20,20,20,.75)}
+ #af .aprog p,#af .rq,#af .ferr,#af .anote{font-size:15px}
+ #af .astep{gap:20px}
+}
