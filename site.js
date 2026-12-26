@@ -124,6 +124,8 @@ const PRM={"stickers": [["The prompt", "Match the attached sticker sheet exactly
 const P=[
 {id:"support-dog",t:"The Emotional Support Dog",c:"AI Videos",tags:["Confessional"],pr:"prompt-maya",m:VM,
  rev:"Maya's best work. She was talking about me. Obviously.",made:["A 4-second confessional in 9:16","Her voice, generated with the clip"],w:MAGI},
+{id:"verge-stores",t:"The Verge Stores",c:"Brand Identity",tags:["Skincare"],m:{k:"book",bg:"#D7E5E3",srcs:["img/verge/vs_25.jpg","img/verge/vs_02.jpg","img/verge/vs_26.jpg"]},g:[["img/verge/vs_01.jpg","The brand, in one picture"],["img/verge/vs_02.jpg","The logo"],["img/verge/vs_07.jpg","What the logo means"],["img/verge/vs_03.jpg","How the logo is built"],["img/verge/vs_04.jpg","The framed V"],["img/verge/vs_09.jpg","Colours"],["img/verge/vs_12.jpg","Type"],["img/verge/vs_25.jpg","Delivery box and tissue"],["img/verge/vs_24.jpg","Shopping bags"],["img/verge/vs_13.jpg","Lids and wrapping paper"],["img/verge/vs_26.jpg","Posters"],["img/verge/vs_15.jpg","Instagram feed"],["img/verge/vs_16.jpg","Instagram Stories"],["img/verge/vs_18.jpg","TikTok"],["img/verge/vs_21.jpg","Website, on laptop and phone"],["img/verge/vs_23.jpg","The shop on a phone"],["img/verge/vs_28.jpg","The closing line"]],
+ rev:"They look closely before they suggest anything. I do the same with dinner.",made:["A logo and a framed V, drawn on one measured grid","Colours, type and clear rules for using them","Bags, boxes, tissue paper and posters","Instagram, TikTok and website designs"],w:"Made for The Verge Stores, a skincare shop."},
 {id:"logo",t:"The Logo",c:"Brand Identity",tags:["Logo"],m:{k:"logo"},g:[["img/bb_01.jpg","The main logo, on burgundy"],["img/bb_05.jpg","Four of the seven colourways"]],
  rev:"My name comes second. We will be discussing this.",made:["A sticker logo with a 3D drop and a cream edge","Seven colourways","Flat versions for small sizes"]},
 {id:"prompt-prime",t:"The Confessional, Prime Edition",c:"Prompts",tags:["Video"],price:"$9",m:{k:"pr",bg:"--tang",st:"02_confessional"},res:VP,
@@ -221,7 +223,7 @@ const tile=p=>{const m=p.m;
  if(m.k==="vid")return '<video muted loop playsinline preload="none" poster="'+(m.pp||m.poster)+'" src="'+(m.pv||m.src)+'"></video>'+playB;
  if(m.k==="img")return '<img src="'+m.src+'" alt="" loading="lazy" style="object-position:'+(m.pos||"50% 50%")+'">';
  if(m.k==="logo")return '<div class="cmp c-logo"><img src="img/logo.png" alt="" loading="lazy"></div>';
- if(m.k==="book")return '<div class="cmp c-book">'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';
+ if(m.k==="book")return '<div class="cmp c-book"'+(m.bg?' style="background:'+m.bg+'"':"")+'>'+m.srcs.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join("")+'</div>';
  if(m.k==="st")return '<div class="cmp c-st">'+stTile.map(s=>'<img src="img/st_'+s[0]+'.webp" alt="" loading="lazy" style="left:'+s[1]+';top:'+s[2]+';width:'+s[3]+';transform:rotate('+s[4]+'deg)">').join("")+'</div>';
  if(m.k==="ph")return '<div class="cmp c-ph"><img src="img/ph_ig.jpg" alt="" loading="lazy"></div>';
  if(m.k==="pr")return '<div class="cmp c-pr" style="background:var('+m.bg+')"><div class="paper"><b>Prompt</b>'+[94,78,88,60,84,42].map(w=>'<i style="width:'+w+'%"></i>').join("")+'</div><img src="img/st_'+m.st+'.webp" alt="" loading="lazy"></div>'+(p.free?'<span class="pz free">Free</span>':'<span class="pz">'+p.price+'</span>');
