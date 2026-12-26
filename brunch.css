@@ -384,3 +384,7 @@ span.tmi{background:var(--sun)}
  .chip:hover span{background:var(--lp)!important;border-color:var(--wine);color:var(--wine)!important}
  .chip:hover input:checked+span{background:#9E2249!important;border-color:#9E2249;color:#fff!important}
 }
+
+/* phone versions of wide brand pages: one clear picture on the card, near full width when opened */
+.c-book img.cph{display:none}
+@media(max-width:900px){.c-book:has(.cph) img:not(.cph){display:none}.c-book img.cph{display:block;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transform:none}.gal.up figure{width:94%}}
